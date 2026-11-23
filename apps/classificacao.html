@@ -1,0 +1,525 @@
+<title>Classificação AA</title>
+<style>
+:root{
+  --bg:#F4F3F2; --surface:#FFFFFF; --surface2:#F8F7F6; --ink:#16181B; --ink2:#50535A; --muted:#878A91; --line:#E4E1DF; --grid:#EEECEA;
+  --red:#E3000F; --hero:#121316; --hero2:#1C1D21; --hero-mut:#A3A5AB; --hero-line:#2C2E33;
+  --up:#0F7B3E; --up-bg:#E3F3E9; --down:#B42318; --down-bg:#FBE7E5; --warn:#8A5A00; --warn-bg:#FFF3D6;
+  --c-elite:#C8102E; --c-prime:#1F2937; --c-select:#2A78D6; --c-starter:#8B8F97;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0E0F11; --surface:#17181B; --surface2:#1D1E22; --ink:#F2F2F3; --ink2:#B9BBC0; --muted:#83868D; --line:#2A2C31; --grid:#232529;
+  --hero:#08090A; --hero2:#141518; --hero-line:#26282C; --up:#4ADE80; --up-bg:#12301E; --down:#FF8A80; --down-bg:#3A1714; --warn:#F5C451; --warn-bg:#33270B;
+  --c-elite:#FF3B55; --c-prime:#E5E7EB; --c-select:#4D94EB; --c-starter:#6B7079;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0E0F11; --surface:#17181B; --surface2:#1D1E22; --ink:#F2F2F3; --ink2:#B9BBC0; --muted:#83868D; --line:#2A2C31; --grid:#232529;
+  --hero:#08090A; --hero2:#141518; --hero-line:#26282C; --up:#4ADE80; --up-bg:#12301E; --down:#FF8A80; --down-bg:#3A1714; --warn:#F5C451; --warn-bg:#33270B;
+  --c-elite:#FF3B55; --c-prime:#E5E7EB; --c-select:#4D94EB; --c-starter:#6B7079;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.45;padding:16px 16px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.hero{background:var(--hero);color:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;border-top:4px solid var(--red)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--hero-mut);font-weight:600}
+h1{font-size:clamp(22px,3.2vw,30px);margin:2px 0 0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:17px;margin:0;font-weight:700}
+.sub{font-size:12.5px;color:var(--muted)}
+.hero .sub{color:var(--hero-mut)}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flabel{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-mut);width:64px;font-weight:600}
+.pill{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--hero-line);background:var(--hero2);color:#D9DADD;border-radius:999px;padding:5px 12px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.pill:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* resultado */
+.result{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px;align-items:stretch}
+.badge{border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;justify-content:center;background:var(--hero2);border:1px solid var(--hero-line)}
+.badge .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-mut);font-weight:700}
+.badge .v{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:.02em;line-height:1}
+.badge .s{font-size:12.5px;color:var(--hero-mut)}
+.v.elite{color:#FF5C70}.v.prime{color:#fff}.v.select{color:#6CAEFF}.v.starter{color:#9CA0A8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step{border:1px solid var(--hero-line);background:var(--hero2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;opacity:.55}
+.step.on{opacity:1;border-color:var(--red)}
+.step b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.step span{font-size:12px;color:var(--hero-mut)}
+/* cartões */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.limit{border-color:var(--c-elite);box-shadow:0 0 0 1px var(--c-elite) inset}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card .nm{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.card .val{font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.card .val small{font-size:12px;color:var(--muted);font-weight:600;margin-left:4px}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap;color:#fff}
+.chip.elite{background:var(--c-elite)}.chip.prime{background:var(--c-prime);color:var(--bg)}.chip.select{background:var(--c-select)}.chip.starter{background:var(--c-starter)}
+.chip.pend{background:var(--warn-bg);color:var(--warn)}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.track{position:relative;height:12px;background:var(--grid);border-radius:8px;margin:30px 0 34px}
+.tick:nth-child(3) i{top:-28px}.tick:nth-child(3) u{bottom:-28px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--c-select);min-width:2px}
+.fill.elite{background:var(--c-elite)}.fill.prime{background:var(--c-prime)}.fill.starter{background:var(--c-starter)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink2);opacity:.7}
+.tick i{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tick u{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);text-decoration:none;font-size:10px;color:var(--ink2);white-space:nowrap}
+.need{font-size:12.5px;color:var(--ink2)}
+.need b{color:var(--ink)}
+.sim{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.sim input{width:74px}
+input,select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+input[type=checkbox]{width:auto}
+/* seções */
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:700}
+td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+.note{font-size:12.5px;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.note.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.btn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+details.fundo{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:4px 18px}
+details.fundo>summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+details.fundo>summary::-webkit-details-marker{display:none}
+details.fundo[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:16px}
+.pbox{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pbox h3{margin:0;font-size:14px}
+.pbox td input,.pbox td select{width:100%;text-align:right}
+.pbox td:first-child{max-width:160px}
+.salvo{font-size:12px;color:var(--muted)}
+@media (max-width:900px){
+  .result{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:1fr}
+  .flabel{width:100%}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow" id="eyb">Classificação AA · Manual de Remuneração 04.26</div>
+      <h1>Simulador de classificação</h1>
+      <div class="sub" id="baseInfo"></div>
+    </div>
+    <div class="frow"><span class="flabel">Ciclo</span><span id="fCiclo" class="frow"></span></div>
+    <div class="frow"><span class="flabel">Visão</span><span id="fEsc" class="frow"></span></div>
+    <div class="frow"><span class="flabel">Mirar em</span><span id="fAlvo" class="frow"></span></div>
+    <div class="frow"><span class="flabel">Valores</span><span id="fModo" class="frow"></span></div>
+    <div id="avisos" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="result">
+      <div class="badge" id="badge"></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="sec">
+    <div><h2>Resultado por loja</h2><div class="sub" id="lojaSub"></div></div>
+    <div style="overflow-x:auto"><table id="tLoja"></table></div>
+  </section>
+
+  <section class="sec">
+    <div><h2>Gross Móvel mês a mês</h2><div class="sub">Conta (titular), Controle (ativação e migração pré para controle) e BL Móvel. Dependente não conta.</div></div>
+    <div style="overflow-x:auto"><table id="tGross"></table></div>
+  </section>
+
+  <details class="fundo" id="fundo">
+    <summary><span>Parâmetros e dados manuais (editáveis)</span><span class="salvo" id="salvo"></span></summary>
+    <div class="pgrid">
+      <div class="pbox" style="grid-column:1/-1">
+        <h3>Lojas do grupo</h3>
+        <div class="sub">Marque o que vale para cada loja. <b>Cidade pequena</b> (até 70 mil habitantes urbanos) tem meta menor; ao digitar a população urbana a marcação é feita sozinha. <b>Cabeada</b> define quem entra na meta de BL Fixa e TV (as vendas das demais lojas continuam somando no resultado). <b>Layout</b> e <b>Marcado no IW</b> alimentam o critério estrutural: só conta como layout novo a loja de tipo novo (Conceito, Básico, Smart, Padrão, Pop ou Pocket) que esteja <b>marcada</b> no cadastro do IW; quiosque não entra no total de lojas.</div>
+        <div style="overflow-x:auto"><table id="pLojas"></table></div>
+        <div><button class="btn pri" id="btnConf">Confirmar parâmetros das lojas</button></div>
+      </div>
+      <div class="pbox">
+        <h3>Abastecimento (smartphones faturados por mês)</h3>
+        <div class="sub">Pela data da nota fiscal de faturamento ao parceiro. Só smartphones.</div>
+        <div style="overflow-x:auto"><table id="pAbast"></table></div>
+      </div>
+      <div class="pbox">
+        <h3>PEX (nota do ciclo, por loja)</h3>
+        <div class="sub">Envie a planilha de resultado do PEX (RESULTADO_PEX.xlsx). Ela traz a nota Geral por loja e trimestre (Atitude 60%, Identidade Visual 30%, Gestão 10%). O ciclo Set–Nov usa o PEX de Out–Nov–Dez. Loja sem nota fica fora da média; o valor manual vale por cima da planilha.</div>
+        <div class="frow"><input type="file" id="arqPex" accept=".xlsx,.xls"><span class="sub" id="pexMsg"></span></div>
+        <div style="overflow-x:auto"><table id="pPex"></table></div>
+      </div>
+      <div class="pbox">
+        <h3>Ajustes de contagem no ciclo</h3>
+        <div class="sub">Some ou subtraia unidades (ex.: contestação paga em outro mês). Valores totais do ciclo, por loja.</div>
+        <div style="overflow-x:auto"><table id="pAdj"></table></div>
+      </div>
+      <div class="pbox">
+        <h3>Metas por classe</h3>
+        <div class="sub">Conforme manual (página 26). Padrão / cidade ≤ 70 mil. Edite se a Claro mudar.</div>
+        <div style="overflow-x:auto"><table id="pMetas"></table></div>
+        <div><button class="btn" id="btnMetasPadrao">Restaurar metas do manual</button></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="note" id="regras"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const RAW=window.__RITMO||{recs:[],lojas:[],vendedores:[],kpis:[]};
+const MESN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const CL=['starter','select','prime','elite'],CLN={starter:'Starter',select:'Select',prime:'Prime',elite:'Elite'};
+const IND=[
+  {id:'pex',nome:'PEX',un:'nota',fonte:'manual'},
+  {id:'gross',nome:'Gross Móvel',un:'por PDV/mês',fonte:'ritmo'},
+  {id:'estr',nome:'Estrutural',un:'',fonte:'manual'},
+  {id:'bl',nome:'Banda Larga Fixa',un:'por PDV/mês',fonte:'ritmo'},
+  {id:'tv',nome:'TV',un:'por PDV/mês',fonte:'ritmo'},
+  {id:'abast',nome:'Abastecimento',un:'smartphones por PDV/mês',fonte:'manual'}];
+const METAS0={pex:{elite:90,prime:82,select:80},gross:{elite:[120,50],prime:[80,50],select:[50,45]},bl:{elite:[30,18],prime:[28,18],select:[20,15]},
+  tv:{elite:[8,3],prime:[4,3],select:[2,2]},abast:{elite:[30,10],prime:[22,10],select:[20,10]},
+  estr:{elite:{lojas:25,pct:60},prime:{lojas:7,pct:60},select:{lojas:1,novos:1}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const nf=(v,d=1)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const normS=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const nome=l=>{const b=String(l).replace(/\s*\(.*\)\s*$/,'').toLowerCase();return b.replace(/(^|\s)\S/g,m=>m.toUpperCase()).replace(/ D([aeo]s?) /g,' d$1 ');};
+const dim=(y,m)=>new Date(y,m,0).getDate();
+
+/* ---------- estado ---------- */
+let CFG=window.__CLASSIF&&typeof window.__CLASSIF==='object'?window.__CLASSIF:{};
+if(CFG.confirmado===undefined)CFG.confirmado=true;
+CFG.lojas=CFG.lojas||{};CFG.abast=CFG.abast||{};CFG.pex=CFG.pex||{};CFG.adj=CFG.adj||{};CFG.metas=CFG.metas||clone(METAS0);
+const ST={ciclo:null,esc:'grupo',modo:'proj',alvo:'prime',whatif:{}};
+
+/* ---------- base do Ritmo: loja por vendedor (mesma regra do Ritmo) ---------- */
+const L=RAW.lojas||[],V=RAW.vendedores||[],K=RAW.kpis||[];
+const regras=(RAW.regrasLoja||[]).map(r=>({loja:r.loja,desde:r.desde||'0000-00-00',vends:(r.vendedores||[]).map(v=>String(v).toUpperCase())}));
+const lojaDe=(vend,ds,loja)=>{for(const r of regras)if(r.vends.indexOf(vend)>=0&&ds>=r.desde)return r.loja;return loja;};
+const AGG={};let MAXDS='0000-00-00',MINDS='9999-99-99',TEMMARCA=false;
+for(const r of (RAW.recs||[])){
+  const ds=r[0],f=r[4]||0,ki=r[3];
+  if(f&48)TEMMARCA=true;
+  if(ds>MAXDS)MAXDS=ds;if(ds<MINDS)MINDS=ds;
+  const k=ki>=0?K[ki]:null;
+  const bm=!!(f&32),dep=!!(f&16);
+  if(!k&&!bm)continue;
+  const loja=lojaDe(V[r[2]],ds,L[r[1]]),ym=+ds.slice(0,4)*100+ +ds.slice(5,7);
+  const a=((AGG[loja]=AGG[loja]||{})[ym]=AGG[loja][ym]||{conta:0,controle:0,blm:0,dep:0,bl:0,tv:0});
+  if(bm)a.blm++;
+  else if(k==='CONTROLE')a.controle++;
+  else if(k==='POS'){if(dep)a.dep++;else a.conta++;}
+  else if(k==='BL')a.bl++;
+  else if(k==='TV')a.tv++;
+}
+const LOJAS=Object.keys(AGG).sort();
+const PADRAO_LOJA={ALAGOINHAS:['Alagoinhas',132022,false,true,false],'CRUZ DAS ALMAS':['Cruz das Almas',null,true,false,true],IPIRA:['Ipirá',27812,true,false,false],SERRINHA:['Serrinha',49468,true,false,false],
+  'JJ SEABRA':['Feira de Santana',565121,false,true,true],'SENHOR DOS PASSOS':['Feira de Santana',565121,false,true,true],'SHOPPING AVENIDA':['Feira de Santana',565121,false,true,true]};
+const TIPOS_NOVOS=['conceito','basico','smart','padrao','pop','pocket'];
+const TIPOS={conceito:'Conceito',basico:'Básico',smart:'Smart',padrao:'Padrão',pop:'Pop',pocket:'Pocket',antigo:'Antigo',quiosque:'Quiosque'};
+LOJAS.forEach(l=>{const b=normS(l).replace(/\s*\(.*\)\s*$/,''),d=PADRAO_LOJA[b];
+  const base={ativo:true,cid70:d?d[2]:false,cabeada:d?d[3]:true,tipo:d?'conceito':'',marcado:d?d[4]:false,cidade:d?d[0]:'',popUrb:d&&d[1]!=null?d[1]:''};
+  const sv=CFG.lojas[l]||{},c=Object.assign(base,sv);
+  if(sv.tipo===undefined){const m={novo:['conceito',true],antigo:['antigo',true],quiosque:['quiosque',true],sem:['conceito',false]}[sv.layout];if(m){c.tipo=m[0];c.marcado=m[1];}}
+  delete c.layout;CFG.lojas[l]=c;});
+const eNovo=l=>{const c=CFG.lojas[l];return !!c.marcado&&TIPOS_NOVOS.indexOf(c.tipo)>=0;};
+const eQuiosque=l=>CFG.lojas[l].tipo==='quiosque';
+const MARCAS={};for(const r of (RAW.recs||[])){if((r[4]||0)&48){const ym=+r[0].slice(0,4)*100+ +r[0].slice(5,7);MARCAS[ym]=true;}}
+const maxY=+MAXDS.slice(0,4),maxM=+MAXDS.slice(5,7),maxD=+MAXDS.slice(8,10);
+
+/* ---------- ciclos (Dez-Fev, Mar-Mai, Jun-Ago, Set-Nov) ---------- */
+function cicloMeses(id){const y=Math.floor(id/100),m=id%100,o=[];for(let i=0;i<3;i++){let mm=m+i,yy=y;if(mm>12){mm-=12;yy++;}o.push([yy,mm]);}return o;}
+function cicloNome(id){const ms=cicloMeses(id);return MESN[ms[0][1]-1]+'–'+MESN[ms[2][1]-1]+'/'+ms[2][0];}
+const CICLOS=[];
+for(let y=maxY-1;y<=maxY;y++)for(const m of [3,6,9,12]){const id=y*100+m,ms=cicloMeses(id);
+  const ini=ms[0][0]*100+ms[0][1],fim=ms[2][0]*100+ms[2][1],mi=+MINDS.slice(0,4)*100+ +MINDS.slice(5,7),mf=maxY*100+maxM;
+  if(ini<=mf&&fim>=mi)CICLOS.push(id);}
+ST.ciclo=CICLOS.length?CICLOS[CICLOS.length-1]:null;
+if(CICLOS.indexOf(ST.ciclo)<0)ST.ciclo=null;
+
+/* ---------- metas e classes ---------- */
+const M=()=>CFG.metas;
+const lojasAtivas=()=>LOJAS.filter(l=>CFG.lojas[l].ativo);
+function escopoLojas(){return ST.esc==='grupo'?lojasAtivas():[ST.esc];}
+function metaLoja(ind,cls,l){const m=M()[ind][cls];return CFG.lojas[l].cid70?m[1]:m[0];}
+function classeDe(v,metas){let r=0;for(let i=1;i<4;i++)if(v+1e-9>=metas[CL[i]])r=i;return r;}
+function cicloDU(id){
+  const ms=cicloMeses(id);let tot=0,el=0;
+  ms.forEach(([y,m])=>{const t=DU.soma(y,m,1,dim(y,m));tot+=t;
+    if(y*100+m<maxY*100+maxM)el+=t;else if(y===maxY&&m===maxM)el+=DU.soma(y,m,1,maxD);});
+  return {tot,el,rem:Math.max(0,tot-el)};
+}
+
+/* ---------- PEX: planilha importada (nota Geral 0–1) ou valor digitado ---------- */
+function pexImp(l,id){const n=((CFG.pexImp||{}).notas||{})[id];return n&&n[l]?n[l]:null;}
+function pexDe(l,id){const m=(CFG.pex[id]||{})[l];if(m!==''&&m!=null&&!isNaN(m))return +m;const i=pexImp(l,id);return i?i.geral:null;}
+const MESPT={JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12};
+function cicloDoPex(med){ // "Out_Nov_Dez_2026" -> ciclo de classificação que começa um mês antes (Set/2026 = 202609)
+  const m=String(med||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().match(/^([A-Z]{3})[_ \-]+([A-Z]{3})[_ \-]+([A-Z]{3})[_ \-]+(\d{4})/);
+  if(!m||!MESPT[m[1]])return null;let mm=MESPT[m[1]]-1,yy=+m[4];if(mm<1){mm=12;yy--;}return yy*100+mm;}
+function lojaDoPex(cod,cidade){
+  const c=normS(cod),ci=normS(cidade);
+  for(const l of LOJAS){const k=(l.match(/\(([^)]+)\)/)||[])[1];if(k&&normS(k)===c)return l;}
+  const porCidade=LOJAS.filter(l=>normS(l).replace(/\s*\(.*\)\s*$/,'')===ci);
+  return porCidade.length===1?porCidade[0]:null;}
+async function lerPex(file){
+  await parent.__painel.xlsx();const X=parent.XLSX;
+  const wb=X.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
+  const rows=X.utils.sheet_to_json(ws,{defval:''});if(!rows.length)throw new Error('A planilha está vazia.');
+  const val=(r,nm)=>{for(const k of Object.keys(r))if(normS(k)===nm)return r[k];return '';};
+  const notas={},sem=[];let n=0;
+  const pc=v=>{v=parseFloat(String(v).replace(',','.'));return isNaN(v)?null:(v<=1.5?v*100:v);};
+  rows.forEach(r=>{
+    const id=cicloDoPex(val(r,'MEDICAO')),g=pc(val(r,'GERAL'));if(!id||g==null)return;
+    const l=lojaDoPex(val(r,'COD LOJA'),val(r,'CIDADE'));
+    if(!l){sem.push(String(val(r,'COD LOJA'))||'?');return;}
+    (notas[id]=notas[id]||{})[l]={geral:g,atitude:pc(val(r,'ATITUDE')),gestao:pc(val(r,'GESTAO')),iv:pc(val(r,'IDENTIDADE VISUAL')),visitas:+val(r,'VISITAS')||0};n++;});
+  if(!n)throw new Error('Não encontrei colunas Cód Loja, Medição e Geral.');
+  CFG.pexImp={em:new Date().toISOString().slice(0,10),arquivo:file.name,notas,semLoja:[...new Set(sem)]};
+  return {n,ciclos:Object.keys(notas).map(Number),sem:CFG.pexImp.semLoja};
+}
+
+/* ---------- cálculo principal ---------- */
+function calcular(){
+  const id=ST.ciclo;if(!id)return null;
+  const ms=cicloMeses(id),du=cicloDU(id),lj=escopoLojas();
+  const proj=ST.modo==='proj'&&du.el>0;
+  const res={id,du,lj,ind:{},porLoja:{}};
+  const tot=(l,campo)=>{let s=0;ms.forEach(([y,m])=>{const a=(AGG[l]||{})[y*100+m];if(a)s+=campo(a);});return s;};
+  const realVal=(l,ind)=>{
+    let real;
+    if(ind==='gross')real=tot(l,a=>a.conta+a.controle+a.blm);
+    else if(ind==='bl')real=tot(l,a=>a.bl);
+    else real=tot(l,a=>a.tv);
+    return real+(((CFG.adj[id]||{})[l]||{})[ind]||0);
+  };
+  const lojaVal=(l,ind)=>{const real=realVal(l,ind),pr=du.el>0?real/du.el*du.rem:0;return proj?real+pr:real;};
+  const abastLoja=l=>{let n=0,any=false;ms.forEach(([y,m])=>{const v=(CFG.abast[y*100+m]||{})[l];if(v!==''&&v!=null&&!isNaN(v)){n+=+v;any=true;}});return any?n:null;};
+  lj.forEach(l=>{res.porLoja[l]={};});
+  ['gross','bl','tv'].forEach(ind=>{
+    const elig=ind==='gross'?lj:lj.filter(l=>CFG.lojas[l].cabeada);
+    if(!elig.length){res.ind[ind]={pend:true,motivo:'nenhuma loja cabeada'};return;}
+    let soma=0,realS=0;lj.forEach(l=>{const v=lojaVal(l,ind);res.porLoja[l][ind]=v/3;soma+=v;realS+=realVal(l,ind);});
+    const val=soma/3/elig.length,metas={};
+    CL.slice(1).forEach(c=>{metas[c]=elig.reduce((a,l)=>a+metaLoja(ind,c,l),0)/elig.length;});
+    res.ind[ind]={val,metas,cls:classeDe(val,metas),n:elig.length,real:realS,soma};
+  });
+  {// abastecimento
+    const com=lj.filter(l=>abastLoja(l)!=null);
+    if(!com.length||com.length<lj.length&&false)res.ind.abast={pend:true,motivo:'informe os smartphones faturados'};
+    else{let s=0;lj.forEach(l=>{const v=abastLoja(l);res.porLoja[l].abast=v==null?null:v/3;s+=v||0;});
+      const val=s/3/lj.length,metas={};CL.slice(1).forEach(c=>{metas[c]=lj.reduce((a,l)=>a+metaLoja('abast',c,l),0)/lj.length;});
+      res.ind.abast={val,metas,cls:classeDe(val,metas),n:lj.length,soma:s,parcial:com.length<lj.length};}
+  }
+  {// pex
+    const vs=lj.map(l=>pexDe(l,id)).filter(v=>v!=null);
+    lj.forEach(l=>{res.porLoja[l].pex=pexDe(l,id);});
+    if(!vs.length)res.ind.pex={pend:true,motivo:'informe a nota do PEX'};
+    else{const val=vs.reduce((a,b)=>a+b,0)/vs.length,metas={select:M().pex.select,prime:M().pex.prime,elite:M().pex.elite};
+      res.ind.pex={val,metas,cls:classeDe(val,metas),n:vs.length,parcial:vs.length<lj.length};}
+  }
+  {// estrutural
+    const el=lj.filter(l=>!eQuiosque(l)),conhecidas=lj.filter(l=>CFG.lojas[l].tipo);
+    const nov=el.filter(eNovo),novos=nov.length,naoMarc=el.filter(l=>!eNovo(l));
+    if(!conhecidas.length)res.ind.estr={pend:true,motivo:'informe o layout das lojas'};
+    else{
+      const e=M().estr,pct=el.length?novos/el.length*100:0;let cls=0;
+      if(ST.esc==='grupo'){
+        if(el.length>=e.select.lojas&&novos>=e.select.novos)cls=1;
+        if(el.length>=e.prime.lojas&&pct>=e.prime.pct)cls=2;
+        if(el.length>=e.elite.lojas&&pct>=e.elite.pct)cls=3;
+      }else{cls=(novos>=1)?1:0;}
+      res.ind.estr={cls,val:novos,total:el.length,pct,estr:true,naoMarc};
+    }
+  }
+  // classificação final: menor classe entre os critérios medidos
+  const medidos=IND.map(i=>res.ind[i.id]).filter(x=>x&&!x.pend);
+  res.pend=IND.filter(i=>res.ind[i.id]&&res.ind[i.id].pend).map(i=>i.nome);
+  res.final=medidos.length?Math.min.apply(null,medidos.map(x=>x.cls)):0;
+  res.completo=res.pend.length===0;
+  return res;
+}
+
+/* ---------- desenho ---------- */
+function chip(c,extra){return `<span class="chip ${CL[c]}">${CLN[CL[c]]}${extra||''}</span>`;}
+function render(skipPan){
+  const R=calcular();
+  $('baseInfo').textContent=`Base do Ritmo Comercial até ${MAXDS.split('-').reverse().join('/')} · ${LOJAS.length} lojas`;
+  // filtros
+  $('fCiclo').innerHTML=CICLOS.map(c=>`<button class="pill" data-c="${c}" aria-pressed="${c===ST.ciclo}">${cicloNome(c)}</button>`).join('');
+  $('fEsc').innerHTML=`<button class="pill" data-e="grupo" aria-pressed="${ST.esc==='grupo'}">Grupo (média das lojas)</button>`+LOJAS.map(l=>`<button class="pill" data-e="${esc(l)}" aria-pressed="${ST.esc===l}">${esc(nome(l))}</button>`).join('');
+  $('fAlvo').innerHTML=['select','prime','elite'].map(c=>`<button class="pill" data-a="${c}" aria-pressed="${ST.alvo===c}">${CLN[c]}</button>`).join('');
+  $('fModo').innerHTML=`<button class="pill" data-m="proj" aria-pressed="${ST.modo==='proj'}">Projeção até o fim do ciclo</button><button class="pill" data-m="real" aria-pressed="${ST.modo==='real'}">Realizado até hoje</button>`;
+  // avisos
+  const av=[];
+  const marcado=ST.ciclo&&cicloMeses(ST.ciclo).some(([y,m])=>MARCAS[y*100+m]);
+  if(!marcado)av.push('<div class="note warn">As vendas deste ciclo ainda não têm a marcação de <b>dependente</b> e de <b>BL Móvel</b>. Envie em <b>Importar dados</b> o arquivo deste ciclo (do primeiro dia do ciclo até hoje, modo "Atualizar só os dias do arquivo") para o Gross ficar correto; até lá ele inclui dependentes e não inclui BL Móvel (use os ajustes no fim da página).</div>');
+  if(!CFG.confirmado)av.push('<div class="note warn">Confirme em <b>Parâmetros e dados manuais</b> (no fim da página) quais lojas são de cidade pequena, quais são cabeadas e o layout de cada uma. As metas dependem disso.</div>');
+  $('avisos').innerHTML=av.join('');
+  if(!R){$('badge').innerHTML='<div class="k">Sem dados no período</div>';return;}
+  // selo
+  const du=R.du;
+  $('badge').innerHTML=`<div class="k">${ST.esc==='grupo'?'Classificação do grupo':'Classificação da loja'} · ${cicloNome(R.id)}</div><div class="v ${CL[R.final]}">${CLN[CL[R.final]].toUpperCase()}</div>
+    <div class="s">${R.completo?'todos os critérios medidos':'parcial: faltam '+esc(R.pend.join(', '))} · ${ST.modo==='proj'?'projeção':'realizado'} · ${nf(du.el,1)} de ${nf(du.tot,1)} dias úteis</div>
+    <div class="s" style="margin-top:6px;color:#fff"><b>Mirando ${CLN[ST.alvo]}:</b> ${(()=>{const ai=CL.indexOf(ST.alvo),ab=IND.filter(x=>R.ind[x.id]&&!R.ind[x.id].pend&&R.ind[x.id].cls<ai).map(x=>x.nome);return ab.length?'abaixo em '+esc(ab.join(', ')):'todos os critérios medidos estão na meta';})()}</div>`;
+  $('steps').innerHTML=CL.map((c,i)=>{
+    const lim=IND.filter(x=>R.ind[x.id]&&!R.ind[x.id].pend&&R.ind[x.id].cls<i).map(x=>x.nome);
+    return `<div class="step ${i<=R.final?'on':''}" ${c===ST.alvo?'style="outline:2px dashed var(--red)"':''}><b>${CLN[c]}</b><span>${i===0?'sem metas mínimas':(lim.length?'falta: '+esc(lim.join(', ')):'todas as metas atingidas')}</span></div>`;}).join('');
+  // cartões
+  $('cards').innerHTML=IND.map(i=>cartao(i,R)).join('');
+  // tabela por loja
+  tabLoja(R);tabGross();if(!skipPan)paineis();notaRegras();
+}
+function barra(x,fmt){
+  const mx=Math.max(x.metas.elite*1.2,x.val*1.05,1);
+  const pos=v=>Math.min(100,v/mx*100);
+  return `<div class="track"><div class="fill ${CL[x.cls]}" style="width:${pos(x.val)}%"></div>`+
+   ['select','prime','elite'].map(c=>`<div class="tick" style="left:${pos(x.metas[c])}%"><i>${CLN[c]}</i><u>${fmt(x.metas[c])}</u></div>`).join('')+`</div>`;
+}
+function falta(i,x,R){
+  const ar=ST.alvo,ai=CL.indexOf(ar),meta=x.metas[ar],un=i.id==='pex'?'ponto(s)':'por PDV/mês';
+  if(x.cls>=ai){
+    const g=x.val-meta,tot=g*3*x.n;
+    return `Meta <b>${CLN[ar]}</b> (${nf(meta,1)}) atingida com <b>${nf(g,1)}</b> de gordura${meta>0?' ('+nf(g/meta*100,0)+'%)':''}${i.id==='pex'?'':' · '+nf(tot,0)+' un acima da meta no ciclo'}.`;
+  }
+  const dif=meta-x.val;
+  if(i.id==='pex')return `Falta <b>${nf(dif,1)}</b> ponto(s) de média para <b>${CLN[ar]}</b> (${nf(meta,1)}).`;
+  const base=`Para <b>${CLN[ar]}</b> (${nf(meta,1)} por PDV/mês) faltam <b>${nf(Math.max(0,dif),1)}</b> por PDV/mês`;
+  if(i.id==='abast'||R.du.rem<=0)return base+'.';
+  const alvoReal=meta*3*x.n,real=x.real,falt=Math.max(0,alvoReal-real);
+  return `${base}: ${nf(falt,0)} un no grupo, <b>${nf(falt/R.du.rem,1)} por dia útil</b> até o fim do ciclo (hoje: ${nf(real/Math.max(R.du.el,1),1)}/dia).`;
+}
+function cartao(i,R){
+  const x=R.ind[i.id];
+  if(!x)return '';
+  if(x.pend)return `<div class="card"><div class="top"><span class="nm">${i.nome}</span><span class="chip pend">Pendente</span></div><div class="need">${esc(x.motivo)}. Preencha em <b>Parâmetros e dados manuais</b>, no fim da página.</div></div>`;
+  const limita=x.cls<CL.indexOf(ST.alvo);
+  if(x.estr){
+    const e=M().estr,ar=ST.alvo;let txt;
+    if(ST.esc!=='grupo')txt='PDV individual: layout novo marcado permite até Select; layout antigo, sem marcação ou quiosque fica em Starter.';
+    else{
+      const nm=x.naoMarc.map(l=>nome(l)),ag=CL.indexOf(ar);
+      txt=`Select: ≥ ${e.select.novos} loja com layout novo marcado · Prime: ≥ ${e.prime.lojas} lojas e ${e.prime.pct}% marcadas · Elite: ≥ ${e.elite.lojas} lojas e ${e.elite.pct}% marcadas.`;
+      if(ar!=='select'&&x.cls<ag){
+        const alvoPct=e[ar].pct,alvoLojas=e[ar].lojas,precisa=Math.ceil(alvoPct/100*x.total-1e-9),falta=Math.max(0,precisa-x.val);
+        txt+=x.total<alvoLojas?` <b>Faltam lojas:</b> são ${x.total} elegíveis e o ${CLN[ar]} pede ${alvoLojas}.`:` Para <b>${CLN[ar]}</b> são necessárias <b>${precisa}</b> de ${x.total}: falta marcar <b>${falta}</b> no IW (${esc(nm.join(', '))}).`;
+      }else if(x.naoMarc.length)txt+=` Sem marcação: ${esc(nm.join(', '))}.`;
+    }
+    return `<div class="card ${limita?'limit':''}"><div class="top"><span class="nm">${i.nome}</span>${chip(x.cls)}</div>
+      <div class="val num">${x.val}<small>de ${x.total} loja(s) com layout novo marcado (${nf(x.pct,0)}%)</small></div>
+      <div class="need">${txt}</div></div>`;
+  }
+  const fmt=v=>nf(v,1);
+  const w=ST.whatif[i.id];
+  let sim='',cls2=x.cls;
+  if(w!=null&&w!==''&&!isNaN(w)){cls2=classeDe(+w,x.metas);}
+  sim=`<div class="sim">Simular média final <input type="number" step="0.1" data-w="${i.id}" value="${w==null?'':w}" placeholder="${fmt(x.val)}">${(w!=null&&w!==''&&!isNaN(w))?`→ ${chip(cls2)}`:''}</div>`;
+  return `<div class="card ${limita?'limit':''}"><div class="top"><span class="nm">${i.nome}</span>${chip(x.cls)}</div>
+    <div class="val num">${fmt(x.val)}<small>${i.un}</small></div>${barra(x,fmt)}
+    <div class="need">${falta(i,x,R)}${x.parcial?' <span class="tag">nem todas as lojas informadas</span>':''}</div>${sim}</div>`;
+}
+function tabLoja(R){
+  const lj=ST.esc==='grupo'?lojasAtivas():[ST.esc];
+  $('lojaSub').textContent='Média mensal de cada loja no ciclo ('+(ST.modo==='proj'?'projetada':'realizada')+') e a classe que ela alcançaria sozinha em cada critério.';
+  const cel=(l,ind)=>{
+    const v=R.porLoja[l]&&R.porLoja[l][ind];
+    if(v==null)return '<td class="num">—</td>';
+    if(ind==='pex'){const c=classeDe(v,M().pex);return `<td class="num">${nf(v,1)} ${chip(c)}</td>`;}
+    if((ind==='bl'||ind==='tv')&&!CFG.lojas[l].cabeada)return `<td class="num">${nf(v,1)} <span class="tag">sem meta</span></td>`;
+    const mt={select:metaLoja(ind,'select',l),prime:metaLoja(ind,'prime',l),elite:metaLoja(ind,'elite',l)};
+    return `<td class="num">${nf(v,1)} ${chip(classeDe(v,mt))}</td>`;};
+  $('tLoja').innerHTML=`<thead><tr><th>Loja</th><th>Gross</th><th>BL Fixa</th><th>TV</th><th>Abast.</th><th>PEX</th></tr></thead><tbody>`+
+    lj.map(l=>`<tr><td>${esc(nome(l))}${CFG.lojas[l].cid70?' <span class="tag">cidade ≤70 mil</span>':''}</td>${['gross','bl','tv','abast','pex'].map(k=>cel(l,k)).join('')}</tr>`).join('')+`</tbody>`;
+}
+function tabGross(){
+  const ms=cicloMeses(ST.ciclo);
+  const lj=escopoLojas();
+  const head=`<thead><tr><th>Loja</th>${ms.map(([y,m])=>`<th>${MESN[m-1]} Conta</th><th>${MESN[m-1]} Controle</th><th>${MESN[m-1]} BL Móvel</th>`).join('')}<th>Total</th><th>Dep. descontados</th></tr></thead>`;
+  let T=ms.map(()=>[0,0,0]),G=0,D=0;
+  const rows=lj.map(l=>{let t=0,d=0;const cells=ms.map(([y,m],i)=>{const a=(AGG[l]||{})[y*100+m]||{conta:0,controle:0,blm:0,dep:0};
+      t+=a.conta+a.controle+a.blm;d+=a.dep;T[i][0]+=a.conta;T[i][1]+=a.controle;T[i][2]+=a.blm;
+      return `<td class="num">${a.conta}</td><td class="num">${a.controle}</td><td class="num">${a.blm}</td>`;}).join('');
+    G+=t;D+=d;return `<tr><td>${esc(nome(l))}</td>${cells}<td class="num"><b>${t}</b></td><td class="num">${d}</td></tr>`;}).join('');
+  const foot=`<tr><td><b>Total</b></td>${T.map(a=>a.map(v=>`<td class="num"><b>${v}</b></td>`).join('')).join('')}<td class="num"><b>${G}</b></td><td class="num"><b>${D}</b></td></tr>`;
+  $('tGross').innerHTML=head+'<tbody>'+rows+foot+'</tbody>';
+}
+function notaRegras(){
+  $('regras').innerHTML='<b>Como a classificação é calculada (manual de remuneração 04.26):</b> é trimestral e usa 6 critérios com o mesmo peso (PEX, Gross Móvel, Estrutural, BL Fixa, TV e Abastecimento). Para entrar numa classe é preciso atingir <b>todas</b> as metas dela; a classe final é a maior em que todas foram cumpridas. Em grupo econômico vale a média por PDV e por mês (soma do ciclo ÷ 3 meses ÷ nº de PDVs elegíveis), com meta ponderada quando há loja em cidade pequena. BL Fixa e TV só têm meta nas lojas em cidade cabeada, mas as vendas das demais entram no resultado. Gross: dependente não conta e migração Controle→Conta também não. Critérios marcados como pendentes não derrubam a classificação enquanto não forem informados. Em projeção, o ritmo médio por dia útil do ciclo até a última venda é mantido até o fim do trimestre.';
+}
+
+/* ---------- parâmetros editáveis (no fundo) ---------- */
+function paineis(){
+  const id=ST.ciclo,ms=cicloMeses(id);
+  const opt=(v,t,sel)=>`<option value="${v}" ${sel?'selected':''}>${t}</option>`;
+  $('pLojas').innerHTML=`<thead><tr><th>Loja</th><th>Ativa</th><th>Cidade</th><th>Pop. urbana</th><th>Cidade ≤ 70 mil</th><th>Cabeada</th><th>Layout</th><th>Marcado no IW</th></tr></thead><tbody>`+
+    LOJAS.map(l=>{const c=CFG.lojas[l];return `<tr><td>${esc(nome(l))}</td>
+      <td><input type="checkbox" data-lj="${esc(l)}" data-f="ativo" ${c.ativo?'checked':''}></td>
+      <td><input type="text" data-lj="${esc(l)}" data-f="cidade" value="${esc(c.cidade||'')}"></td>
+      <td><input type="number" min="0" step="1" data-lj="${esc(l)}" data-f="popUrb" value="${c.popUrb===''||c.popUrb==null?'':c.popUrb}"></td>
+      <td><input type="checkbox" data-lj="${esc(l)}" data-f="cid70" ${c.cid70?'checked':''}></td>
+      <td><input type="checkbox" data-lj="${esc(l)}" data-f="cabeada" ${c.cabeada?'checked':''}></td>
+      <td><select data-lj="${esc(l)}" data-f="tipo">${opt('','não informado',!c.tipo)}${Object.keys(TIPOS).map(k=>opt(k,TIPOS[k],c.tipo===k)).join('')}</select></td>
+      <td><input type="checkbox" data-lj="${esc(l)}" data-f="marcado" ${c.marcado?'checked':''}></td></tr>`;}).join('')+'</tbody>';
+  $('pAbast').innerHTML=`<thead><tr><th>Loja</th>${ms.map(([y,m])=>`<th>${MESN[m-1]}</th>`).join('')}</tr></thead><tbody>`+
+    lojasAtivas().map(l=>`<tr><td>${esc(nome(l))}</td>${ms.map(([y,m])=>`<td><input type="number" min="0" step="1" data-ab="${y*100+m}" data-lj="${esc(l)}" value="${((CFG.abast[y*100+m]||{})[l])==null?'':CFG.abast[y*100+m][l]}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('pPex').innerHTML=`<thead><tr><th>Loja</th><th>Atitude</th><th>Ident. visual</th><th>Gestão</th><th>Geral (planilha)</th><th>Valor manual</th></tr></thead><tbody>`+
+    lojasAtivas().map(l=>{const i=pexImp(l,id),f=v=>v==null?'—':nf(v,1);return `<tr><td>${esc(nome(l))}</td><td class="num">${i?f(i.atitude):'—'}</td><td class="num">${i?f(i.iv):'—'}</td><td class="num">${i?f(i.gestao):'—'}</td><td class="num">${i?'<b>'+f(i.geral)+'</b>':'—'}</td>
+      <td><input type="number" min="0" max="100" step="0.1" data-px="${id}" data-lj="${esc(l)}" value="${((CFG.pex[id]||{})[l])==null?'':CFG.pex[id][l]}" placeholder="${i?'usa a planilha':''}"></td></tr>`;}).join('')+'</tbody>';
+  $('pAdj').innerHTML=`<thead><tr><th>Loja</th><th>Gross</th><th>BL Fixa</th><th>TV</th></tr></thead><tbody>`+
+    lojasAtivas().map(l=>`<tr><td>${esc(nome(l))}</td>${['gross','bl','tv'].map(k=>`<td><input type="number" step="1" data-aj="${id}" data-k="${k}" data-lj="${esc(l)}" value="${(((CFG.adj[id]||{})[l]||{})[k])||''}"></td>`).join('')}</tr>`).join('')+'</tbody>';
+  const m=M();
+  const lin=(nm,ind)=>`<tr><td>${nm}</td>${['select','prime','elite'].map(c=>`<td><input type="number" step="0.1" data-mt="${ind}" data-c="${c}" data-i="0" value="${m[ind][c][0]}"> <input type="number" step="0.1" data-mt="${ind}" data-c="${c}" data-i="1" value="${m[ind][c][1]}"></td>`).join('')}</tr>`;
+  $('pMetas').innerHTML=`<thead><tr><th>Critério</th><th>Select (padrão · ≤70 mil)</th><th>Prime</th><th>Elite</th></tr></thead><tbody>`+
+    lin('Gross Móvel','gross')+lin('BL Fixa','bl')+lin('TV','tv')+lin('Abastecimento','abast')+
+    `<tr><td>PEX (nota)</td>${['select','prime','elite'].map(c=>`<td><input type="number" step="0.1" data-mx="${c}" value="${m.pex[c]}"></td>`).join('')}</tr>
+     <tr><td>Estrutural: lojas mínimas</td><td><input type="number" data-me="select.lojas" value="${m.estr.select.lojas}"></td><td><input type="number" data-me="prime.lojas" value="${m.estr.prime.lojas}"></td><td><input type="number" data-me="elite.lojas" value="${m.estr.elite.lojas}"></td></tr>
+     <tr><td>Estrutural: % layout novo</td><td><span class="sub">≥ 1 loja</span></td><td><input type="number" data-me="prime.pct" value="${m.estr.prime.pct}"></td><td><input type="number" data-me="elite.pct" value="${m.estr.elite.pct}"></td></tr></tbody>`;
+}
+
+/* ---------- salvar ---------- */
+let tmr=null;
+function salvar(){
+  $('salvo').textContent='salvando…';clearTimeout(tmr);
+  tmr=setTimeout(()=>{
+    try{Promise.resolve(parent.__painel.classifSalvar(JSON.stringify(CFG))).then(()=>{$('salvo').textContent='salvo';},e=>{$('salvo').textContent='não salvou: '+(e&&e.message||e);});}
+    catch(e){$('salvo').textContent='não salvou';}
+  },700);
+}
+const setNum=(o,k,v)=>{if(v===''||v==null||isNaN(v))delete o[k];else o[k]=+v;};
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;if(!d)return;
+  if(d.lj&&d.f){const c=CFG.lojas[d.lj];c[d.f]=t.type==='checkbox'?t.checked:(d.f==='popUrb'?(t.value===''?'':+t.value):t.value);if(d.f==='popUrb'&&c.popUrb!=='')c.cid70=c.popUrb<=70000;}
+  else if(d.ab){CFG.abast[d.ab]=CFG.abast[d.ab]||{};setNum(CFG.abast[d.ab],d.lj,t.value);}
+  else if(d.px){CFG.pex[d.px]=CFG.pex[d.px]||{};setNum(CFG.pex[d.px],d.lj,t.value);}
+  else if(d.aj){const a=(CFG.adj[d.aj]=CFG.adj[d.aj]||{});a[d.lj]=a[d.lj]||{};setNum(a[d.lj],d.k,t.value);}
+  else if(d.mt){CFG.metas[d.mt][d.c][+d.i]=+t.value;}
+  else if(d.mx){CFG.metas.pex[d.mx]=+t.value;}
+  else if(d.me){const p=d.me.split('.');CFG.metas.estr[p[0]][p[1]]=+t.value;}
+  else return;
+  salvar();render(!d.f);
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='arqPex'||!e.target.files[0])return;
+  const msg=$('pexMsg');msg.textContent='lendo…';
+  try{const r=await lerPex(e.target.files[0]);msg.textContent=`Lidas ${r.n} notas (${r.ciclos.map(c=>cicloNome(c)).join(', ')})`+(r.sem.length?` · sem loja correspondente: ${r.sem.join(', ')}`:'');salvar();render();}
+  catch(er){msg.textContent=String(er&&er.message||er);}
+  e.target.value='';
+});
+document.addEventListener('input',e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;ST.whatif[w]=e.target.value;
+  const R=calcular(),x=R.ind[w];const c=document.querySelector(`input[data-w="${w}"]`);if(!x||!c)return;
+  const v=e.target.value,box=c.parentElement;
+  const old=box.querySelector('.chip');if(old)old.remove();
+  if(v!==''&&!isNaN(v)){const s=document.createElement('span');s.innerHTML='→ '+chip(classeDe(+v,x.metas));box.appendChild(s);}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){ST.ciclo=+b.dataset.c;ST.whatif={};render();}
+  else if(b.dataset.e){ST.esc=b.dataset.e;ST.whatif={};render();}
+  else if(b.dataset.m){ST.modo=b.dataset.m;ST.whatif={};render();}
+  else if(b.dataset.a){ST.alvo=b.dataset.a;render(true);}
+  else if(b.id==='btnConf'){CFG.confirmado=true;salvar();render();}
+  else if(b.id==='btnMetasPadrao'){CFG.metas=clone(METAS0);salvar();render();}
+});
+if(!ST.ciclo){document.querySelector('.wrap').innerHTML='<div class="note warn">Não há dados do Ritmo Comercial dentro de um ciclo de classificação.</div>';}
+else render();
+})();
+</script>

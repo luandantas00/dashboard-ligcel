@@ -15,11 +15,12 @@ const ABAS = [
   { id: 'aparelhos', nome: 'Aparelhos e Chip', papeis: ['dono', 'admin'] },
   { id: 'receita',   nome: 'Receita',         papeis: ['dono', 'admin'] },
   { id: 'comissao',  nome: 'Comissão e Meta', papeis: ['dono', 'admin', 'gerente'] },
+  { id: 'classif',   nome: 'Classificação',   papeis: ['dono', 'admin'] },
   { id: 'simulador', nome: 'Simulador AA',    papeis: ['dono', 'admin'] },
   { id: 'cadastros', nome: 'Cadastros',       papeis: ['dono', 'admin', 'gerente'] },
   { id: 'dados',     nome: 'Importar dados',  papeis: ['dono', 'admin'] }
 ];
-const ICONES = {'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICONES = {'classif': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
 const icoSvg = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[id] || '') + '</svg>';
 const PODE_CRIAR = { dono: ['admin', 'gerente', 'vendedor'], admin: ['admin', 'gerente', 'vendedor'], gerente: ['vendedor'] };
 
@@ -217,6 +218,7 @@ function irPara(id) {
   if (id === 'empresas') return abrirEmpresas();
   if (id === 'receita') return abrirReceita();
   if (id === 'comissao') return abrirComissao();
+  if (id === 'classif') return abrirClassif();
   if (id === 'simulador') return abrirSimulador();
   if (id === 'cadastros') return abrirCadastros();
   if (id === 'dados') return abrirDados();
@@ -392,6 +394,18 @@ async function abrirReceita() {
   } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
 }
 
+async function abrirClassif() {
+  carregando();
+  try {
+    if (!gestao()) return aviso('Sem acesso', 'A Classificação é exclusiva do dono e do empresário.');
+    const ritmo = await lerDataset('ritmo');
+    if (!ritmo || !ritmo.recs || !ritmo.recs.length) return aviso('Ainda sem dados', 'Carregue a base do Ritmo Comercial em <b>Importar dados</b>: a classificação usa essa mesma base.');
+    S.classif = (await lerDataset('classificacao')) || null;
+    const prelude = 'window.__RITMO=' + jsonSeguro(ritmo) + ';window.__CLASSIF=' + jsonSeguro(S.classif) + ';';
+    colocarIframe(montarDoc(await texto('apps/classificacao.html'), prelude, ''));
+  } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
+}
+
 async function abrirSimulador() {
   carregando();
   try {
@@ -474,6 +488,12 @@ window.__painel = {
     cur.atualizado = new Date().toISOString();
     await gravar([{ chave: 'aparelhos', loja_id: null, payload: { seed: S.aparelhos.seed, excl: S.aparelhos.excl || [], page } }]);
     return true;
+  },
+  xlsx: async () => { await carregarXLSX(); return true; },
+  classifSalvar: async (txt) => {
+    if (!gestao()) throw new Error('Sem permissão.');
+    const d = JSON.parse(txt); if (!d || typeof d !== 'object') throw new Error('Configuração inválida.');
+    await gravar([{ chave: 'classificacao', loja_id: null, payload: d }]); S.classif = d; return true;
   },
   receitaSalvar: async (txt) => {
     if (!gestao()) throw new Error('Sem permissão.');
@@ -626,9 +646,10 @@ function montarRitmo(linhas, raw, modo) {
   linhas.forEach(x => {
     const kp = DP[x.tipo], ki = (kp && kp !== 'NAO CONSIDERAR') ? KPIS.indexOf(kp) : -1;
     const ap = x.valor > LIM_APARELHO, seg = x.plano === MK.seg, port = x.plano === MK.port, troca = x.motivo === MK.troca;
-    if (ki < 0 && !ap && !seg && !port && !troca) return;
+    const dep = ki >= 0 && /dependente/i.test(x.tipo || ''), bm = norm(x.tipo) === 'ATIVACAO INTERNET';
+    if (ki < 0 && !ap && !seg && !port && !troca && !bm) return;
     let op = -1, cl = -1; if (port) { op = OPERS.indexOf(oOK(x.oper)); cl = classeDe(x.atend); }
-    novos.push({ ds: x.ds, loja: x.loja, vend: x.vend, ki, f: (ap ? 1 : 0) | (seg ? 2 : 0) | (port ? 4 : 0) | (troca ? 8 : 0), valor: ap ? Math.round(x.valor * 100) / 100 : 0, op, cl });
+    novos.push({ ds: x.ds, loja: x.loja, vend: x.vend, ki, f: (ap ? 1 : 0) | (seg ? 2 : 0) | (port ? 4 : 0) | (troca ? 8 : 0) | (dep ? 16 : 0) | (bm ? 32 : 0), valor: ap ? Math.round(x.valor * 100) / 100 : 0, op, cl });
   });
   const ini = linhas.reduce((a, x) => x.ds < a ? x.ds : a, '9999-99-99'), fim = linhas.reduce((a, x) => x.ds > a ? x.ds : a, '0000-00-00');
   let objs = novos.slice(), vols = Object.assign({}, volume), trocados = 0;

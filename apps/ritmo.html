@@ -2223,8 +2223,9 @@ function lerPlanilha(ab){
   linhas.forEach(x=>{
     const kp=DP[x.tipo],ki=(kp&&kp!=='NAO CONSIDERAR')?KPIS.indexOf(kp):-1;
     const ap=x.valor>LIM,seg=x.plano===MK.seg,port=x.plano===MK.port,troca=x.motivo===MK.troca;
-    if(ki<0&&!ap&&!seg&&!port&&!troca)return;
-    const f=(ap?1:0)|(seg?2:0)|(port?4:0)|(troca?8:0);
+    const dep=ki>=0&&/dependente/i.test(x.tipo||''),bm=norm(x.tipo)==='ativacao internet';
+    if(ki<0&&!ap&&!seg&&!port&&!troca&&!bm)return;
+    const f=(ap?1:0)|(seg?2:0)|(port?4:0)|(troca?8:0)|(dep?16:0)|(bm?32:0);
     let op=-1,cl=-1;
     if(port){op=OPERS.indexOf(oOK(x.oper,OPERS));cl=classeDe(x.atend);}
     novos.push({ds:x.ds,loja:x.loja,vend:x.vend,ki,f,valor:ap?Math.round(x.valor*100)/100:0,op,cl});
