@@ -91,6 +91,57 @@ details.fundo[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12
 @media (max-width:900px){
   .result{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:1fr}
   .flabel{width:100%}}
+
+/* placar e linhas de meta */
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:center}
+.tile{border:1px solid var(--hero-line);background:var(--hero2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--hero-mut)}
+.tile span{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.tile.ok span{color:#5BE08F}.tile.no span{color:#FF8A80}.tile.pd span{color:#F5C451}
+.ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:800;color:#0b0b0b}
+.tile.ok .ic{background:#5BE08F}.tile.no .ic{background:#FF8A80}.tile.pd .ic{background:#F5C451}
+.mrow{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mrow.big{padding:20px;background:var(--surface);border-width:2px}
+.mrow.ok{border-left:6px solid var(--up)}.mrow.no{border-left:6px solid var(--down)}.mrow.pend{border-left:6px solid var(--warn)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mt{font-size:15px;font-weight:800}.big .mt{font-size:19px}
+.st{font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.st.ok{background:var(--up-bg);color:var(--up)}.st.no{background:var(--down-bg);color:var(--down)}.st.pd{background:var(--warn-bg);color:var(--warn)}
+.mnums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mnums>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mnums small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.mnums b{font-size:22px;font-weight:800;font-family:var(--mono);letter-spacing:-.02em}.big .mnums b{font-size:30px}
+.mnums em{font-style:normal;font-size:12px;color:var(--muted)}
+.mnums .destaque b{color:var(--c-elite)}.mnums .destaque.okv b{color:var(--up)}
+.mbar{position:relative;height:14px;background:var(--grid);border-radius:8px;margin:4px 0 18px}
+.mbar i{position:absolute;top:0;bottom:0;left:0;border-radius:8px}
+.mbar i.p{background:repeating-linear-gradient(45deg,var(--c-select) 0 6px,transparent 6px 12px);opacity:.45}
+.mbar i.r{background:var(--c-select)}.mbar.ok i.r{background:var(--up)}
+.mbar .mk{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
+.mbar .mk u{position:absolute;top:100%;left:50%;transform:translateX(-50%);text-decoration:none;font-size:10px;font-weight:700;color:var(--ink2);margin-top:2px;white-space:nowrap}
+.mfoot{font-size:13px;color:var(--ink2)}.mfoot b{color:var(--ink)}
+.sim{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}.sim input{width:70px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* lojas */
+.lg{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(5,minmax(0,1fr));gap:8px 12px;align-items:center}
+.lg .h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.lg .n{font-weight:700;display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid var(--grid)}
+.lg .n small{font-weight:500;color:var(--muted);font-size:11.5px}
+.lg .gr{font-weight:800}
+.lc{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid var(--grid);min-width:0}
+.lc .lv{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.lc .lv b{font-size:16px;font-family:var(--mono)}.lc .lv span{font-size:11.5px;color:var(--muted)}
+.mini{height:6px;background:var(--grid);border-radius:4px;overflow:hidden}.mini i{display:block;height:100%;border-radius:4px;background:var(--up)}
+.lc.warn .mini i{background:#E0A100}.lc.no .mini i{background:var(--down)}.lc.nm .mini i{background:var(--c-starter)}
+.lc .lp{font-size:11.5px;font-weight:700}.lc.ok .lp{color:var(--up)}.lc.warn .lp{color:var(--warn)}.lc.no .lp{color:var(--down)}.lc.nm .lp{color:var(--muted)}
+.gcols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center}
+.comp{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.comp div{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}
+.comp small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}.comp b{font-size:20px;font-family:var(--mono)}
+@media (max-width:900px){
+  .placar{grid-template-columns:repeat(2,1fr)}.mgrid{grid-template-columns:1fr}.mnums{grid-template-columns:repeat(2,1fr)}
+  .gcols{grid-template-columns:1fr}
+  .lg{grid-template-columns:1fr 1fr}.lg .h{display:none}.lg .n{grid-column:1/-1;border-top:2px solid var(--line);margin-top:6px}
+  .lc[data-l]::before{content:attr(data-l);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}}
 </style>
 
 <div class="wrap">
@@ -107,21 +158,24 @@ details.fundo[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12
     <div id="avisos" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="result">
       <div class="badge" id="badge"></div>
-      <div class="steps" id="steps"></div>
+      <div class="placar" id="steps"></div>
     </div>
   </header>
 
-  <section>
-    <div class="grid" id="cards"></div>
+  <section class="sec" id="secMeta">
+    <div><h2 id="metaTit"></h2><div class="sub" id="metaSub"></div></div>
+    <div id="rowGross"></div>
+    <div class="mgrid" id="rows"></div>
   </section>
 
   <section class="sec">
-    <div><h2>Resultado por loja</h2><div class="sub" id="lojaSub"></div></div>
-    <div style="overflow-x:auto"><table id="tLoja"></table></div>
+    <div><h2>Contribuição de cada loja</h2><div class="sub" id="lojaSub"></div></div>
+    <div id="lojaGrid"></div>
   </section>
 
   <section class="sec">
     <div><h2>Gross Móvel mês a mês</h2><div class="sub">Conta (titular), Controle (ativação e migração pré para controle) e BL Móvel. Dependente não conta.</div></div>
+    <div class="gcols"><div id="gChart"></div><div id="gResumo"></div></div>
     <div style="overflow-x:auto"><table id="tGross"></table></div>
   </section>
 
@@ -195,7 +249,8 @@ const ST={ciclo:null,esc:'grupo',modo:'proj',alvo:'prime',whatif:{}};
 /* ---------- base do Ritmo: loja por vendedor (mesma regra do Ritmo) ---------- */
 const L=RAW.lojas||[],V=RAW.vendedores||[],K=RAW.kpis||[];
 const regras=(RAW.regrasLoja||[]).map(r=>({loja:r.loja,desde:r.desde||'0000-00-00',vends:(r.vendedores||[]).map(v=>String(v).toUpperCase())}));
-const lojaDe=(vend,ds,loja)=>{for(const r of regras)if(r.vends.indexOf(vend)>=0&&ds>=r.desde)return r.loja;return loja;};
+/* Classificação usa a loja exatamente como veio na base (sem mover vendedores). A validação por código de comissão fica para depois. */
+const lojaDe=(vend,ds,loja)=>loja;
 const AGG={};let MAXDS='0000-00-00',MINDS='9999-99-99',TEMMARCA=false;
 for(const r of (RAW.recs||[])){
   const ds=r[0],f=r[4]||0,ki=r[3];
@@ -299,10 +354,10 @@ function calcular(){
   ['gross','bl','tv'].forEach(ind=>{
     const elig=ind==='gross'?lj:lj.filter(l=>CFG.lojas[l].cabeada);
     if(!elig.length){res.ind[ind]={pend:true,motivo:'nenhuma loja cabeada'};return;}
-    let soma=0,realS=0;lj.forEach(l=>{const v=lojaVal(l,ind);res.porLoja[l][ind]=v/3;soma+=v;realS+=realVal(l,ind);});
+    let soma=0,realS=0,projS=0;lj.forEach(l=>{const v=lojaVal(l,ind),rv=realVal(l,ind);res.porLoja[l][ind]=v/3;soma+=v;realS+=rv;projS+=rv+(du.el>0?rv/du.el*du.rem:0);});
     const val=soma/3/elig.length,metas={};
     CL.slice(1).forEach(c=>{metas[c]=elig.reduce((a,l)=>a+metaLoja(ind,c,l),0)/elig.length;});
-    res.ind[ind]={val,metas,cls:classeDe(val,metas),n:elig.length,real:realS,soma};
+    res.ind[ind]={val,metas,cls:classeDe(val,metas),n:elig.length,real:realS,soma,proj:projS};
   });
   {// abastecimento
     const com=lj.filter(l=>abastLoja(l)!=null);
@@ -362,86 +417,139 @@ function render(skipPan){
   $('badge').innerHTML=`<div class="k">${ST.esc==='grupo'?'Classificação do grupo':'Classificação da loja'} · ${cicloNome(R.id)}</div><div class="v ${CL[R.final]}">${CLN[CL[R.final]].toUpperCase()}</div>
     <div class="s">${R.completo?'todos os critérios medidos':'parcial: faltam '+esc(R.pend.join(', '))} · ${ST.modo==='proj'?'projeção':'realizado'} · ${nf(du.el,1)} de ${nf(du.tot,1)} dias úteis</div>
     <div class="s" style="margin-top:6px;color:#fff"><b>Mirando ${CLN[ST.alvo]}:</b> ${(()=>{const ai=CL.indexOf(ST.alvo),ab=IND.filter(x=>R.ind[x.id]&&!R.ind[x.id].pend&&R.ind[x.id].cls<ai).map(x=>x.nome);return ab.length?'abaixo em '+esc(ab.join(', ')):'todos os critérios medidos estão na meta';})()}</div>`;
-  $('steps').innerHTML=CL.map((c,i)=>{
-    const lim=IND.filter(x=>R.ind[x.id]&&!R.ind[x.id].pend&&R.ind[x.id].cls<i).map(x=>x.nome);
-    return `<div class="step ${i<=R.final?'on':''}" ${c===ST.alvo?'style="outline:2px dashed var(--red)"':''}><b>${CLN[c]}</b><span>${i===0?'sem metas mínimas':(lim.length?'falta: '+esc(lim.join(', ')):'todas as metas atingidas')}</span></div>`;}).join('');
-  // cartões
-  $('cards').innerHTML=IND.map(i=>cartao(i,R)).join('');
-  // tabela por loja
-  tabLoja(R);tabGross();if(!skipPan)paineis();notaRegras();
+  $('steps').innerHTML=placar(R);
+  $('metaTit').textContent=`Meta ${CLN[ST.alvo]} aplicada sobre o todo`;
+  $('metaSub').textContent=`Meta do grupo = soma das metas ${CLN[ST.alvo]} de cada loja, nos 3 meses do ciclo. Resultado = tudo que o grupo vendeu no ciclo.`;
+  $('rowGross').innerHTML=linhaMeta(IND[1],R,true);
+  $('rows').innerHTML=[IND[3],IND[4],IND[5],IND[0],IND[2]].map(i=>linhaMeta(i,R,false)).join('');
+  gridLoja(R);tabGross(R);if(!skipPan)paineis();notaRegras();
 }
-function barra(x,fmt){
-  const mx=Math.max(x.metas.elite*1.2,x.val*1.05,1);
-  const pos=v=>Math.min(100,v/mx*100);
-  return `<div class="track"><div class="fill ${CL[x.cls]}" style="width:${pos(x.val)}%"></div>`+
-   ['select','prime','elite'].map(c=>`<div class="tick" style="left:${pos(x.metas[c])}%"><i>${CLN[c]}</i><u>${fmt(x.metas[c])}</u></div>`).join('')+`</div>`;
+const fN=v=>nf(v,0);
+/* estado de cada critério frente à meta escolhida (Prime por padrão) */
+function estado(i,R){
+  const x=R.ind[i.id];if(!x)return null;
+  const ar=ST.alvo,ai=CL.indexOf(ar);
+  if(x.pend)return {pend:true,x,txt:x.motivo};
+  if(x.estr)return {x,ok:x.cls>=ai};
+  if(i.id==='pex')return {x,ok:x.cls>=ai,meta:x.metas[ar],val:x.val};
+  const metaTot=x.metas[ar]*3*x.n,mt=ST.modo==='proj'&&i.id!=='abast';
+  const real=i.id==='abast'?x.soma:x.real,proj=i.id==='abast'?x.soma:x.proj,w=+ST.whatif[i.id]||0;
+  const ref=(mt?proj:real)+w;
+  return {x,ok:ref+1e-9>=metaTot,metaTot,metaMes:metaTot/3,real,proj,w,ref,falta:Math.max(0,metaTot-real)};
 }
-function falta(i,x,R){
-  const ar=ST.alvo,ai=CL.indexOf(ar),meta=x.metas[ar],un=i.id==='pex'?'ponto(s)':'por PDV/mês';
-  if(x.cls>=ai){
-    const g=x.val-meta,tot=g*3*x.n;
-    return `Meta <b>${CLN[ar]}</b> (${nf(meta,1)}) atingida com <b>${nf(g,1)}</b> de gordura${meta>0?' ('+nf(g/meta*100,0)+'%)':''}${i.id==='pex'?'':' · '+nf(tot,0)+' un acima da meta no ciclo'}.`;
-  }
-  const dif=meta-x.val;
-  if(i.id==='pex')return `Falta <b>${nf(dif,1)}</b> ponto(s) de média para <b>${CLN[ar]}</b> (${nf(meta,1)}).`;
-  const base=`Para <b>${CLN[ar]}</b> (${nf(meta,1)} por PDV/mês) faltam <b>${nf(Math.max(0,dif),1)}</b> por PDV/mês`;
-  if(i.id==='abast'||R.du.rem<=0)return base+'.';
-  const alvoReal=meta*3*x.n,real=x.real,falt=Math.max(0,alvoReal-real);
-  return `${base}: ${nf(falt,0)} un no grupo, <b>${nf(falt/R.du.rem,1)} por dia útil</b> até o fim do ciclo (hoje: ${nf(real/Math.max(R.du.el,1),1)}/dia).`;
+function barraMeta(meta,real,proj,max,ok,label){
+  const pm=meta/max*100,pr=Math.min(100,real/max*100),pp=Math.min(100,Math.max(real,proj)/max*100);
+  return `<div class="mbar ${ok?'ok':''}">${proj>real?`<i class="p" style="width:${pp}%"></i>`:''}<i class="r" style="width:${pr}%"></i><div class="mk" style="left:${pm}%"><u>${label}</u></div></div>`;
 }
-function cartao(i,R){
-  const x=R.ind[i.id];
-  if(!x)return '';
-  if(x.pend)return `<div class="card"><div class="top"><span class="nm">${i.nome}</span><span class="chip pend">Pendente</span></div><div class="need">${esc(x.motivo)}. Preencha em <b>Parâmetros e dados manuais</b>, no fim da página.</div></div>`;
-  const limita=x.cls<CL.indexOf(ST.alvo);
+function linhaMeta(i,R,big){
+  const e=estado(i,R),ar=ST.alvo,A=CLN[ar];
+  if(!e)return '';
+  const head=(t,c)=>`<div class="mh"><div class="mt">${i.nome}</div><span class="st ${c}">${t}</span></div>`;
+  if(e.pend)return `<div class="mrow pend ${big?'big':''}">${head('Pendente','pd')}<div class="mfoot">${esc(e.txt)}. Preencha no fim da página, em Parâmetros e dados manuais.</div></div>`;
+  const x=e.x;
   if(x.estr){
-    const e=M().estr,ar=ST.alvo;let txt;
-    if(ST.esc!=='grupo')txt='PDV individual: layout novo marcado permite até Select; layout antigo, sem marcação ou quiosque fica em Starter.';
-    else{
-      const nm=x.naoMarc.map(l=>nome(l)),ag=CL.indexOf(ar);
-      txt=`Select: ≥ ${e.select.novos} loja com layout novo marcado · Prime: ≥ ${e.prime.lojas} lojas e ${e.prime.pct}% marcadas · Elite: ≥ ${e.elite.lojas} lojas e ${e.elite.pct}% marcadas.`;
-      if(ar!=='select'&&x.cls<ag){
-        const alvoPct=e[ar].pct,alvoLojas=e[ar].lojas,precisa=Math.ceil(alvoPct/100*x.total-1e-9),falta=Math.max(0,precisa-x.val);
-        txt+=x.total<alvoLojas?` <b>Faltam lojas:</b> são ${x.total} elegíveis e o ${CLN[ar]} pede ${alvoLojas}.`:` Para <b>${CLN[ar]}</b> são necessárias <b>${precisa}</b> de ${x.total}: falta marcar <b>${falta}</b> no IW (${esc(nm.join(', '))}).`;
-      }else if(x.naoMarc.length)txt+=` Sem marcação: ${esc(nm.join(', '))}.`;
-    }
-    return `<div class="card ${limita?'limit':''}"><div class="top"><span class="nm">${i.nome}</span>${chip(x.cls)}</div>
-      <div class="val num">${x.val}<small>de ${x.total} loja(s) com layout novo marcado (${nf(x.pct,0)}%)</small></div>
-      <div class="need">${txt}</div></div>`;
+    const cfg=M().estr[ar],total=x.total;let precisa,falta,aviso='';
+    if(ST.esc!=='grupo'){precisa=1;falta=Math.max(0,1-x.val);}
+    else if(ar==='select'){precisa=cfg.novos;falta=Math.max(0,precisa-x.val);}
+    else{precisa=Math.ceil(cfg.pct/100*total-1e-9);falta=Math.max(0,precisa-x.val);if(total<cfg.lojas)aviso=` O ${A} pede ao menos ${cfg.lojas} lojas elegíveis (são ${total}).`;}
+    const max=Math.max(total,1);
+    return `<div class="mrow ${e.ok?'ok':'no'}">${head(e.ok?'Na meta':'Abaixo',e.ok?'ok':'no')}
+      <div class="mnums"><div><small>Lojas elegíveis</small><b>${total}</b></div><div><small>Com layout novo marcado</small><b>${x.val}</b></div><div><small>Precisa (${A})</small><b>${precisa}</b></div><div class="destaque ${e.ok?'okv':''}"><small>${e.ok?'Folga':'Falta marcar'}</small><b>${e.ok?x.val-precisa:falta}</b></div></div>
+      ${barraMeta(precisa,x.val,x.val,max,e.ok,'precisa '+precisa)}
+      <div class="mfoot">${e.ok?'Meta atingida.':`Falta marcar <b>${falta}</b> no IW: ${esc(x.naoMarc.map(nome).join(', '))}.`}${aviso} Layout novo só conta quando está marcado no cadastro do IW.</div></div>`;
   }
-  const fmt=v=>nf(v,1);
-  const w=ST.whatif[i.id];
-  let sim='',cls2=x.cls;
-  if(w!=null&&w!==''&&!isNaN(w)){cls2=classeDe(+w,x.metas);}
-  sim=`<div class="sim">Simular média final <input type="number" step="0.1" data-w="${i.id}" value="${w==null?'':w}" placeholder="${fmt(x.val)}">${(w!=null&&w!==''&&!isNaN(w))?`→ ${chip(cls2)}`:''}</div>`;
-  return `<div class="card ${limita?'limit':''}"><div class="top"><span class="nm">${i.nome}</span>${chip(x.cls)}</div>
-    <div class="val num">${fmt(x.val)}<small>${i.un}</small></div>${barra(x,fmt)}
-    <div class="need">${falta(i,x,R)}${x.parcial?' <span class="tag">nem todas as lojas informadas</span>':''}</div>${sim}</div>`;
+  if(i.id==='pex'){
+    const sem=R.lj.filter(l=>pexDe(l,R.id)==null).map(nome),g=e.val-e.meta;
+    return `<div class="mrow ${e.ok?'ok':'no'}">${head(e.ok?'Na meta':'Abaixo',e.ok?'ok':'no')}
+      <div class="mnums"><div><small>Meta ${A}</small><b>${nf(e.meta,0)}</b></div><div><small>Nota média</small><b>${nf(e.val,1)}</b></div><div class="destaque ${e.ok?'okv':''}"><small>${e.ok?'Gordura':'Falta'}</small><b>${nf(Math.abs(g),1)}</b></div><div><small>Lojas com nota</small><b>${x.n}</b></div></div>
+      ${barraMeta(e.meta,e.val,e.val,100,e.ok,'meta '+nf(e.meta,0))}
+      <div class="mfoot">Média das notas Geral do PEX do trimestre.${sem.length?' Sem nota (fora da média): '+esc(sem.join(', '))+'.':''}</div></div>`;
+  }
+  const un=i.id==='abast'?'smartphones':'vendas';
+  const rem=R.du.rem,ritmo=R.du.el>0?e.real/R.du.el:0,mt=ST.modo==='proj'&&i.id!=='abast';
+  const max=Math.max(e.metaTot*1.25,e.ref*1.05,e.real*1.05,1);
+  const gord=e.ref-e.metaTot;
+  let foot;
+  if(i.id==='abast')foot=e.ok?`Meta atingida com <b>${fN(gord)}</b> smartphones de gordura.`:`Faltam <b>${fN(e.falta)}</b> smartphones faturados até o fim do ciclo.`;
+  else{
+    const need=rem>0?e.falta/rem:0;
+    foot=(e.ok?`${A} <b>garantido na projeção</b> com <b>${fN(gord)}</b> ${un} de gordura (${nf(gord/e.metaTot*100,0)}%). `:`Abaixo da meta ${A} na ${mt?'projeção':'conta realizada'}. `)+
+      (e.falta>0?(rem>0?`Para fechar a meta só com o realizado, faltam <b>${fN(e.falta)}</b>: <b>${nf(need,1)} por dia útil</b> até o fim do ciclo (ritmo atual: ${nf(ritmo,1)}/dia).`:`Faltam <b>${fN(e.falta)}</b>.`):'Meta já batida só com o realizado.');
+  }
+  const sim=`<label class="sim">Simular + <input type="number" step="1" data-w="${i.id}" value="${e.w||''}" placeholder="0"> ${un} a mais até o fim do ciclo${e.w?` → ${e.ok?'na meta':'abaixo da meta'}`:''}</label>`;
+  return `<div class="mrow ${e.ok?'ok':'no'} ${big?'big':''}">${head(e.ok?'Na meta':'Abaixo',e.ok?'ok':'no')}
+    <div class="mnums"><div><small>Meta ${A} no ciclo</small><b>${fN(e.metaTot)}</b><em>${fN(e.metaMes)} por mês</em></div>
+      <div><small>Realizado</small><b>${fN(e.real)}</b><em>${e.metaTot>0?nf(e.real/e.metaTot*100,0)+'% da meta':''}</em></div>
+      ${i.id==='abast'?'':`<div><small>Projeção fim do ciclo</small><b>${fN(e.proj)}</b><em>${e.metaTot>0?nf(e.proj/e.metaTot*100,0)+'% da meta':''}</em></div>`}
+      <div class="destaque ${e.falta<=0?'okv':''}"><small>${e.falta>0?'Falta (realizado)':'Meta batida'}</small><b>${e.falta>0?fN(e.falta):'+'+fN(e.real-e.metaTot)}</b><em>${e.falta>0&&rem>0&&i.id!=='abast'?nf(e.falta/rem,1)+' por dia útil':''}</em></div></div>
+    ${barraMeta(e.metaTot,e.real,e.proj,max,e.ok,'meta '+fN(e.metaTot))}
+    <div class="mfoot">${foot}</div>${sim}</div>`;
 }
-function tabLoja(R){
-  const lj=ST.esc==='grupo'?lojasAtivas():[ST.esc];
-  $('lojaSub').textContent='Média mensal de cada loja no ciclo ('+(ST.modo==='proj'?'projetada':'realizada')+') e a classe que ela alcançaria sozinha em cada critério.';
-  const cel=(l,ind)=>{
-    const v=R.porLoja[l]&&R.porLoja[l][ind];
-    if(v==null)return '<td class="num">—</td>';
-    if(ind==='pex'){const c=classeDe(v,M().pex);return `<td class="num">${nf(v,1)} ${chip(c)}</td>`;}
-    if((ind==='bl'||ind==='tv')&&!CFG.lojas[l].cabeada)return `<td class="num">${nf(v,1)} <span class="tag">sem meta</span></td>`;
-    const mt={select:metaLoja(ind,'select',l),prime:metaLoja(ind,'prime',l),elite:metaLoja(ind,'elite',l)};
-    return `<td class="num">${nf(v,1)} ${chip(classeDe(v,mt))}</td>`;};
-  $('tLoja').innerHTML=`<thead><tr><th>Loja</th><th>Gross</th><th>BL Fixa</th><th>TV</th><th>Abast.</th><th>PEX</th></tr></thead><tbody>`+
-    lj.map(l=>`<tr><td>${esc(nome(l))}${CFG.lojas[l].cid70?' <span class="tag">cidade ≤70 mil</span>':''}</td>${['gross','bl','tv','abast','pex'].map(k=>cel(l,k)).join('')}</tr>`).join('')+`</tbody>`;
+function placar(R){
+  const ar=ST.alvo,A=CLN[ar];
+  return IND.map(i=>{const e=estado(i,R);if(!e)return '';
+    const k=e.pend?'pd':e.ok?'ok':'no',t=e.pend?'Pendente':e.ok?'Na meta '+A:'Abaixo do '+A,ic=e.pend?'…':e.ok?'✓':'✕';
+    return `<div class="tile ${k}"><b>${i.nome}</b><span><i class="ic">${ic}</i>${t}</span></div>`;}).join('');
 }
-function tabGross(){
-  const ms=cicloMeses(ST.ciclo);
-  const lj=escopoLojas();
-  const head=`<thead><tr><th>Loja</th>${ms.map(([y,m])=>`<th>${MESN[m-1]} Conta</th><th>${MESN[m-1]} Controle</th><th>${MESN[m-1]} BL Móvel</th>`).join('')}<th>Total</th><th>Dep. descontados</th></tr></thead>`;
-  let T=ms.map(()=>[0,0,0]),G=0,D=0;
-  const rows=lj.map(l=>{let t=0,d=0;const cells=ms.map(([y,m],i)=>{const a=(AGG[l]||{})[y*100+m]||{conta:0,controle:0,blm:0,dep:0};
-      t+=a.conta+a.controle+a.blm;d+=a.dep;T[i][0]+=a.conta;T[i][1]+=a.controle;T[i][2]+=a.blm;
-      return `<td class="num">${a.conta}</td><td class="num">${a.controle}</td><td class="num">${a.blm}</td>`;}).join('');
-    G+=t;D+=d;return `<tr><td>${esc(nome(l))}</td>${cells}<td class="num"><b>${t}</b></td><td class="num">${d}</td></tr>`;}).join('');
-  const foot=`<tr><td><b>Total</b></td>${T.map(a=>a.map(v=>`<td class="num"><b>${v}</b></td>`).join('')).join('')}<td class="num"><b>${G}</b></td><td class="num"><b>${D}</b></td></tr>`;
-  $('tGross').innerHTML=head+'<tbody>'+rows+foot+'</tbody>';
+function celLoja(R,l,ind){
+  const v=R.porLoja[l]&&R.porLoja[l][ind],lab={gross:'Gross',bl:'BL Fixa',tv:'TV',abast:'Abast.',pex:'PEX'}[ind];
+  if(v==null)return `<div class="lc nm" data-l="${lab}"><div class="lv"><b>—</b></div><div class="lp">sem dado</div></div>`;
+  const ar=ST.alvo;
+  if((ind==='bl'||ind==='tv')&&!CFG.lojas[l].cabeada)return `<div class="lc nm" data-l="${lab}"><div class="lv"><b>${fN(v*3)}</b><span>sem meta</span></div><div class="lp">não cabeada: conta no resultado do grupo</div></div>`;
+  let val,meta;
+  if(ind==='pex'){val=v;meta=M().pex[ar];}else{val=v*3;meta=metaLoja(ind,ar,l)*3;}
+  const pct=meta>0?val/meta*100:0,c=pct>=100?'ok':pct>=75?'warn':'no';
+  return `<div class="lc ${c}" data-l="${lab}"><div class="lv"><b>${ind==='pex'?nf(val,1):fN(val)}</b><span>de ${ind==='pex'?nf(meta,0):fN(meta)}</span></div><div class="mini"><i style="width:${Math.min(100,pct)}%"></i></div><div class="lp">${nf(pct,0)}% da meta</div></div>`;
+}
+function gridLoja(R){
+  const lj=R.lj,A=CLN[ST.alvo];
+  $('lojaSub').textContent=`Total de cada loja no ciclo (${ST.modo==='proj'?'projeção':'realizado'}) contra a meta ${A} da própria loja. Verde: meta batida · amarelo: perto (75% ou mais) · vermelho: distante.`;
+  const inds=['gross','bl','tv','abast','pex'];
+  let h=`<div class="lg"><div class="h">Loja</div>${['Gross Móvel','BL Fixa','TV','Abastecimento','PEX'].map(t=>`<div class="h">${t}</div>`).join('')}`;
+  // linha do grupo
+  if(lj.length>1){
+    h+=`<div class="n gr">Grupo<small>${lj.length} lojas</small></div>`;
+    inds.forEach(k=>{const x=R.ind[k];
+      if(!x||x.pend||x.estr){h+=`<div class="lc nm" data-l="${k}"><div class="lv"><b>—</b></div></div>`;return;}
+      let val,meta;if(k==='pex'){val=x.val;meta=x.metas[ST.alvo];}else{val=(k==='abast'?x.soma:(ST.modo==='proj'?x.proj:x.real));meta=x.metas[ST.alvo]*3*x.n;}
+      const pct=meta>0?val/meta*100:0,c=pct>=100?'ok':pct>=75?'warn':'no';
+      h+=`<div class="lc ${c}" data-l="${{gross:'Gross',bl:'BL Fixa',tv:'TV',abast:'Abast.',pex:'PEX'}[k]}"><div class="lv"><b>${k==='pex'?nf(val,1):fN(val)}</b><span>de ${k==='pex'?nf(meta,0):fN(meta)}</span></div><div class="mini"><i style="width:${Math.min(100,pct)}%"></i></div><div class="lp">${nf(pct,0)}% da meta</div></div>`;});
+  }
+  lj.forEach(l=>{const c=CFG.lojas[l];
+    h+=`<div class="n">${esc(nome(l))}<small>${c.cidade?esc(c.cidade):''}${c.cid70?' · cidade pequena':''}${c.cabeada?' · cabeada':''}</small></div>`+inds.map(k=>celLoja(R,l,k)).join('');});
+  $('lojaGrid').innerHTML=h+'</div>';
+}
+function tabGross(R){
+  const ms=cicloMeses(ST.ciclo),lj=escopoLojas(),ar=ST.alvo;
+  const soma=(l,y,m)=>{const a=(AGG[l]||{})[y*100+m]||{conta:0,controle:0,blm:0,dep:0};return a.conta+a.controle+a.blm;};
+  const metaMes=lj.reduce((a,l)=>a+metaLoja('gross',ar,l),0);
+  const cicRate=R.du.el>0?lj.reduce((a,l)=>a+ms.reduce((b,[y,m])=>b+soma(l,y,m),0),0)/R.du.el:0;
+  const meses=ms.map(([y,m])=>{
+    const real=lj.reduce((a,l)=>a+soma(l,y,m),0),duT=DU.soma(y,m,1,dim(y,m));
+    let duE=0;if(y*100+m<maxY*100+maxM)duE=duT;else if(y===maxY&&m===maxM)duE=DU.soma(y,m,1,maxD);
+    const fechado=duE>=duT-1e-9,proj=fechado?real:(duE>0?real/duE*duT:cicRate*duT);
+    return {y,m,real,proj,fechado,aberto:duE>0&&!fechado};});
+  // gráfico
+  const W=440,H=230,pl=38,pr=10,pt=22,pb=34,mx=Math.max(metaMes*1.2,...meses.map(x=>x.proj),1),bw=(W-pl-pr)/3;
+  const y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let g='';
+  [0,.5,1].forEach(f=>{const v=mx*f;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${fN(v)}</text>`;});
+  meses.forEach((x,i)=>{const bx=pl+i*bw+bw*.2,w=bw*.6;
+    if(x.proj>x.real)g+=`<rect x="${bx}" y="${y(x.proj)}" width="${w}" height="${y(0)-y(x.proj)}" rx="5" fill="var(--c-select)" opacity=".35"/>`;
+    g+=`<rect x="${bx}" y="${y(x.real)}" width="${w}" height="${Math.max(0,y(0)-y(x.real))}" rx="5" fill="${x.real+1e-9>=metaMes||x.proj>=metaMes?'var(--up)':'var(--c-select)'}"/>`;
+    g+=`<text x="${bx+w/2}" y="${y(Math.max(x.real,x.proj))-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${fN(x.real)}${x.proj>x.real?' → '+fN(x.proj):''}</text>`;
+    g+=`<text x="${bx+w/2}" y="${H-12}" text-anchor="middle" font-size="12" fill="var(--ink2)">${MESN[x.m-1]}${x.aberto?' (parcial)':''}</text>`;});
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(metaMes)}" y2="${y(metaMes)}" stroke="var(--c-elite)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-pr}" y="${y(metaMes)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--c-elite)">meta ${CLN[ar]}: ${fN(metaMes)}/mês</text>`;
+  $('gChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gross por mês contra a meta" style="width:100%;height:auto">${g}</svg>`;
+  // composição do ciclo
+  let c=0,k=0,b=0,d=0;lj.forEach(l=>ms.forEach(([yy,mm])=>{const a=(AGG[l]||{})[yy*100+mm];if(a){c+=a.conta;k+=a.controle;b+=a.blm;d+=a.dep;}}));
+  $('gResumo').innerHTML=`<div class="comp"><div><small>Conta (titular)</small><b>${fN(c)}</b></div><div><small>Controle</small><b>${fN(k)}</b></div><div><small>BL Móvel</small><b>${fN(b)}</b></div><div><small>Dependentes descontados</small><b>${fN(d)}</b></div></div>`;
+  // tabela simples
+  const head=`<thead><tr><th>Loja</th>${ms.map(([yy,mm])=>`<th>${MESN[mm-1]}</th>`).join('')}<th>Total do ciclo</th><th>Meta ${CLN[ar]} do ciclo</th><th>% da meta</th></tr></thead>`;
+  let T=[0,0,0],G=0,MT=0;
+  const rows=lj.map(l=>{let t=0;const cel=ms.map(([yy,mm],i)=>{const v=soma(l,yy,mm);t+=v;T[i]+=v;return `<td class="num">${v}</td>`;}).join('');
+    const mt=metaLoja('gross',ar,l)*3;G+=t;MT+=mt;return `<tr><td>${esc(nome(l))}</td>${cel}<td class="num"><b>${t}</b></td><td class="num">${fN(mt)}</td><td class="num">${mt>0?nf(t/mt*100,0)+'%':'—'}</td></tr>`;}).join('');
+  $('tGross').innerHTML=head+'<tbody>'+rows+`<tr><td><b>Total</b></td>${T.map(v=>`<td class="num"><b>${v}</b></td>`).join('')}<td class="num"><b>${G}</b></td><td class="num"><b>${fN(MT)}</b></td><td class="num"><b>${MT>0?nf(G/MT*100,0)+'%':'—'}</b></td></tr></tbody>`;
 }
 function notaRegras(){
   $('regras').innerHTML='<b>Como a classificação é calculada (manual de remuneração 04.26):</b> é trimestral e usa 6 critérios com o mesmo peso (PEX, Gross Móvel, Estrutural, BL Fixa, TV e Abastecimento). Para entrar numa classe é preciso atingir <b>todas</b> as metas dela; a classe final é a maior em que todas foram cumpridas. Em grupo econômico vale a média por PDV e por mês (soma do ciclo ÷ 3 meses ÷ nº de PDVs elegíveis), com meta ponderada quando há loja em cidade pequena. BL Fixa e TV só têm meta nas lojas em cidade cabeada, mas as vendas das demais entram no resultado. Gross: dependente não conta e migração Controle→Conta também não. Critérios marcados como pendentes não derrubam a classificação enquanto não forem informados. Em projeção, o ritmo médio por dia útil do ciclo até a última venda é mantido até o fim do trimestre.';
@@ -488,6 +596,7 @@ function salvar(){
 const setNum=(o,k,v)=>{if(v===''||v==null||isNaN(v))delete o[k];else o[k]=+v;};
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;if(!d)return;
+  if(d.w){ST.whatif[d.w]=t.value;render(true);return;}
   if(d.lj&&d.f){const c=CFG.lojas[d.lj];c[d.f]=t.type==='checkbox'?t.checked:(d.f==='popUrb'?(t.value===''?'':+t.value):t.value);if(d.f==='popUrb'&&c.popUrb!=='')c.cid70=c.popUrb<=70000;}
   else if(d.ab){CFG.abast[d.ab]=CFG.abast[d.ab]||{};setNum(CFG.abast[d.ab],d.lj,t.value);}
   else if(d.px){CFG.pex[d.px]=CFG.pex[d.px]||{};setNum(CFG.pex[d.px],d.lj,t.value);}
@@ -505,11 +614,6 @@ document.addEventListener('change',async e=>{
   catch(er){msg.textContent=String(er&&er.message||er);}
   e.target.value='';
 });
-document.addEventListener('input',e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;ST.whatif[w]=e.target.value;
-  const R=calcular(),x=R.ind[w];const c=document.querySelector(`input[data-w="${w}"]`);if(!x||!c)return;
-  const v=e.target.value,box=c.parentElement;
-  const old=box.querySelector('.chip');if(old)old.remove();
-  if(v!==''&&!isNaN(v)){const s=document.createElement('span');s.innerHTML='→ '+chip(classeDe(+v,x.metas));box.appendChild(s);}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.c){ST.ciclo=+b.dataset.c;ST.whatif={};render();}
