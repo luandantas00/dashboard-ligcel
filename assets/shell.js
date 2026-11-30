@@ -152,7 +152,9 @@ function pintarTopo() {
     eb.hidden = false;
     eb.innerHTML = `<label for="selEmp">Empresa</label><select id="selEmp">${S.empresas.map(x => `<option value="${x.id}"${S.empresa && x.id === S.empresa.id ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>`;
   } else { eb.hidden = true; eb.innerHTML = ''; }
-  $('#abas').innerHTML = abasVisiveis().map(a => `<button class="aba" data-aba="${a.id}"><span class="ico">${icoSvg(a.id)}</span><span class="rot">${esc(a.nome)}</span></button>`).join('');
+  const GRP = { empresas: 'Plataforma', ritmo: 'Acompanhamento', meta: 'Acompanhamento', aparelhos: 'Acompanhamento', receita: 'Acompanhamento', comissao: 'Acompanhamento', classif: 'Acompanhamento', simulador: 'Acompanhamento', cadastros: 'Gestão', dados: 'Gestão' };
+  let grpAnt = '';
+  $('#abas').innerHTML = abasVisiveis().map(a => { const g = GRP[a.id] || ''; const cab = (g && g !== grpAnt) ? `<div class="menu-grp">${g}</div>` : ''; grpAnt = g || grpAnt; return cab + `<button class="aba" data-aba="${a.id}"><span class="ico">${icoSvg(a.id)}</span><span class="rot">${esc(a.nome)}</span></button>`; }).join('');
   if (gestao() && S.empresa !== undefined && empId()) $('#abas').insertAdjacentHTML('beforeend', `<button class="aba" data-acao="dias"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rot">Dias úteis</span></button>`);
   const nm = S.me.nome || S.me.email || '', ini = nm.replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join('') || '?';
   $('#menuUser').innerHTML = `<span class="av">${esc(ini)}</span><span class="mu-t"><b>${esc(nm)}</b><small>${esc(ROTULO[S.me.papel] + (S.me.loja ? ' · ' + S.me.loja.nome : ''))}</small></span>`;

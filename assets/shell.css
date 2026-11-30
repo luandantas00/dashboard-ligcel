@@ -278,3 +278,36 @@ html,body{height:auto;min-height:100%}
 .du-leg{font-size:12px;opacity:.75}
 .du-d{display:inline-block;padding:1px 6px;border:1px solid var(--t-gb,#d8dee6);border-radius:6px;margin-right:6px}
 .du-d.man{outline:2px solid #e8590c}
+
+/* =====================================================================
+   LAYOUT TIPO APP (v-38) — menu lateral azul-marinho executivo
+   ===================================================================== */
+.corpo-app .menu{--nv1:#0B1B3A;--nv2:#0A1530;--nv-txt:#C5D1E8;--nv-mut:#7C8FB5;--nv-line:rgba(255,255,255,.09);--nv-acc:#60A5FA;
+  width:256px;padding:16px 12px 14px;gap:4px;background:linear-gradient(180deg,var(--nv1),var(--nv2));border-right:0;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset -1px 0 0 rgba(255,255,255,.04)}
+.corpo-app .menu .menu-rot{display:none}
+.corpo-app .menu .menu-grp{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--nv-mut);padding:14px 12px 6px}
+.corpo-app .menu .menu-grp:first-child{padding-top:4px}
+.corpo-app .menu .abas{gap:2px}
+.corpo-app .menu .aba{gap:12px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--nv-txt);background:none;box-shadow:none;border:0;transition:background .15s,color .15s}
+.corpo-app .menu .aba .ico{width:30px;height:30px;border-radius:9px;background:transparent;border:0;color:var(--nv-mut);box-shadow:none;transition:color .15s,background .15s}
+.corpo-app .menu .aba .ico svg{width:19px;height:19px}
+.corpo-app .menu .aba:hover{background:rgba(255,255,255,.07);color:#fff}
+.corpo-app .menu .aba:hover .ico{color:#fff;border:0}
+.corpo-app .menu .aba[aria-current="page"]{background:rgba(96,165,250,.17);color:#fff;box-shadow:inset 0 0 0 1px rgba(96,165,250,.28)}
+.corpo-app .menu .aba[aria-current="page"]::before{left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--nv-acc)}
+.corpo-app .menu .aba[aria-current="page"] .ico{background:var(--nv-acc);color:#0B1B3A;box-shadow:0 6px 16px -6px rgba(96,165,250,.7)}
+.corpo-app .menu .emp-box{background:rgba(255,255,255,.06);border:1px solid var(--nv-line);color:var(--nv-txt);box-shadow:none;margin-bottom:8px}
+.corpo-app .menu .emp-box label,.corpo-app .menu .emp-box small,.corpo-app .menu .emp-box .sub{color:var(--nv-mut)}
+.corpo-app .menu .emp-box select{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--nv-line)}
+.corpo-app .menu .emp-box select option{color:#0B1B3A}
+.corpo-app .menu .menu-user{background:rgba(255,255,255,.07);border:1px solid var(--nv-line);box-shadow:none;color:#fff}
+.corpo-app .menu .menu-user b{color:#fff}.corpo-app .menu .menu-user small{color:var(--nv-mut)}
+.corpo-app .menu .menu-user .av{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
+.corpo-app .menu::-webkit-scrollbar{width:8px}.corpo-app .menu::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:6px}
+@media(max-width:700px){
+  .corpo-app .menu{background:linear-gradient(180deg,var(--nv1),var(--nv2));padding-top:70px;width:82%;max-width:310px}
+  .corpo-app .menu .aba .ico{width:34px;height:34px}
+}
+/* topo mais limpo, com cara de aplicativo */
+.topo{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(10,24,52,.04)}
+.topo .marca .logo{background:linear-gradient(135deg,#0B1B3A,#1E3A8A);color:#fff;border-radius:11px}
