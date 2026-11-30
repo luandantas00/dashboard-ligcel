@@ -155,3 +155,92 @@ Nos testes usei Playwright com o site servido localmente e respostas simuladas d
 - Cópias dentro do banco: tabelas `bkp_20261111_*` (podem ser apagadas depois que tudo estiver validado).
 - Rotina: refazer o backup (consulta no SQL Editor ou pedindo ao Claude) antes de mudanças grandes e ao menos uma vez por mês.
 - 11/11 (versao -23) Comissão e Meta: ao lançar a meta (total ou aparelho) sem porcentagens por loja, o painel preenche sozinho a divisão pela média da receita (comissão + comissão res de Controle, Pós, BL e TV) dos 3 meses anteriores (`pctMedia3`/`autoLojaPct`). Continua editável; só preenche quando a soma das porcentagens é zero. Botão "Média da receita (3 meses)" refaz a qualquer momento.
+
+## 11/11 (versão -24) — Aparelhos e Chip reorganizado
+- `apps/aparelhos.html`: nova seção **Visão gerencial** logo abaixo do topo (atingimento da meta por loja, mapa de calor loja × mês, aparelho × chip por loja, ticket médio e margem). Cada bloco é uma lista/grade em HTML, então nada se sobrepõe.
+- Nova ordem: Visão gerencial → Análise do mês → Ritmo (meta) → Comparativo → Evolução → Ranking → Marcas → Chip.
+- Evolução e Chip: gráfico em largura total e tabela embaixo (antes ficava em duas colunas e virava lista de cartões).
+- Gráficos de barras: valores compactos ("47 mil"), fonte ajusta à largura e o mês parcial mostra "projeção" e "até hoje" em duas linhas, sem encostar nos vizinhos.
+- Seção de upload fica escondida (o envio é feito em Importar dados); botão "Publicar" escondido porque o salvamento é automático.
+- Subir no GitHub: `config.js` e pasta `apps` (assets não mudou).
+
+## 14/11 (versão -25) — Seguro na meta e no pagamento + visual novo
+- **Seguro** (`apps/comissao.html`, espelhado em `assets/comissao-nucleo.js`): vendas cuja coluna Plano/Serviço contém "seguro" passam a ser o indicador `seguro` (antes caíam em Serviços). Meta em quantidade (`metas[mês].seg`, dividida pelas lojas e vendedores como as demais). Pagamento: percentual fixo editável `cfg.segp = {v, g}` (padrão 10% e 4%, igual a Serviços) sobre comissão + comissão residencial, liberado junto com os serviços. Aparece no Painel (linha própria), em Metas (campo + coluna por loja), em Regras (percentuais), no custo de comissão e na tabela de Serviços. A meta vai ao Ritmo na chave `SEG`.
+- O seguro só se separa dos serviços **na próxima importação da base** (a classificação acontece na leitura do Excel).
+- **Visual**: tela de entrada em duas colunas (painel de marca + formulário, botão de mostrar senha), topo com logotipo e nome da seção, menu lateral com ícones, destaque do item ativo e cartão do usuário no rodapé. Arquivos: `index.html`, `assets/shell.css` (bloco "VISUAL v2"), `assets/shell.js` (ícones, `#crumb`, `#menuUser`).
+- Subir no GitHub: `index.html`, `config.js`, pasta `assets` e pasta `apps`.
+
+## 14/11 (versão -26) — Simulador AA e permissões do empresário
+- Nova aba **Simulador AA** (`apps/simulador.html`, id `simulador`, só dono e empresário): simulador de comissão do canal AA (Manual de Remuneração 04.2026 v3), com classificação Elite/Prime/Select/Starter, Impulso, Single e Multi. Autônomo, sem banco; guarda a última simulação só no navegador (`localStorage` chave `simAA`).
+- Empresário vê todas as abas menos Empresas (só o dono cria novas empresas/grupos). Em **Cadastros** ele cadastra lojas, administradores (outros empresários da mesma empresa), gerentes e vendedores. Função `usuarios` v3 aceita `admin` criando `admin`.
+- Rodar uma vez no SQL Editor: `supabase/migrations/20261114_empresario_cria_administrador.sql` (permite ao empresário editar/desativar outros administradores da própria empresa e garante que ele pode cadastrar lojas).
+- Subir no GitHub: `config.js`, `index.html`, pasta `assets` e pasta `apps`.
+
+## 16/11 (versão -28) — venda diária de aparelho e dias úteis reais na Receita
+- `apps/aparelhos.html`: nova seção no fim da página, **Venda diária de aparelho** (barras por dia, escolha de mês, de loja ou "Total grupo", e de quantidade ou receita; linha da média; sábado em tom mais claro). Só entram dias com venda no grupo (domingos, feriados e dias sem venda ficam de fora).
+- `apps/receita.html`: filtro **Dias úteis · Contar só dias com venda** (ligado por padrão), que só aparece com mês parcial. Ligado: domingo = 0, feriado = 0, sábado = 0,5, segunda a sexta = 1, e dia decorrido sem nenhuma venda no grupo também vale 0 (cobre feriado não reconhecido). Os dias restantes do mês usam o calendário (sem saber se haverá venda). Desligado: volta ao cálculo antigo (segunda a sábado = 1). Afeta o fator de projeção e a regra "5+ dias úteis seguidos sem venda" dos vendedores.
+- Feriados reconhecidos: nacionais fixos (1/1, 21/4, 1/5, 7/9, 12/10, 2/11, 15/11, 20/11, 25/12), 2 de julho (Bahia) e Sexta-feira Santa, de qualquer ano.
+- Subir no GitHub: `config.js` e pasta `apps`.
+
+## Versão 2026-11-16-29 — Dias úteis únicos e editáveis
+- Regra única para TODOS os painéis com projeção (Ritmo, Minha Meta, Aparelhos, Receita, Comissão): segunda a sexta = 1, sábado = 0,5, domingo e feriado = 0. Removida a regra de "dia sem venda no grupo" e o checkbox da Receita; o ajuste manual por mês do Ritmo (DUMAN) deixou de valer (a aba Referência só explica).
+- Calendário vive em `assets/shell.js`: `duSrc(ov)` injeta `window.DU` em cada iframe (`DU.peso/auto/soma/feriado/fmt/manual`). Feriados: nacionais fixos + 2 de julho (BA) + Sexta-feira Santa.
+- Ajustes manuais: app_config `dias_uteis` = `{ov:{'AAAA-MM-DD':peso}}`; editor no menu lateral "Dias úteis" (dono/empresário): clique alterna 1 → 0,5 → 0; "Salvar para todos".
+- Apps: Aparelhos `bd()`→`DU.soma`; Ritmo `wdaysIn`/`diaUtilIdx`/`diasDoMes` via DU (valores com decimal: `DU.fmt`); Receita `calcBD`; Comissão `duFator(mk,dd)` (kFactor e `pk`).
+- Cache: config.js -29, shell.js?v=18, shell.css?v=15.
+
+## Versão 2026-11-16-30 — Aparelhos por modelo (vendas x estoque x ofertas)
+- Nova seção no fim de Aparelhos e Chip (`#secMod` em apps/aparelhos.html): o que vende por modelo, crescimento (projeção vs mês anterior, pelos dias úteis), estoque e cobertura em dias úteis, oferta vigente (preço, plano, Boost Claro Troca, BOGO) e ação (Abastecer / Atenção / Girar / Em dia). Painéis: Abastecer agora, Ofertas vigentes sem estoque, Estoque parado ou em excesso, Transferências entre lojas.
+- Dataset novo `aparelhos-modelos` (só dono/admin; gerente/vendedor não leem): `{lojas, mods, vendas:[dia,loja,modelo,qtd,receita], estoque:{em,arquivo,itens}, mapa:{em,arquivo,itens}, tabela:{em,arquivo,preco}, campanha:{nome,ini,fim,itens}}`.
+- `assets/modelos.js` (novo, carregado antes do shell): `chaveModelo` normaliza descrição de venda/estoque/oferta para a mesma chave (marca + modelo + armazenamento, sem cor/código de fábrica); `lerEstoque`, `lerMapa` (abas Ofertas Regulares e Boost Claro Troca), `lerTabela` (aba Aparelhos Consumo, Pré-pago à vista = preço de tabela).
+- Vendas por modelo vêm do mesmo Excel do Controle Celular (coluna Descrição do Produto): `montarAparelhos` devolve `modDias` e `confirmarExcel` chama `montarModelos`. Importar o acumulado do ano uma vez para ter o histórico por modelo.
+- Importar dados ganhou o cartão "Estoque e ofertas de aparelho" (estoque, Mapa de Ofertas, Tabela Nacional) e aceita `campanha-aparelhos.json` (destaques do deck Multi Friday, gerado em dados-para-importar/).
+- Regra de precedência: campanha (deck) > Mapa de Ofertas > Tabela Nacional. Oferta fora da vigência aparece marcada; Boost vencido idem.
+- Ritmo usado nas ações: últimos 30 dias até a última venda, em dias úteis (DU). Horizonte: do dado mais recente (vendas ou estoque) até o fim do mês (ou do mês seguinte se sobrarem menos de 3 dias úteis).
+- Cache: config.js -30, shell.js?v=19, modelos.js?v=1.
+
+## Versão 2026-11-16-31 — Abas em Aparelhos e Chip + visões estratégicas de abastecimento
+- apps/aparelhos.html ganhou barra de abas no topo: "Visão geral" (tudo que existia) e "Estoque e abastecimento" (`#secMod`). Controle: `data-aba="geral|abast"` nas seções + `body[data-aba]` + CSS; escolha lembrada em localStorage `ligcel-ap-aba`; ao voltar para Visão geral chama `render()` (gráficos precisam de largura).
+- Dentro de Estoque e abastecimento: filtros Mês/Loja + premissas editáveis (cobertura-alvo, padrão 15 dias úteis; efeito de oferta agressiva, padrão +30% de venda; guardadas em `ligcel-ap-est`) + 5 subabas: Por modelo (visão anterior, intacta), Giro e cobertura (curva ABC 80/95%, giro 30d, cobertura x alvo), Pedido sugerido (vende/dia útil × alvo − estoque, por modelo e por loja, valor ao custo; unidades repartidas por maior resto), Oferta x estoque (cobertura até o fim da vigência com ritmo +X%: sem estoque / vai faltar / estoque cobre / sobra para girar), Capital parado (R$ ao custo: parado 30d, acima da meta, >60 dias, por faixa de idade e por loja).
+- Oferta agressiva = vigente e (Boost, BOGO, foco ou desconto ≥15% vs tabela). modOferta agora guarda `fim` da vigência; `modBuild` guarda `MD.ref` e `MD.uc` (custo unitário médio por modelo).
+- Cache: config.js -31 (shell.js e index.html não mudaram).
+
+## Versão 2026-11-23-32 — Aba Classificação (simulador do Manual de Remuneração AA 04.26)
+- Nova aba "Classificação" (dono/admin): `apps/classificacao.html`, aberta por `abrirClassif()` em shell.js, que injeta `window.__RITMO` (dataset `ritmo`) e `window.__CLASSIF` (dataset `classificacao`, só gestão; RLS já bloqueia gerente/vendedor). Salva sozinha pela ponte `__painel.classifSalvar` (debounce 700 ms).
+- Regras do manual aplicadas: ciclos trimestrais (Dez–Fev, Mar–Mai, Jun–Ago, Set–Nov), 6 critérios (PEX, Gross Móvel, Estrutural, BL Fixa, TV, Abastecimento), classe final = maior classe em que TODAS as metas foram cumpridas; grupo = soma do ciclo ÷ 3 ÷ nº de PDVs elegíveis; meta ponderada quando há loja em "cidade ≤ 70 mil"; BL Fixa/TV só têm meta nas lojas cabeadas, mas todas as vendas entram no resultado; estrutural: Select ≥1 loja novo layout, Prime ≥7 lojas e 60% novo, Elite ≥25 lojas e 60% novo (quiosque não conta; individual: layout novo permite até Select).
+- Metas padrão (página 26 do manual; "≥ A 50/20/2" lido como 50/20/2): editáveis no fundo da página.
+- Dados automáticos (da base do Ritmo): Gross = Controle (ativação + migração pré→controle) + Conta titular (Ativação Pós + Migração Pré→Pós) + BL Móvel; BL Fixa; TV. Dependente NÃO conta no Gross.
+- Mudança na importação (shell.js `montarRitmo` e ritmo.html `lerPlanilha`): novos bits em `f` do registro: 16 = dependente (tipo contém "dependente"), 32 = BL Móvel (tipo "Ativação Internet", antes descartado). O Ritmo e a Comissão não mudam (esses registros têm `k` nulo ou continuam como antes). **A marcação só existe em bases reimportadas**: reenviar o acumulado do ano em Importar dados (Substituir tudo). Enquanto isso, o simulador avisa e oferece "Ajustes de contagem".
+- Editáveis (no fundo, dentro de "Parâmetros e dados manuais"): lojas (ativa, cidade ≤70 mil, cabeada, layout), abastecimento por loja e mês (smartphones faturados), nota PEX por loja e ciclo, ajustes de Gross/BL/TV, metas por classe. Critério sem dado fica "Pendente" e não derruba a classe.
+- Projeção: ritmo por dia útil (DU) do ciclo até a última venda, mantido até o fim do trimestre. Seletor Realizado/Projeção. Campo "Simular média final" por critério.
+- Pendências: manual do PEX e planilha de acompanhamento (Luan vai enviar); regras de loja nova (Select garantida por 4 ciclos) e pagamento por classe/fator ainda não implementadas.
+- Cache: config.js -32, shell.js?v=20.
+
+## Versão 2026-11-23-33 — Classificação: lojas pré-cadastradas
+- Cadastro de lojas (fundo da aba Classificação) ganhou Cidade, População urbana (preenche "cidade ≤ 70 mil" sozinho) e Layout com opção "Sem marcação de layout" (conta como não-novo). Padrões aplicados só enquanto não houver cadastro salvo: Alagoinhas (132.022, cabeada), Cruz das Almas (pequena, não cabeada), Ipirá (27.812, pequena, não cabeada), Serrinha (49.468, pequena, não cabeada), JJ Seabra/Senhor dos Passos/Shopping Avenida = Feira de Santana (565.121, cabeadas). Fonte: print do Luan em 23/11/2026.
+- Aviso de "sem marcação de dependente/BL Móvel" agora é por ciclo (some quando o ciclo exibido tem registros marcados). Luan envia só o ciclo atual (01/09 em diante) em Importar dados, modo "Atualizar só os dias do arquivo".
+- Cache: config.js -33.
+
+## Versão 2026-11-23-34 — Classificação: foco em Prime + PEX
+- Seletor "Mirar em" (Select/Prime/Elite, padrão Prime): cartões mostram a gordura acima da meta ou o que falta até a meta escolhida; selo mostra quais critérios estão abaixo do alvo. Meta de grupo = soma das metas das lojas ÷ nº de PDVs elegíveis (mesma conta de antes; escolha do Luan: "soma das metas"). BL/TV: vendas das lojas não cabeadas entram no resultado (como no manual), divisão pelas cabeadas.
+- PEX: botão de envio da planilha RESULTADO_PEX.xlsx no fundo da aba. Lê Cód Loja, Cidade, Medição, Visitas, Atitude, Gestão, Identidade Visual, Geral (0–1 → ×100). Medição "Out_Nov_Dez_2026" ↔ ciclo de classificação Set–Nov (PEX = mês seguinte ao início do ciclo). Loja casa por código entre parênteses no nome da loja; sem código (Serrinha, XPTO1601) casa pela Cidade. Ipirá sem nota = fora da média. Valor manual vence a planilha. Guardado em CFG.pexImp (dataset `classificacao`). Pesos PEX do manual: Atitude 60%, Identidade Visual 30%, Gestão 10%.
+- shell.js: ponte nova `__painel.xlsx()` (carrega SheetJS sob demanda). Cache: config.js -34, shell.js?v=21.
+- Layout das lojas agora em dois campos editáveis no fundo: Tipo (Conceito, Básico, Smart, Padrão, Pop, Pocket, Antigo, Quiosque) e "Marcado no IW" (sim/não). Só conta como layout novo: tipo novo E marcado; quiosque fora do total. Padrões (Luan, 23/11): todas Conceito; marcadas = JJ Seabra, Senhor dos Passos, Cruz das Almas, Shopping Avenida; não marcadas = Alagoinhas, Ipirá, Serrinha → 4 de 7 = 57% (Prime pede ≥7 lojas e 60%, ou seja 5 de 7: falta marcar 1). Migração do campo antigo `layout` automática. Abastecimento segue manual (tabela por loja e mês no fundo); Luan vai definir como subir depois.
+
+## v-35 — Classificação redesenhada
+- Topo: placar de 6 critérios (✓/✕/pendente) + selo da classe projetada.
+- "Meta Prime aplicada sobre o todo": Gross em destaque (meta do ciclo = soma das metas das lojas ×3, realizado, projeção, falta e quanto por dia útil, gordura), depois BL, TV, Abastecimento, PEX e Estrutural, com barra e simulador "+N".
+- "Contribuição de cada loja": realizado/projeção vs meta da loja com barra verde/amarela/vermelha; BL/TV de loja não cabeada = "sem meta".
+- Gross mês a mês: gráfico vs meta mensal + composição + tabela simples.
+
+## v-36
+- Classificação: não move mais vendedores entre lojas (regrasLoja ignorada aqui); vendas ficam na loja como vieram na base (ex.: Shopping Avenida). Ritmo Comercial segue com suas regras. Pendente: validar com extrato de comissão qual código comissionou cada venda.
+- Pré não conta para nada (Ativação Pré = NAO CONSIDERAR). Migração Pré→Controle/Pós continua contando.
+
+## v-37 — Detalhe por vendedor (Ritmo e Receita) + menu estilo app
+- Ritmo Comercial e Receita ganharam as abas "Visão geral" | "Detalhe por vendedor" no canto superior. A visão geral não mudou.
+- Detalhe por vendedor: escolhe mês, loja e vendedor; indicadores marcáveis; evolutivo de 12 meses com projeção (só após 1/3 do mês) e média da loja; cartões (total/projeção, variação mesmo período, vs média 3 meses, posição loja e grupo); alertas; tabela mês a mês.
+- Motor único `VendEvo` embutido nos dois apps (bloco "Detalhe por vendedor: evolutivo mensal"; manter iguais).
+- Ritmo: Gross = Controle+Conta+BL+TV; exclui fora do quadro. Receita: Controle, Pós, BL Fixa, TV, Outros + Multi (combo>0); gerentes excluídos.
+- Shell: menu azul-marinho agrupado (Acompanhamento / Gestão), usuário no rodapé. Cache: config.js -37, shell.css?v=16, shell.js?v=22.
+- Financeiro (DRE/Comissionamento) NÃO está aqui; arquivado à parte.
