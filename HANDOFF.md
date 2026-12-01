@@ -250,3 +250,13 @@ Nos testes usei Playwright com o site servido localmente e respostas simuladas d
 - Novo módulo "Indicadores Gerenciais" (apps/gerencial.html, menu Acompanhamento, só dono/administrador). Barra fixa no topo: loja, fonte (Vendas, Receita, Aparelho), indicador e mês. Cinco visões: Resumo executivo (realizado, projeção, meta, variações, participação por loja, todos os indicadores, leituras e alertas), Mapa das lojas (ranking com meta, mapa de calor loja × indicador, produtividade por vendedor ativo), Oportunidades (lacunas por meta, histórico e média do grupo, estimativa em R$, vendedores abaixo do próprio ritmo), Receita × volume (receita empilhada x gross, receita por venda, dispersão e tabela por loja) e Histórico anual (acumulado, tendência, cada loja ao longo do ano, quadro loja × mês).
 - Dados: lê os datasets `ritmo`, `ritmo-cfg` (metas, HC) e `receita`. Cada fonte funciona sozinha; se faltar a Receita, a visão Receita × volume avisa. Projeção = realizado × dias úteis do mês ÷ dias úteis corridos (só aparece quando o fator é ≤ 3). Variação vs mês anterior compara o mesmo período; vs média usa os 3 meses fechados anteriores. Potencial em Oportunidades = maior das três lacunas por loja (não soma, para não contar em dobro).
 - Cache: config.js -38, shell.js?v=23.
+
+## v-39 — DRE (prévia) no Painel Unificado
+- Novo app `apps/dre.html` (aba "DRE (prévia)", só dono/admin), dataset `dre` no Supabase (gravado via bridge `dreSalvar`).
+- Receita 100% da base Controle Celular (margem de aparelho por % da marca: Apple 15%, Motorola 20%, demais 25%, Pré 10%, mín. R$ 25; comissão; chip). Sem rebate e sem extrato de comissão.
+- Deduções: estorno 10% da receita bruta por PDV + DAS (comissão 11,2%, faturamento de aparelhos 6%, chip 6%) — todos editáveis em Parâmetros.
+- Custos/despesas vêm da planilha de lançamentos (aba Lançamentos); linhas de receita/módulo (1.01/1.03/1.05/1.06/2.02) são ignoradas.
+- Base: importar histórico e depois o ciclo (mesma regra do Ritmo; aplica regrasLoja).
+- Validado em Ago/26: aparelhos R$ 212.305,72, chip R$ 23.200,00, despesas R$ 96.958,21.
+- v-39 (ajuste): custos/despesas viram "custos mensais fixos" (DB.fixos) aplicados a TODOS os meses; só estorno e impostos variam. Edição fica na seção "alimentação de dados" no rodapé (botão mostrar/ocultar), com planilha modelo para baixar/importar, parâmetros e base. Abas Lançamentos/Parâmetros/Base removidas. Visual modernizado.
+- v-39 (ajuste 2): DRE do mês com a tabela primeiro e gráficos abaixo; coluna 'Total do grupo' fixa à direita; Evolução anual com gráfico de margem (bruta/operacional/líquida) do grupo + marcação de lojas.
