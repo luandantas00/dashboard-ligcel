@@ -15,13 +15,14 @@ const ABAS = [
   { id: 'aparelhos', nome: 'Aparelhos e Chip', papeis: ['dono', 'admin'] },
   { id: 'receita',   nome: 'Receita',         papeis: ['dono', 'admin'] },
   { id: 'gerencial', nome: 'Indicadores Gerenciais', papeis: ['dono', 'admin'] },
+  { id: 'dre', nome: 'DRE (prévia)', papeis: ['dono', 'admin'] },
   { id: 'comissao',  nome: 'Comissão e Meta', papeis: ['dono', 'admin', 'gerente'] },
   { id: 'classif',   nome: 'Classificação',   papeis: ['dono', 'admin'] },
   { id: 'simulador', nome: 'Simulador AA',    papeis: ['dono', 'admin'] },
   { id: 'cadastros', nome: 'Cadastros',       papeis: ['dono', 'admin', 'gerente'] },
   { id: 'dados',     nome: 'Importar dados',  papeis: ['dono', 'admin'] }
 ];
-const ICONES = {'gerencial': '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.5 3.6A9 9 0 0 1 20.4 8.5H15.5z"/>', 'classif': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICONES = {'dre': '<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/>', 'gerencial': '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.5 3.6A9 9 0 0 1 20.4 8.5H15.5z"/>', 'classif': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
 const icoSvg = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[id] || '') + '</svg>';
 const PODE_CRIAR = { dono: ['admin', 'gerente', 'vendedor'], admin: ['admin', 'gerente', 'vendedor'], gerente: ['vendedor'] };
 
@@ -153,7 +154,7 @@ function pintarTopo() {
     eb.hidden = false;
     eb.innerHTML = `<label for="selEmp">Empresa</label><select id="selEmp">${S.empresas.map(x => `<option value="${x.id}"${S.empresa && x.id === S.empresa.id ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>`;
   } else { eb.hidden = true; eb.innerHTML = ''; }
-  const GRP = { empresas: 'Plataforma', ritmo: 'Acompanhamento', meta: 'Acompanhamento', aparelhos: 'Acompanhamento', receita: 'Acompanhamento', gerencial: 'Acompanhamento', comissao: 'Acompanhamento', classif: 'Acompanhamento', simulador: 'Acompanhamento', cadastros: 'Gestão', dados: 'Gestão' };
+  const GRP = { empresas: 'Plataforma', ritmo: 'Acompanhamento', meta: 'Acompanhamento', aparelhos: 'Acompanhamento', receita: 'Acompanhamento', gerencial: 'Acompanhamento', dre: 'Acompanhamento', comissao: 'Acompanhamento', classif: 'Acompanhamento', simulador: 'Acompanhamento', cadastros: 'Gestão', dados: 'Gestão' };
   let grpAnt = '';
   $('#abas').innerHTML = abasVisiveis().map(a => { const g = GRP[a.id] || ''; const cab = (g && g !== grpAnt) ? `<div class="menu-grp">${g}</div>` : ''; grpAnt = g || grpAnt; return cab + `<button class="aba" data-aba="${a.id}"><span class="ico">${icoSvg(a.id)}</span><span class="rot">${esc(a.nome)}</span></button>`; }).join('');
   if (gestao() && S.empresa !== undefined && empId()) $('#abas').insertAdjacentHTML('beforeend', `<button class="aba" data-acao="dias"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rot">Dias úteis</span></button>`);
@@ -221,6 +222,7 @@ function irPara(id) {
   if (id === 'empresas') return abrirEmpresas();
   if (id === 'receita') return abrirReceita();
   if (id === 'gerencial') return abrirGerencial();
+  if (id === 'dre') return abrirDre();
   if (id === 'comissao') return abrirComissao();
   if (id === 'classif') return abrirClassif();
   if (id === 'simulador') return abrirSimulador();
@@ -430,6 +432,18 @@ async function abrirGerencial() {
   } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
 }
 
+async function abrirDre() {
+  carregando();
+  try {
+    if (!gestao()) return aviso('Sem acesso', 'O DRE é exclusivo do dono e do empresário.');
+    let dre = null, ritmo = null;
+    try { dre = await lerDataset('dre'); } catch (e) { dre = null; }
+    try { ritmo = await lerDataset('ritmo'); } catch (e) { ritmo = null; }
+    const prelude = 'window.__DRE=' + jsonSeguro(dre || {}) + ';window.__REGRAS=' + jsonSeguro((ritmo && ritmo.regrasLoja) || []) + ';';
+    colocarIframe(montarDoc(await texto('apps/dre.html'), prelude, ''));
+  } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
+}
+
 async function abrirClassif() {
   carregando();
   try {
@@ -536,6 +550,13 @@ window.__painel = {
     const d = JSON.parse(txt);
     if (!d || !d.R || !d.M) throw new Error('Base inválida.');
     await gravar([{ chave: 'receita', loja_id: null, payload: d }]);
+    return true;
+  },
+  dreSalvar: async (txt) => {
+    if (!gestao()) throw new Error('Sem permissão.');
+    const d = JSON.parse(txt);
+    if (!d || !Array.isArray(d.com)) throw new Error('Dados inválidos.');
+    await gravar([{ chave: 'dre', loja_id: null, payload: d }]);
     return true;
   },
   aparelhosSalvar: async (doc) => {
