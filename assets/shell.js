@@ -14,13 +14,14 @@ const ABAS = [
   { id: 'meta',      nome: 'Minha Meta',      papeis: ['dono', 'admin', 'gerente', 'vendedor'] },
   { id: 'aparelhos', nome: 'Aparelhos e Chip', papeis: ['dono', 'admin'] },
   { id: 'receita',   nome: 'Receita',         papeis: ['dono', 'admin'] },
+  { id: 'gerencial', nome: 'Indicadores Gerenciais', papeis: ['dono', 'admin'] },
   { id: 'comissao',  nome: 'Comissão e Meta', papeis: ['dono', 'admin', 'gerente'] },
   { id: 'classif',   nome: 'Classificação',   papeis: ['dono', 'admin'] },
   { id: 'simulador', nome: 'Simulador AA',    papeis: ['dono', 'admin'] },
   { id: 'cadastros', nome: 'Cadastros',       papeis: ['dono', 'admin', 'gerente'] },
   { id: 'dados',     nome: 'Importar dados',  papeis: ['dono', 'admin'] }
 ];
-const ICONES = {'classif': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICONES = {'gerencial': '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.5 3.6A9 9 0 0 1 20.4 8.5H15.5z"/>', 'classif': '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>', 'empresas': '<path d="M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01"/>', 'ritmo': '<path d="M3 12h4l3-8 4 16 3-8h4"/>', 'meta': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', 'aparelhos': '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', 'receita': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', 'simulador': '<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 'comissao': '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', 'cadastros': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>', 'dados': '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>'};
 const icoSvg = id => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[id] || '') + '</svg>';
 const PODE_CRIAR = { dono: ['admin', 'gerente', 'vendedor'], admin: ['admin', 'gerente', 'vendedor'], gerente: ['vendedor'] };
 
@@ -152,7 +153,7 @@ function pintarTopo() {
     eb.hidden = false;
     eb.innerHTML = `<label for="selEmp">Empresa</label><select id="selEmp">${S.empresas.map(x => `<option value="${x.id}"${S.empresa && x.id === S.empresa.id ? ' selected' : ''}>${esc(x.nome)}</option>`).join('')}</select>`;
   } else { eb.hidden = true; eb.innerHTML = ''; }
-  const GRP = { empresas: 'Plataforma', ritmo: 'Acompanhamento', meta: 'Acompanhamento', aparelhos: 'Acompanhamento', receita: 'Acompanhamento', comissao: 'Acompanhamento', classif: 'Acompanhamento', simulador: 'Acompanhamento', cadastros: 'Gestão', dados: 'Gestão' };
+  const GRP = { empresas: 'Plataforma', ritmo: 'Acompanhamento', meta: 'Acompanhamento', aparelhos: 'Acompanhamento', receita: 'Acompanhamento', gerencial: 'Acompanhamento', comissao: 'Acompanhamento', classif: 'Acompanhamento', simulador: 'Acompanhamento', cadastros: 'Gestão', dados: 'Gestão' };
   let grpAnt = '';
   $('#abas').innerHTML = abasVisiveis().map(a => { const g = GRP[a.id] || ''; const cab = (g && g !== grpAnt) ? `<div class="menu-grp">${g}</div>` : ''; grpAnt = g || grpAnt; return cab + `<button class="aba" data-aba="${a.id}"><span class="ico">${icoSvg(a.id)}</span><span class="rot">${esc(a.nome)}</span></button>`; }).join('');
   if (gestao() && S.empresa !== undefined && empId()) $('#abas').insertAdjacentHTML('beforeend', `<button class="aba" data-acao="dias"><span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="rot">Dias úteis</span></button>`);
@@ -219,6 +220,7 @@ function irPara(id) {
   if (id === 'aparelhos') return abrirAparelhos();
   if (id === 'empresas') return abrirEmpresas();
   if (id === 'receita') return abrirReceita();
+  if (id === 'gerencial') return abrirGerencial();
   if (id === 'comissao') return abrirComissao();
   if (id === 'classif') return abrirClassif();
   if (id === 'simulador') return abrirSimulador();
@@ -368,6 +370,21 @@ async function abrirRitmo(visao) {
   } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
 }
 
+/* aparelhos por indicador: tira da base do Ritmo só os aparelhos, já com a loja certa (regras de loja) e com tipo de ativação */
+function apIndDe(r) {
+  if (!r || !r.recs || !r.aptipos || !r.aptipos.length) return { ok: false };
+  const regras = (r.regrasLoja || []).map(x => ({ loja: x.loja, desde: x.desde || '0000-00-00', vends: (x.vendedores || []).map(v => String(v).toUpperCase()) }));
+  const lojaDe = (vend, ds, loja) => { for (const g of regras) if (g.vends.indexOf(vend) >= 0 && ds >= g.desde) return g.loja; return loja; };
+  const lojas = [], li = {}, rows = [];
+  r.recs.forEach(x => {
+    if (!(x[4] & 1)) return;   // x[8] = tipo de ativação (-1 = aparelho vendido sem tipo, ex.: Promoção Loja)
+    const l = lojaDe(r.vendedores[x[2]], x[0], r.lojas[x[1]]);
+    if (li[l] == null) { li[l] = lojas.length; lojas.push(l); }
+    rows.push([x[0], li[l], x[8] == null ? -1 : x[8], x[5] || 0]);
+  });
+  return { ok: rows.length > 0, lim: r.limiteAparelho || 0, lojas, tipos: r.aptipos, rows };
+}
+
 async function abrirAparelhos() {
   carregando();
   try {
@@ -377,7 +394,9 @@ async function abrirAparelhos() {
     }
     S.aparelhos = payload;
     try { S.modelos = await lerDataset('aparelhos-modelos'); } catch (e) { S.modelos = null; }
-    const prelude = `window.__MOD=${jsonSeguro(S.modelos || null)}; window.__SEED=parent.__painel.aparelhosSeed(); window.__EXCL=parent.__painel.aparelhosExcl();
+    let apInd = { ok: false };
+    try { apInd = apIndDe(await lerDataset('ritmo')); } catch (e) { apInd = { ok: false }; }
+    const prelude = `window.__APIND=${jsonSeguro(apInd)}; window.__MOD=${jsonSeguro(S.modelos || null)}; window.__SEED=parent.__painel.aparelhosSeed(); window.__EXCL=parent.__painel.aparelhosExcl();
       window.claude={use:function(){return Promise.resolve({publish:function(doc){return parent.__painel.aparelhosSalvar(doc);}});}};`;
     let html = await texto('apps/aparelhos.html');
     html = html.replace('<script id="pagedata" type="application/json">{}</script>', '<script id="pagedata" type="application/json">' + jsonSeguro(payload.page || {}) + '</script>');
@@ -393,6 +412,21 @@ async function abrirReceita() {
     const prelude = 'window.__RECEITA=' + jsonSeguro(payload && payload.R ? payload : {}) + ';';
     const html = await texto('apps/receita.html');
     colocarIframe(montarDoc(html, prelude, await cssTema('receita')));
+  } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
+}
+
+async function abrirGerencial() {
+  carregando();
+  try {
+    if (!gestao()) return aviso('Sem acesso', 'Os Indicadores Gerenciais são exclusivos do dono e do empresário.');
+    let ritmo = null, rec = null, cfg = null;
+    try { ritmo = await lerDataset('ritmo'); } catch (e) { ritmo = null; }
+    try { rec = await lerDataset('receita'); } catch (e) { rec = null; }
+    try { cfg = await lerDataset('ritmo-cfg'); } catch (e) { cfg = null; }
+    const temV = !!(ritmo && ritmo.recs && ritmo.recs.length), temR = !!(rec && rec.R && rec.R.length);
+    if (!temV && !temR) return aviso('Ainda sem dados', 'Carregue a base do Ritmo Comercial (e, se quiser, a de Receita) em <b>Importar dados</b>.');
+    const prelude = 'window.__RITMO=' + jsonSeguro(temV ? ritmo : {}) + ';window.__CFG=' + jsonSeguro(cfg || {}) + ';window.__RECEITA=' + jsonSeguro(temR ? rec : {}) + ';';
+    colocarIframe(montarDoc(await texto('apps/gerencial.html'), prelude, ''));
   } catch (e) { aviso('Não consegui abrir', esc(msgErro(e))); }
 }
 
@@ -651,13 +685,13 @@ function montarRitmo(linhas, raw, modo) {
     const dep = ki >= 0 && /dependente/i.test(x.tipo || ''), bm = norm(x.tipo) === 'ATIVACAO INTERNET';
     if (ki < 0 && !ap && !seg && !port && !troca && !bm) return;
     let op = -1, cl = -1; if (port) { op = OPERS.indexOf(oOK(x.oper)); cl = classeDe(x.atend); }
-    novos.push({ ds: x.ds, loja: x.loja, vend: x.vend, ki, f: (ap ? 1 : 0) | (seg ? 2 : 0) | (port ? 4 : 0) | (troca ? 8 : 0) | (dep ? 16 : 0) | (bm ? 32 : 0), valor: ap ? Math.round(x.valor * 100) / 100 : 0, op, cl });
+    novos.push({ ds: x.ds, loja: x.loja, vend: x.vend, ki, f: (ap ? 1 : 0) | (seg ? 2 : 0) | (port ? 4 : 0) | (troca ? 8 : 0) | (dep ? 16 : 0) | (bm ? 32 : 0), valor: ap ? Math.round(x.valor * 100) / 100 : 0, op, cl, ti: ap ? (x.tipo || '') : '' });
   });
   const ini = linhas.reduce((a, x) => x.ds < a ? x.ds : a, '9999-99-99'), fim = linhas.reduce((a, x) => x.ds > a ? x.ds : a, '0000-00-00');
   let objs = novos.slice(), vols = Object.assign({}, volume), trocados = 0;
   const antes = (raw.recs || []).length;
   if (modo !== 'tudo') {
-    const antigos = (raw.recs || []).map(r => ({ ds: r[0], loja: L0[r[1]], vend: V0[r[2]], ki: r[3], f: r[4], valor: r[5] || 0, op: r[6], cl: r[7] }));
+    const antigos = (raw.recs || []).map(r => ({ ds: r[0], loja: L0[r[1]], vend: V0[r[2]], ki: r[3], f: r[4], valor: r[5] || 0, op: r[6], cl: r[7], ti: r[8] >= 0 ? ((raw.aptipos || [])[r[8]] || '') : '' }));
     const fora = antigos.filter(o => o.ds < ini || o.ds > fim);
     trocados = antigos.length - fora.length; objs = fora.concat(objs);
     vols = {}; Object.keys(raw.volume || {}).forEach(k => { const d = k.slice(0, 10); if (d < ini || d > fim) vols[k] = raw.volume[k]; });
@@ -666,7 +700,10 @@ function montarRitmo(linhas, raw, modo) {
   const lojas = [...new Set(objs.map(o => o.loja))].sort(), vends = [...new Set(objs.map(o => o.vend))].sort();
   const li = {}, vi = {}; lojas.forEach((l, i) => li[l] = i); vends.forEach((v, i) => vi[v] = i);
   objs.sort((a, b) => a.ds < b.ds ? -1 : a.ds > b.ds ? 1 : 0);
-  const novo = Object.assign({}, raw, { lojas, vendedores: vends, volume: vols, limiteAparelho: LIM_APARELHO, recs: objs.map(o => [o.ds, li[o.loja], vi[o.vend], o.ki, o.f, o.valor, o.op, o.cl]) });
+  // o tipo de ativação fica guardado só nos aparelhos (visão "Aparelhos por indicador"); a coluna 8 de cada registro aponta para esta lista
+  const aptipos = [...new Set(objs.map(o => o.ti).filter(Boolean))].sort();
+  const ti = {}; aptipos.forEach((t, i) => ti[t] = i);
+  const novo = Object.assign({}, raw, { lojas, vendedores: vends, volume: vols, limiteAparelho: LIM_APARELHO, aptipos, recs: objs.map(o => [o.ds, li[o.loja], vi[o.vend], o.ki, o.f, o.valor, o.op, o.cl, o.ti ? ti[o.ti] : -1]) });
   return { raw: novo, antes, depois: novo.recs.length, trocados, consideradas: novos.length };
 }
 
