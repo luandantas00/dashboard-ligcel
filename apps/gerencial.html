@@ -1,0 +1,344 @@
+<style>
+:root{--bg:#F3F5F9;--card:#fff;--card2:#F8FAFC;--ink:#0F172A;--ink2:#475569;--mut:#8493A8;--line:#E2E8F0;--grid:#EDF1F6;--brand:#2563EB;--navy:#0B1B3A;--good:#059669;--bad:#DC2626;--warn:#D97706;--goodbg:#DCFCE7;--badbg:#FEE2E2;--warnbg:#FEF3C7;
+ --c-GROSS:#0B1B3A;--c-CONTROLE:#2563EB;--c-POS:#10B981;--c-BL:#F59E0B;--c-TV:#8B5CF6;--c-AP:#EC4899;--c-TOTAL:#0B1B3A;--c-OUT:#94A3B8;--c-MULTI:#14B8A6;--c-AC:#2563EB;--c-APOS:#10B981;--c-PRE:#F59E0B;--c-UP:#8B5CF6;--c-AV:#EC4899}
+:root[data-theme="dark"]{--bg:#0A101E;--card:#111A2E;--card2:#0E1627;--ink:#E8EEFA;--ink2:#A9B6D0;--mut:#6F7F9F;--line:#1E2B47;--grid:#17223A;--brand:#60A5FA;--navy:#E8EEFA;--goodbg:#0F3D2C;--badbg:#4A1B1B;--warnbg:#4A3510;--c-GROSS:#E8EEFA;--c-TOTAL:#E8EEFA;--c-CONTROLE:#60A5FA;--c-POS:#34D399}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 16px 40px}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}.sub{color:var(--mut);font-size:12.5px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fbar{position:sticky;top:var(--vt,0);z-index:20;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.fbar select{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;max-width:100%}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:transparent;color:var(--ink2);padding:6px 11px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--bg)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="true"]{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+.chip[aria-pressed="true"] i{background:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#0A101E}:root[data-theme="dark"] .chip[aria-pressed="true"] i{background:#0A101E}
+.tabs{display:flex;gap:4px;overflow:auto;margin:10px 0 12px;padding-bottom:2px}
+.tabs button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--mut);padding:8px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.g2e{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2e,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card h3{margin:0 0 2px;font-size:14px;font-weight:700}.card .sub{margin-bottom:8px}
+.kpi .l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.kpi .v{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--ink2);margin-top:3px}
+.kpi{border-top:3px solid var(--k,var(--line))}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;font-variant-numeric:tabular-nums}
+.pill.up{color:var(--good);background:var(--goodbg)}.pill.dn{color:var(--bad);background:var(--badbg)}.pill.fl{color:var(--mut);background:var(--card2)}.pill.wr{color:var(--warn);background:var(--warnbg)}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:inherit}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mini:hover{border-color:var(--mut)}.mini .l{font-size:11.5px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between;gap:6px}.mini .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.ins{display:flex;flex-direction:column;gap:7px}.ins div{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ins b{color:var(--ink)}.ins .ic{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+.ic.g{background:var(--good)}.ic.r{background:var(--bad)}.ic.y{background:var(--warn)}.ic.b{background:var(--brand)}
+.rk{display:flex;flex-direction:column;gap:9px}
+.rr{display:grid;grid-template-columns:128px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:12.5px}
+.rr .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .r{text-align:right;font-variant-numeric:tabular-nums}.rr .r small{display:block;color:var(--mut);font-size:11px}
+.bar{position:relative;height:16px;background:var(--grid);border-radius:5px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}.bar .pj{position:absolute;top:0;bottom:0;border-radius:0 5px 5px 0;opacity:.35}
+.bar .mt{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.rr.o{grid-template-columns:128px minmax(0,1fr) 150px}
+@media(max-width:640px){.rr{grid-template-columns:92px minmax(0,1fr) 92px;gap:6px}.rr.o{grid-template-columns:86px minmax(0,1fr) 118px}}
+table.l2 td:nth-child(2),table.l2 th:nth-child(2){text-align:left}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:6px 7px;text-align:right;border-bottom:1px solid var(--line)}
+table.t th:first-child,table.t td:first-child{text-align:left}table.t th{font-size:11px;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+table.t tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.hm{display:grid;gap:3px}.hm .c{border-radius:7px;padding:7px 4px;text-align:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;min-height:32px;display:flex;align-items:center;justify-content:center}
+.hm .h{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;text-align:center;letter-spacing:.03em}.hm .rl{font-size:12.5px;font-weight:600;display:flex;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.sm .card{padding:10px 12px}
+.empty{padding:28px;text-align:center;color:var(--ink2);background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.tw{overflow-x:auto}
+</style>
+<div class="wrap">
+ <div class="top"><div><h1>Indicadores Gerenciais</h1><div class="sub" id="topsub"></div></div></div>
+ <div class="fbar" id="fbar"></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="view"></div>
+</div>
+<script>
+(function(){
+const RIT=window.__RITMO||{}, CFG=window.__CFG||{}, REC=window.__RECEITA||{};
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();
+const nb=s=>norm(String(s||'').replace(/\s*\(.*\)\s*/,''));
+const tc=s=>String(s||'').toLowerCase().replace(/(^|\s|-)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Da|De|Do|Das|Dos|E)\b/g,x=>x.toLowerCase());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nf=new Intl.NumberFormat('pt-BR'),brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const sh=v=>{const a=Math.abs(v),s=v<0?'-':'';return s+(a>=1e6?'R$ '+(a/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':a>=1e3?'R$ '+(a/1e3).toLocaleString('pt-BR',{maximumFractionDigits:a>=1e5?0:1})+' mil':'R$ '+Math.round(a))};
+const pc=(v,d=0)=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d})+'%';
+const FORA=new Set((RIT.foraQuadro||[]).map(norm));
+const RFORA=new Set(['ANANDA BISPO DE JESUS','ISABELL CRISTINA DA SILVA BARBOSA','MARIA EDUARDA PAPA DA CONCEICAO','DANIEL PEDRO DO CARMO CARVALHO','AMANDA SILVA DE JESUS','ALICE DA SILVA SOUZA']);
+
+/* ---------- fontes e indicadores ---------- */
+const SRC={
+ V:{nome:'Vendas',un:'vendas',inds:[['GROSS','Gross'],['CONTROLE','Controle'],['POS','Conta'],['BL','BL Fixa'],['TV','TV'],['AP','Aparelho']],def:'GROSS',base:['CONTROLE','POS','BL','TV','AP'],parts:{GROSS:['CONTROLE','POS','BL','TV']},fmt:v=>nf.format(Math.round(v))},
+ R:{nome:'Receita',un:'R$',inds:[['TOTAL','Receita total'],['CONTROLE','Controle'],['POS','Pós'],['BL','BL Fixa'],['TV','TV'],['OUT','Outros'],['MULTI','Multi']],def:'TOTAL',base:['CONTROLE','POS','BL','TV','OUT','MULTI'],parts:{TOTAL:['CONTROLE','POS','BL','TV','OUT']},fmt:v=>sh(v)},
+ A:{nome:'Aparelho',un:'aparelhos',inds:[['TOTAL','Total'],['AC','Aq. Controle'],['APOS','Aq. Pós'],['PRE','Pré'],['UP','UP de Aparelho'],['OUT','Outros'],['AV','Avulso']],def:'TOTAL',base:['AC','APOS','PRE','UP','OUT','AV'],parts:{TOTAL:['AC','APOS','PRE','UP','OUT','AV']},fmt:v=>nf.format(Math.round(v))}
+};
+const hasV=!!(RIT.recs&&RIT.recs.length), hasR=!!(REC.R&&REC.R.length), hasA=hasV&&!!(RIT.aptipos&&RIT.aptipos.length);
+const DP_A={'ATIVACAO CONTROLE':'AC','MIGRACAO PRE - CONTROLE':'AC','ATIVACAO DEPENDENTE':'APOS','ATIVACAO DEPENDENTE BASE':'APOS','ATIVACAO POS':'APOS','MIGRACAO PRE - POS':'APOS','ATIVACAO PRE':'PRE','TROCA DE APARELHO':'UP','UPGRADE DE PLANO':'UP'};
+const IND_MAP={'Ativação Controle':'CONTROLE','Migração Pré - Controle':'CONTROLE','Ativação Pós':'POS','Ativação Dependente':'POS','Ativação Dependente Grátis':'POS','Migração Pré - Pós':'POS','Instalação Vírtua':'BL','Instalação TV':'TV'};
+
+/* ---------- cubo: fonte > indicador > loja > mês > vetor de 32 dias ---------- */
+const C={V:{},R:{},A:{}}, LOJAS={}, VD={V:new Map(),R:new Map(),A:new Map()}, LAST={}, MSET={V:new Set(),R:new Set(),A:new Set()};
+const dimOf=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate();
+function add(src,id,loja,m,d,val,vend,vfora){
+  const bi=C[src][id]||(C[src][id]=new Map());
+  for(const k of [loja,'*']){let mm=bi.get(k);if(!mm){mm=new Map();bi.set(k,mm)}let v=mm.get(m);if(!v){v=new Float64Array(32);mm.set(m,v)}v[d]+=val}
+  MSET[src].add(m);
+  if(vend&&!vfora){let o=VD[src].get(vend);if(!o){o={nome:vend,lc:{},t:{}};VD[src].set(vend,o)}
+    const ti=o.t[id]||(o.t[id]={});ti[m]=(ti[m]||0)+val;o.lc[m+'|'+loja]=(o.lc[m+'|'+loja]||0)+1}
+  const kk=m+'-'+String(d).padStart(2,'0');if(!LAST[src]||kk>LAST[src].k)LAST[src]={k:kk,m,d};
+}
+const LJN={};
+if(hasV){
+  const regras=(RIT.regrasLoja||[]).map(r=>({loja:r.loja,desde:r.desde||'0000-00-00',v:(r.vendedores||[]).map(x=>String(x).toUpperCase())}));
+  const lojaDe=(v,ds,l)=>{for(const g of regras)if(g.v.indexOf(v)>=0&&ds>=g.desde)return g.loja;return l};
+  const KP=RIT.kpis||['CONTROLE','POS','BL','TV'], gi=(RIT.aptipos||[]).map(t=>DP_A[norm(t)]||'OUT');
+  RIT.recs.forEach(x=>{const ds=x[0],m=ds.slice(0,7),d=+ds.slice(8,10),vend=RIT.vendedores[x[2]],l=lojaDe(vend,ds,RIT.lojas[x[1]]),k=nb(l);LJN[k]=LJN[k]||l;
+    const vf=FORA.has(norm(vend)),ki=x[3],f=x[4];
+    if(ki>=0)add('V',KP[ki],k,m,d,1,norm(vend),vf);
+    if(f&1){add('V','AP',k,m,d,1,norm(vend),vf);if(hasA)add('A',x[8]>=0?gi[x[8]]:'AV',k,m,d,1,norm(vend),vf);}});
+}
+if(hasR){
+  const MM=REC.M,TI=REC.T.map(t=>IND_MAP[t]||'OUT');
+  REC.R.forEach(r=>{const m=MM[r[0]],l=REC.L[r[2]],k=nb(l);LJN[k]=LJN[k]||l;const val=(r[6]||0)+(r[7]||0),vend=norm(REC.V[r[3]]),vf=RFORA.has(vend);
+    add('R',TI[r[4]],k,m,r[1],val,vend,vf);if(r[5]>0)add('R','MULTI',k,m,r[1],val,vend,vf);});
+}
+const SRCS=['V','R','A'].filter(s=>s==='V'?hasV:s==='R'?hasR:hasA);
+const MONTHS={};SRCS.forEach(s=>MONTHS[s]=[...MSET[s]].sort());
+const LKEYS=Object.keys(LJN).sort();
+const lname=k=>k==='*'?'Todas as lojas':tc(k);
+
+/* ---------- metas, HC ---------- */
+const META={};{const mm=Object.assign({},RIT.metasIniciais||{},CFG.metas||{});Object.keys(mm).forEach(k=>{const p=k.split('|');if(p.length<3)return;const kk=p[0]+'|'+nb(p[1])+'|'+p[2];META[kk]=(META[kk]||0)+(Number(mm[k])||0)});}
+function metaOf(src,ind,loja,m){
+  if(src==='R')return null;const ids=src==='V'?(ind==='GROSS'?['CONTROLE','POS','BL','TV']:[ind]):(ind==='TOTAL'?['AP']:[]);if(!ids.length)return null;
+  const ls=loja==='*'?LKEYS:[loja];let s=0;ls.forEach(l=>ids.forEach(i=>{s+=META[m+'|'+l+'|'+i]||0}));return s>0?s:null}
+const HCM=Object.assign({},RIT.hcIniciais||{},CFG.hc||{}),HCN={};Object.keys(HCM).forEach(k=>HCN[nb(k)]=Number(HCM[k]));if(RIT.hc)Object.keys(RIT.hc).forEach(k=>{if(HCN[nb(k)]==null)HCN[nb(k)]=RIT.hc[k]});
+function hcOf(src,loja,m){ // vendedores ativos
+  if(loja!=='*'&&HCN[loja]>0)return HCN[loja];
+  let n=0;const ls=loja==='*'?LKEYS:[loja];ls.forEach(l=>{if(HCN[l]>0&&loja==='*')n+=HCN[l];else{const s=new Set();VD[src==='A'?'V':src].forEach((o,v)=>{if(o.lc[m+'|'+l])s.add(v)});n+=s.size}});return n}
+
+/* ---------- métricas ---------- */
+const DAYC={};
+function dayArr(src,ind,loja,m){const key=src+ind+loja+m;if(DAYC[key])return DAYC[key];const ids=SRC[src].parts[ind]||[ind],out=new Float64Array(32);
+  ids.forEach(id=>{const a=C[src][id]&&C[src][id].get(loja)&&C[src][id].get(loja).get(m);if(a)for(let d=1;d<32;d++)out[d]+=a[d]});return DAYC[key]=out}
+const tot=(a,u)=>{let s=0;for(let d=1;d<=(u||31);d++)s+=a[d];return s};
+const isPart=(src,m)=>LAST[src]&&LAST[src].m===m&&LAST[src].d<dimOf(m);
+const prevM=(src,m,n=1)=>{const l=MONTHS[src],i=l.indexOf(m);return i-n>=0?l[i-n]:null};
+const MC={};
+function met(src,ind,loja,m){const key=src+ind+loja+m;if(MC[key])return MC[key];
+  const arr=dayArr(src,ind,loja,m),dm=dimOf(m),y=+m.slice(0,4),mo=+m.slice(5),part=isPart(src,m),ld=part?LAST[src].d:dm,real=tot(arr,ld);
+  let F=1,rest=0;if(part){const a=DU.soma(y,mo,1,ld),b=DU.soma(y,mo,1,dm);F=a>0?b/a:1;rest=Math.max(0,b-a)}
+  const okP=part&&F<=3,proj=part?(okP?real*F:null):real,pm=prevM(src,m);
+  let prevSame=null;if(pm){const pa=dayArr(src,ind,loja,pm);prevSame=part?tot(pa,ld):tot(pa)}
+  let sum=0,cnt=0;for(let i=1;i<=3;i++){const p=prevM(src,m,i);if(!p)break;sum+=tot(dayArr(src,ind,loja,p));cnt++}
+  const avg3=cnt?sum/cnt:null,meta=metaOf(src,ind,loja,m);
+  const best=proj!=null?proj:real;
+  return MC[key]={real,proj,best,F,part,ld,dm,rest,prevSame,avg3,meta,
+    vsPrev:prevSame>0?real/prevSame-1:null,vsAvg:avg3>0?best/avg3-1:null,ating:meta?best/meta:null,falta:meta?Math.max(0,meta-best):null,nec:meta&&rest>0?Math.max(0,meta-real)/rest:null}}
+const serie=(src,ind,loja)=>MONTHS[src].map(m=>({m,...met(src,ind,loja,m)}));
+window.__G={C,VD,LAST,MONTHS,LKEYS,SRC,met,serie,hcOf,META};
+
+/* ---------- gráficos ---------- */
+const CW=()=>Math.min(640,Math.max(300,innerWidth-64));
+const nice=v=>{if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e,st=[1,1.2,1.5,2,2.5,3,4,5,6,8,10];return (st.find(x=>f<=x+1e-9)||10)*e};
+const cv=id=>'var(--c-'+id+')';
+function pill(v,d=0,inv){if(v==null||!isFinite(v))return '<span class="pill fl">—</span>';const c=Math.abs(v)<.005?'fl':(v>0)!==!!inv?'up':'dn';return '<span class="pill '+c+'">'+(v>0.005?'▲ ':v<-.005?'▼ ':'• ')+(Math.abs(v)>=3?'+300%':pc(Math.abs(v),d))+'</span>'}
+function ml(m){return MES[+m.slice(5)-1]+(m.slice(2,4)!=='26'?'/'+m.slice(2,4):'')}
+function barsSVG(it,o){o=o||{};const W=o.W&&innerWidth>900?o.W:CW(),H=o.H&&innerWidth>900?o.H:200,pl=6,pr=6,pt=22,pb=22,n=it.length||1,st=(W-pl-pr)/n,bw=Math.max(8,Math.min(46,st*.62));
+  let mx=0;it.forEach(x=>{mx=Math.max(mx,x.v||0,x.proj||0,x.meta||0,x.line||0)});mx=nice(mx*1.08)||1;const y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img">';
+  for(let k=0;k<=3;k++){const yy=pt+(H-pt-pb)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--grid)"/>'}
+  it.forEach((x,i)=>{const cx=pl+st*i+st/2,xx=cx-bw/2,col=x.color||o.color||'var(--brand)',h0=y(0)-y(x.v||0);
+    s+='<rect x="'+xx+'" y="'+y(x.v||0)+'" width="'+bw+'" height="'+Math.max(0,h0)+'" rx="3" fill="'+col+'" opacity="'+(x.dim?.45:1)+'"><title>'+esc(x.tip||'')+'</title></rect>';
+    if(x.proj!=null&&x.proj>x.v){s+='<rect x="'+xx+'" y="'+y(x.proj)+'" width="'+bw+'" height="'+(y(x.v||0)-y(x.proj))+'" rx="3" fill="'+col+'" opacity=".28" stroke="'+col+'" stroke-dasharray="3 2"/>'}
+    if(x.meta)s+='<line x1="'+(xx-3)+'" x2="'+(xx+bw+3)+'" y1="'+y(x.meta)+'" y2="'+y(x.meta)+'" stroke="var(--ink)" stroke-width="2"/>';
+    const top=Math.max(x.v||0,x.proj||0);if(o.labels!==false)s+='<text x="'+cx+'" y="'+(y(Math.max(top,x.meta||0))-6)+'" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--ink2)">'+(o.short?o.short(top):x.lab2||'')+'</text>';
+    s+='<text x="'+cx+'" y="'+(H-6)+'" font-size="10.5" text-anchor="middle" fill="'+(x.sel?'var(--ink)':'var(--mut)')+'" font-weight="'+(x.sel?800:500)+'">'+x.lab+'</text>'});
+  const ln=it.map((x,i)=>x.line!=null?[pl+st*i+st/2,y(x.line)]:null).filter(Boolean);if(ln.length>1)s+='<polyline points="'+ln.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="5 3"/>';
+  return s+'</svg>'}
+function spark(vals,col,W=120,H=30){const v=vals.filter(x=>x!=null);if(v.length<2)return '';const mx=Math.max(...v,1),mn=Math.min(...v,0),n=vals.length;
+  const pts=vals.map((x,i)=>x==null?null:[2+(W-4)*i/(n-1),H-3-(H-6)*((x-mn)/(mx-mn||1))]).filter(Boolean);
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px"><polyline points="'+pts.map(p=>p.map(z=>z.toFixed(1)).join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+pts[pts.length-1][0]+'" cy="'+pts[pts.length-1][1]+'" r="2.8" fill="'+col+'"/></svg>'}
+function sparkBars(vals,col,W=150,H=34){const n=vals.length,mx=Math.max(...vals.map(x=>x||0),1),bw=(W-2)/n;return '<svg viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px">'+vals.map((x,i)=>{const h=Math.max(1,(H-4)*(x||0)/mx);return '<rect x="'+(1+i*bw+1)+'" y="'+(H-2-h)+'" width="'+Math.max(2,bw-2)+'" height="'+h+'" rx="1.5" fill="'+col+'" opacity="'+(i===n-1?1:.55)+'"/>'}).join('')+'</svg>'}
+function stackSVG(it,keys,o){o=o||{};const W=CW(),H=210,pl=6,pr=o.line?34:6,pt=20,pb=22,n=it.length||1,st=(W-pl-pr)/n,bw=Math.max(8,Math.min(46,st*.62));
+  let mx=1;it.forEach(x=>{mx=Math.max(mx,keys.reduce((s,k)=>s+(x[k]||0),0))});mx=nice(mx*1.1);let lm=1;if(o.line)it.forEach(x=>{lm=Math.max(lm,x.line||0)});lm=nice(lm*1.1);
+  const y=v=>pt+(H-pt-pb)*(1-v/mx),yl=v=>pt+(H-pt-pb)*(1-v/lm);let s='<svg viewBox="0 0 '+W+' '+H+'">';
+  for(let k=0;k<=3;k++){const yy=pt+(H-pt-pb)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--grid)"/>'}
+  it.forEach((x,i)=>{const cx=pl+st*i+st/2;let acc=0;keys.forEach(k=>{const v=x[k]||0;if(!v)return;s+='<rect x="'+(cx-bw/2)+'" y="'+y(acc+v)+'" width="'+bw+'" height="'+(y(acc)-y(acc+v))+'" fill="'+cv(k)+'"><title>'+esc(ml(x.m)+' · '+k+': '+o.fmt(v))+'</title></rect>';acc+=v});
+    s+='<text x="'+cx+'" y="'+(y(acc)-5)+'" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--ink2)">'+o.short(acc)+'</text><text x="'+cx+'" y="'+(H-6)+'" font-size="10.5" text-anchor="middle" fill="var(--mut)">'+ml(x.m)+'</text>'});
+  if(o.line){const pts=it.map((x,i)=>[pl+st*i+st/2,yl(x.line||0)]);s+='<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="var(--ink)" stroke-width="2.2"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--card)" stroke="var(--ink)" stroke-width="2"><title>'+esc(o.lineLab+': '+nf.format(Math.round(it[i].line||0)))+'</title></circle>').join('')}
+  return s+'</svg>'}
+function linesSVG(labs,ser,o){const W=CW(),H=190,pl=36,pr=8,pt=12,pb=22,n=labs.length,st=(W-pl-pr)/Math.max(1,n-1);let mx=1;ser.forEach(s=>s.v.forEach(x=>{if(x!=null)mx=Math.max(mx,x)}));mx=nice(mx*1.1);const y=v=>pt+(H-pt-pb)*(1-v/mx);
+  let s='<svg viewBox="0 0 '+W+' '+H+'">';for(let k=0;k<=3;k++){const yy=pt+(H-pt-pb)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--grid)"/><text x="'+(pl-5)+'" y="'+(yy+3)+'" font-size="10" text-anchor="end" fill="var(--mut)">'+o.short(mx*(1-k/3))+'</text>'}
+  labs.forEach((l,i)=>{s+='<text x="'+(pl+st*i)+'" y="'+(H-6)+'" font-size="10.5" text-anchor="middle" fill="var(--mut)">'+l+'</text>'});
+  ser.forEach(se=>{const p=se.v.map((v,i)=>v==null?null:[pl+st*i,y(v)]).filter(Boolean);if(p.length>1)s+='<polyline points="'+p.map(q=>q.join(',')).join(' ')+'" fill="none" stroke="'+se.c+'" stroke-width="2.2" stroke-linejoin="round"/>';p.forEach((q,i)=>s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.6" fill="'+se.c+'"/>')});return s+'</svg>'}
+function scatterSVG(pts,o){const W=CW(),H=230,pl=44,pr=18,pt=14,pb=30;let mx=1,my=1;pts.forEach(p=>{mx=Math.max(mx,p.x);my=Math.max(my,p.y)});mx=nice(mx*1.1);my=nice(my*1.1);const X=v=>pl+(W-pl-pr)*v/mx,Y=v=>pt+(H-pt-pb)*(1-v/my);
+  let s='<svg viewBox="0 0 '+W+' '+H+'">';for(let k=0;k<=3;k++){const yy=pt+(H-pt-pb)*k/3;s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--grid)"/><text x="'+(pl-5)+'" y="'+(yy+3)+'" font-size="10" text-anchor="end" fill="var(--mut)">'+o.sy(my*(1-k/3))+'</text>'}
+  s+='<text x="'+(W/2)+'" y="'+(H-4)+'" font-size="10.5" text-anchor="middle" fill="var(--mut)">'+o.lx+'</text>';
+  const tx=pts.reduce((a,p)=>a+p.x,0),ty=pts.reduce((a,p)=>a+p.y,0);if(tx>0){const r=ty/tx;s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(mx)+'" y2="'+Y(Math.min(my,r*mx))+'" stroke="var(--mut)" stroke-dasharray="4 3"/>'}
+  const placed=[];pts.forEach(p=>{let ty=Y(p.y)+4;placed.forEach(q=>{if(Math.abs(q[0]-X(p.x))<90&&Math.abs(q[1]-ty)<12)ty=q[1]+13});placed.push([X(p.x),ty]);p.ty=ty});
+  pts.forEach(p=>{s+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="7" fill="var(--brand)" opacity=".75"><title>'+esc(p.tip)+'</title></circle><text x="'+(X(p.x)+10)+'" y="'+p.ty+'" font-size="11" font-weight="600" fill="var(--ink2)">'+esc(p.lab)+'</text>'});return s+'</svg>'}
+const heat=(v,r)=>{if(v==null||!isFinite(v))return 'background:var(--card2);color:var(--mut)';const a=Math.min(1,Math.abs(v)/r)*.62+.06;return v>=0?'background:rgba(16,185,129,'+a.toFixed(2)+');color:var(--ink)':'background:rgba(239,68,68,'+a.toFixed(2)+');color:var(--ink)'};
+
+/* ---------- estado e filtros ---------- */
+const S={src:SRCS[0],ind:SRC[SRCS[0]].def,loja:'*',m:LAST[SRCS[0]].m,view:'res',hm:'var'};
+const shortOf=src=>src==='R'?(v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(1).replace('.',',')+'M':a>=1e3?(v/1e3).toFixed(a>=1e5?0:1).replace('.',',')+'k':String(Math.round(v))}):(v=>nf.format(Math.round(v)));
+const nm=n=>{const p=tc(n).split(' ').filter(x=>x.length>2);return p.length>2?p[0]+' '+p[p.length-1]:p.join(' ')};
+const dd=k=>k.slice(8,10)+'/'+k.slice(5,7);
+const indLab=(src,i)=>(SRC[src].inds.find(x=>x[0]===i)||[0,i])[1];
+const ldTxt=src=>isPart(src,S.m)?'até '+dd(LAST[src].k):'mês fechado';
+function vend(src,ind,m,loja){ // vendedores com realizado/projeção/média
+  const ids=SRC[src].parts[ind]||[ind],M0=met(src,ind,'*',m),out=[];
+  VD[src].forEach(o=>{const g=mm=>ids.reduce((s,i)=>s+((o.t[i]||{})[mm]||0),0);
+    let lj=null,bn=0;Object.keys(o.lc).forEach(k=>{if(k.slice(0,7)===m&&o.lc[k]>bn){bn=o.lc[k];lj=k.slice(8)}});
+    if(!lj){const ks=Object.keys(o.lc).sort();if(ks.length)lj=ks[ks.length-1].slice(8)}
+    if(loja!=='*'&&lj!==loja)return;
+    const real=g(m);let sm=0,c=0;for(let i=1;i<=3;i++){const p=prevM(src,m,i);if(!p)break;sm+=g(p);c++}
+    const avg3=c?sm/c:null,best=M0.part&&M0.proj!=null?real*M0.F:real;out.push({nome:o.nome,loja:lj,real,best,avg3,vs:avg3>0?best/avg3-1:null})});
+  return out}
+function rpu(ind,loja,m){if(!hasR||!hasV||ind==='AP')return null;const rm=MONTHS.R.includes(m)?m:LAST.R.m,ids=ind==='GROSS'?['CONTROLE','POS','BL','TV']:[ind];
+  const rev=ids.reduce((s,i)=>s+met('R',i,loja,rm).best,0),vol=met('V',ind,loja,rm).best;return vol>0?rev/vol:null}
+function barItems(src,ind,loja,sel){const col=cv(ind),sf=SRC[src].fmt;return serie(src,ind,loja).map(x=>({lab:ml(x.m),v:x.real,proj:x.part&&x.proj!=null?x.proj:null,meta:x.meta,line:x.avg3,color:col,sel:x.m===sel,tip:ml(x.m)+': '+sf(x.real)+(x.part&&x.proj!=null?' (projeção '+sf(x.proj)+')':'')+(x.meta?' · meta '+sf(x.meta):'')}))}
+
+function drawBar(){
+  const lj=['<option value="*">Todas as lojas</option>'].concat(LKEYS.map(k=>'<option value="'+k+'"'+(S.loja===k?' selected':'')+'>'+esc(tc(k))+'</option>')).join('');
+  const ms=MONTHS[S.src].slice().reverse().map(m=>'<option value="'+m+'"'+(S.m===m?' selected':'')+'>'+ml(m)+'/'+m.slice(2,4)+(isPart(S.src,m)?' (em curso)':'')+'</option>').join('');
+  const fonte='<div class="seg" id="sSrc">'+['V','R','A'].map(s=>'<button data-s="'+s+'" aria-pressed="'+(S.src===s)+'"'+(SRCS.indexOf(s)<0?' disabled title="sem dados"':'')+'>'+SRC[s].nome+'</button>').join('')+'</div>';
+  const ch='<div class="chips" id="sInd">'+SRC[S.src].inds.map(x=>'<button class="chip" style="--c:'+cv(x[0])+'" data-i="'+x[0]+'" aria-pressed="'+(S.ind===x[0])+'"><i></i>'+x[1]+'</button>').join('')+'</div>';
+  document.getElementById('fbar').innerHTML='<select id="sLoja" aria-label="Loja">'+lj+'</select>'+fonte+ch+'<select id="sM" aria-label="Mês">'+ms+'</select>';
+  const T=[['res','Resumo executivo'],['loj','Mapa das lojas'],['opo','Oportunidades'],['rxv','Receita × volume'],['his','Histórico anual']];
+  document.getElementById('tabs').innerHTML=T.map(t=>'<button data-v="'+t[0]+'" aria-pressed="'+(S.view===t[0])+'">'+t[1]+'</button>').join('');
+  document.getElementById('topsub').textContent=lname(S.loja)+' · '+SRC[S.src].nome+' · '+indLab(S.src,S.ind)+' · '+ml(S.m)+'/'+S.m.slice(2,4)+' ('+ldTxt(S.src)+')';
+}
+
+/* ---------- visão: resumo ---------- */
+function kpi(l,v,s,k){return '<div class="card kpi" style="--k:'+k+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+s+'</div></div>'}
+function vRes(){
+  const {src,ind,loja,m}=S,M=met(src,ind,loja,m),F=SRC[src].fmt,col=cv(ind),sf=shortOf(src);
+  let c2s='sem meta cadastrada';
+  if(M.meta)c2s='Meta '+F(M.meta)+' · <b>'+pc(M.ating)+'</b> da meta'+(M.part&&M.falta>0&&M.nec!=null?'<br>faltam '+F(M.falta)+' · '+F(M.nec)+'/dia útil':'');
+  const cards='<div class="grid g4">'+kpi('Realizado',F(M.real),ldTxt(src)+(M.part?' · '+M.ld+'/'+M.dm+' dias':''),col)
+   +kpi(M.part?'Projeção do mês':'Fechamento',M.proj!=null?F(M.proj):'—',c2s,col)
+   +kpi('vs mês anterior',pill(M.vsPrev,1),M.prevSame!=null?(M.part?'mesmo período: ':'mês anterior: ')+F(M.prevSame):'sem mês anterior',col)
+   +kpi('vs média 3 meses',pill(M.vsAvg,1),M.avg3!=null?'média: '+F(M.avg3):'sem histórico',col)+'</div>';
+  const chart='<div class="card"><h3>Evolução mensal</h3><div class="sub">'+esc(indLab(src,ind))+' · '+esc(lname(loja))+' · tracejado = projeção · linha laranja = média dos 3 meses anteriores'+(M.meta?' · traço preto = meta':'')+'</div>'+barsSVG(barItems(src,ind,loja,m),{color:col,short:sf})+'</div>';
+  let side;
+  if(loja==='*'){const rows=LKEYS.map(k=>({k,M:met(src,ind,k,m)})).sort((a,b)=>b.M.best-a.M.best),tt=rows.reduce((s,r)=>s+r.M.best,0)||1,mx=Math.max(...rows.map(r=>r.M.best),1);
+    side='<div class="card"><h3>Participação por loja</h3><div class="sub">'+(M.part?'projeção do mês':'realizado')+'</div><div class="rk">'+rows.map(r=>'<div class="rr"><div class="n">'+esc(tc(r.k))+'</div><div class="bar"><i style="width:'+(r.M.best/mx*100)+'%;background:'+col+'"></i></div><div class="r"><b>'+pc(r.M.best/tt)+'</b><small>'+F(r.M.best)+'</small></div></div>').join('')+'</div></div>'}
+  else{const rows=vend(src,ind,m,loja).filter(x=>x.best>0).sort((a,b)=>b.best-a.best).slice(0,8),mx=Math.max(...rows.map(r=>r.best),1);
+    side='<div class="card"><h3>Vendedores da loja</h3><div class="sub">'+(M.part?'projeção do mês':'realizado')+' · variação vs média 3 meses</div><div class="rk">'+rows.map(r=>'<div class="rr"><div class="n" title="'+esc(tc(r.nome))+'">'+esc(nm(r.nome))+'</div><div class="bar"><i style="width:'+(r.best/mx*100)+'%;background:'+col+'"></i></div><div class="r"><b>'+F(r.best)+'</b><small>'+pill(r.vs,0)+'</small></div></div>').join('')+'</div></div>'}
+  const minis='<div class="card"><h3>Todos os indicadores</h3><div class="sub">clique para escolher o indicador</div><div class="minis">'+SRC[src].inds.map(x=>{const q=met(src,x[0],loja,m),sr=serie(src,x[0],loja).slice(-8).map(z=>z.best);
+    return '<button class="mini" data-i="'+x[0]+'"><div class="l"><span>'+x[1]+'</span>'+pill(q.vsPrev,0)+'</div><div class="v">'+F(q.best)+'</div>'+sparkBars(sr,cv(x[0]))+'</button>'}).join('')+'</div></div>';
+  const ins=insights(),insH='<div class="card"><h3>Leituras e alertas</h3><div class="sub">calculado sobre o filtro atual</div><div class="ins">'+(ins.length?ins.map(i=>'<div><span class="ic '+i[0]+'">'+({g:'↑',r:'↓',y:'!',b:'i'})[i[0]]+'</span><span>'+i[1]+'</span></div>').join(''):'<div>Sem alertas relevantes.</div>')+'</div></div>';
+  return cards+'<div class="grid g2" style="margin-top:12px">'+chart+side+'</div><div style="margin-top:12px">'+minis+'</div><div style="margin-top:12px">'+insH+'</div>'}
+function insights(){
+  const {src,ind,m}=S,F=SRC[src].fmt,out=[],T=met(src,ind,'*',m);
+  const MB=src==='R'?1500:10,rows=LKEYS.map(k=>({k,M:met(src,ind,k,m)})).filter(r=>r.M.best>0||r.M.avg3>0);
+  const byV=rows.filter(r=>r.M.vsAvg!=null&&r.M.avg3>=MB).sort((a,b)=>b.M.vsAvg-a.M.vsAvg);
+  if(T.vsAvg!=null)out.push([T.vsAvg>=0.03?'g':T.vsAvg<=-0.03?'r':'b','<b>Grupo:</b> '+(T.part?'projeção de ':'')+F(T.best)+', '+(T.vsAvg>=0?'acima':'abaixo')+' da média dos 3 meses em <b>'+pc(Math.abs(T.vsAvg),1)+'</b>'+(T.vsPrev!=null?' e '+(T.vsPrev>=0?'+':'−')+pc(Math.abs(T.vsPrev),1)+' no mesmo período do mês anterior':'')+'.']);
+  if(byV.length>1){const a=byV[0],b=byV[byV.length-1];if(a.M.vsAvg>0.05)out.push(['g','<b>'+tc(a.k)+'</b> lidera a evolução: '+pc(a.M.vsAvg)+' acima da própria média de 3 meses.']);if(b.M.vsAvg<-0.05)out.push(['r','<b>'+tc(b.k)+'</b> é a maior queda: '+pc(Math.abs(b.M.vsAvg))+' abaixo da média de 3 meses ('+F(b.M.best)+' contra '+F(b.M.avg3)+').'])}
+  const mt=rows.filter(r=>r.M.ating!=null);if(mt.length){const bx=mt.filter(r=>r.M.ating<0.9);if(bx.length)out.push(['y','<b>'+bx.length+' loja'+(bx.length>1?'s':'')+' abaixo de 90% da meta</b>: '+bx.sort((a,b)=>a.M.ating-b.M.ating).slice(0,4).map(r=>tc(r.k)+' ('+pc(r.M.ating)+')').join(', ')+'.']);else out.push(['g','Todas as lojas com meta projetam pelo menos 90% dela.'])}
+  const tt=rows.reduce((s,r)=>s+r.M.best,0);if(tt>0&&rows.length>2){const l=rows.slice().sort((a,b)=>b.M.best-a.M.best)[0];out.push(['b','<b>'+tc(l.k)+'</b> concentra '+pc(l.M.best/tt)+' do resultado do grupo.'])}
+  const IS=SRC[src].inds.filter(x=>x[0]!==ind).map(x=>({x,q:met(src,x[0],S.loja,m)})).filter(z=>z.q.vsAvg!=null&&z.q.avg3>0);
+  if(IS.length){const w=IS.slice().sort((a,b)=>a.q.vsAvg-b.q.vsAvg)[0];if(w.q.vsAvg<-0.08)out.push(['r','Indicador mais fraco: <b>'+w.x[1]+'</b> ('+pc(Math.abs(w.q.vsAvg))+' abaixo da média 3m).']);const bt=IS.slice().sort((a,b)=>b.q.vsAvg-a.q.vsAvg)[0];if(bt.q.vsAvg>0.08)out.push(['g','Indicador mais forte: <b>'+bt.x[1]+'</b> ('+pc(bt.q.vsAvg)+' acima da média 3m).'])}
+  return out}
+
+/* ---------- visão: mapa das lojas ---------- */
+function vLoj(){
+  const {src,ind,m}=S,F=SRC[src].fmt,col=cv(ind),M0=met(src,ind,'*',m);
+  const rows=LKEYS.map(k=>({k,M:met(src,ind,k,m)})).sort((a,b)=>b.M.best-a.M.best);
+  const mx=Math.max(...rows.map(r=>Math.max(r.M.best,r.M.meta||0,r.M.real)),1);
+  const rk='<div class="card"><h3>Ranking de lojas</h3><div class="sub">barra cheia = realizado · tracejada = projeção · traço preto = meta · à direita '+(rows.some(r=>r.M.meta)?'% da meta':'variação vs média 3 meses')+'</div><div class="rk">'+rows.map(r=>{const q=r.M;
+    return '<div class="rr"><div class="n">'+esc(tc(r.k))+'</div><div class="bar"><i style="width:'+(q.real/mx*100)+'%;background:'+col+'"></i>'+(q.proj!=null&&q.part?'<span class="pj" style="left:'+(q.real/mx*100)+'%;width:'+Math.max(0,(q.proj-q.real)/mx*100)+'%;background:'+col+'"></span>':'')+(q.meta?'<span class="mt" style="left:'+Math.min(99.5,q.meta/mx*100)+'%"></span>':'')+'</div><div class="r"><b>'+F(q.best)+'</b><small>'+(q.ating!=null?'<span class="pill '+(q.ating>=1?'up':q.ating>=.9?'wr':'dn')+'">'+pc(q.ating)+'</span>':pill(q.vsAvg,0))+'</small></div></div>'}).join('')+'</div></div>';
+  const hasMeta=src==='V'||src==='A';if(!hasMeta&&S.hm==='ating')S.hm='var';
+  const inds=SRC[src].inds,hcols='118px repeat('+inds.length+',minmax(0,1fr))';
+  const val=(k,i)=>{const q=met(src,i,k,m);return S.hm==='ating'?(q.ating!=null?q.ating-1:null):q.vsAvg};
+  const R=S.hm==='ating'?0.3:0.35;
+  let hm='<div class="hm" style="grid-template-columns:'+hcols+'"><div class="h"></div>'+inds.map(x=>'<div class="h">'+x[1]+'</div>').join('');
+  LKEYS.concat(['*']).forEach(k=>{hm+='<div class="rl" style="'+(k==='*'?'font-weight:800':'')+'">'+esc(k==='*'?'Grupo':tc(k))+'</div>'+inds.map(x=>{const v=val(k,x[0]);return '<div class="c" style="'+heat(v,R)+'" title="'+esc(lname(k)+' · '+x[1]+': '+(v==null?'sem dado':(v>=0?'+':'')+pc(v,1)))+'">'+(v==null?'–':(S.hm==='ating'?pc(v+1):(v>=0?'+':'')+pc(v)))+'</div>'}).join('')});hm+='</div>';
+  const seg='<div class="seg" id="sHm"><button data-h="var" aria-pressed="'+(S.hm==='var')+'">vs média 3 meses</button><button data-h="ating" aria-pressed="'+(S.hm==='ating')+'"'+(src==='R'?' disabled':'')+'>% da meta</button></div>';
+  const heatCard='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div><h3>Mapa de calor: loja × indicador</h3><div class="sub">verde = acima, vermelho = abaixo · base: projeção do mês</div></div>'+seg+'</div>'+hm+'</div>';
+  const hc=LKEYS.map(k=>({k,hc:hcOf(src,k,m),b:met(src,ind,k,m).best})).filter(r=>r.hc>0),th=hc.reduce((s,r)=>s+r.hc,0),tb=hc.reduce((s,r)=>s+r.b,0),mean=th?tb/th:0,pm=Math.max(...hc.map(r=>r.b/r.hc),mean,1);
+  const prod='<div class="card"><h3>Produtividade por vendedor ativo</h3><div class="sub">'+esc(indLab(src,ind))+' por vendedor · linha preta = média do grupo ('+F(mean)+')</div><div class="rk">'+hc.sort((a,b)=>b.b/b.hc-a.b/a.hc).map(r=>{const p=r.b/r.hc;return '<div class="rr"><div class="n">'+esc(tc(r.k))+'</div><div class="bar"><i style="width:'+(p/pm*100)+'%;background:'+col+'"></i><span class="mt" style="left:'+(mean/pm*100)+'%"></span></div><div class="r"><b>'+F(p)+'</b><small>'+r.hc+' vend. · '+pill(mean?p/mean-1:null,0)+'</small></div></div>'}).join('')+'</div></div>';
+  return '<div class="grid g2e">'+rk+prod+'</div><div style="margin-top:12px">'+heatCard+'</div>'}
+
+/* ---------- visão: oportunidades ---------- */
+function vOpo(){
+  const {src,ind,m}=S,F=SRC[src].fmt,col=cv(ind),T=met(src,ind,'*',m),mb=src==='R'?500:3;
+  const hcs={};LKEYS.forEach(k=>hcs[k]=hcOf(src,k,m));const th=LKEYS.reduce((s,k)=>s+hcs[k],0),tb=LKEYS.reduce((s,k)=>s+met(src,ind,k,m).best,0),gp=th?tb/th:0;
+  const rows=LKEYS.map(k=>{const q=met(src,ind,k,m),gM=q.meta?Math.max(0,q.meta-q.best):0,gA=q.avg3?Math.max(0,q.avg3-q.best):0,gG=hcs[k]>0?Math.max(0,(gp-q.best/hcs[k])*hcs[k]):0,op=Math.max(gM,gA,gG),r=src==='V'?rpu(ind,k,m)||rpu(ind,'*',m):null;
+    return {k,q,gM,gA,gG,op,rs:r?op*r:null}}).sort((a,b)=>b.op-a.op);
+  const tOp=rows.reduce((s,r)=>s+r.op,0),tR=rows.reduce((s,r)=>s+(r.rs||0),0),mx=Math.max(...rows.map(r=>r.op),1);
+  const cards='<div class="grid g3">'+kpi('Potencial identificado',F(tOp),'soma da maior lacuna de cada loja (meta, histórico ou média do grupo)',col)
+   +kpi('Em receita estimada',src==='V'&&tR>0?sh(tR):'—',src==='V'&&tR>0?'lacuna × receita média por venda de cada loja':(src==='V'?'carregue a Receita para estimar':'—'),col)
+   +kpi('Lojas com lacuna',String(rows.filter(r=>r.op>0.5).length)+' de '+rows.length,'abaixo da meta, do histórico ou da média do grupo',col)+'</div>';
+  const tab='<div class="card"><h3>Onde está o ganho, por loja</h3><div class="sub">três lacunas por loja: <b>meta</b> (quanto falta), <b>histórico</b> (voltar à média dos 3 meses) e <b>grupo</b> (chegar na produtividade média por vendedor)</div><div class="rk">'+rows.map(r=>'<div class="rr o"><div class="n">'+esc(tc(r.k))+'</div><div class="bar"><i style="width:'+(r.op/mx*100)+'%;background:'+col+'"></i></div><div class="r"><b>'+(r.op>0.5?F(r.op):'ok')+'</b><small>'+[r.gM>0.5?'meta '+F(r.gM):'',r.gA>0.5?'hist. '+F(r.gA):'',r.gG>0.5?'grupo '+F(r.gG):''].filter(Boolean).join(' · ')+(r.rs?'<br>≈ '+sh(r.rs):'')+'</small></div></div>').join('')+'</div></div>';
+  const vs=vend(src,ind,m,'*').filter(v=>v.avg3!=null&&v.avg3>=mb);
+  const queda=vs.map(v=>({...v,dif:v.avg3-v.best})).filter(v=>v.dif>0&&v.vs<-0.15).sort((a,b)=>b.dif-a.dif).slice(0,8),zero=vs.filter(v=>v.real===0).sort((a,b)=>b.avg3-a.avg3);
+  const vt='<div class="card"><h3>Vendedores abaixo do próprio ritmo</h3><div class="sub">maior queda sobre a média dos 3 meses anteriores ('+(isPart(src,m)?'projeção do mês':'mês fechado')+')</div>'+(queda.length?'<table class="t l2"><thead><tr><th>Vendedor</th><th>Loja</th><th>Mês</th><th>Média 3m</th><th>Queda</th></tr></thead><tbody>'+queda.map(v=>'<tr><td>'+esc(nm(v.nome))+'</td><td>'+esc(tc(v.loja||''))+'</td><td>'+F(v.best)+'</td><td>'+F(v.avg3)+'</td><td>'+pill(v.vs,0)+'</td></tr>').join('')+'</tbody></table>':'<div class="note">Nenhum vendedor com queda relevante.</div>')
+   +(zero.length?'<div class="note"><b>Sem nenhuma venda no mês</b> (tinham média relevante): '+zero.slice(0,8).map(v=>esc(nm(v.nome))+' ('+esc(tc(v.loja||''))+')').join(', ')+(zero.length>8?' e mais '+(zero.length-8):'')+'.</div>':'')+'</div>';
+  const note='<div class="note">Potencial = maior lacuna entre as três por loja, sem somar para não contar duas vezes. '+(src==='V'?'Receita estimada usa a receita média por venda de cada loja no mês.':'')+'</div>';
+  return cards+'<div class="grid g2" style="margin-top:12px">'+tab+vt+'</div>'+note}
+
+/* ---------- visão: receita × volume ---------- */
+function vRxV(){
+  if(!(hasR&&hasV))return '<div class="empty">Esta visão cruza a base do <b>Ritmo</b> com a de <b>Receita</b>. Falta carregar uma delas em Importar dados.</div>';
+  const loja=S.loja,RM=MONTHS.R,m=RM.includes(S.m)?S.m:LAST.R.m,i4=['CONTROLE','POS','BL','TV'];
+  const rev=(mm,l)=>i4.reduce((s,i)=>s+met('R',i,l,mm).best,0),R4=(mm,l,i)=>met('R',i,l,mm).best,V=(mm,l,i)=>met('V',i,l||'*',mm).best;
+  const rT=met('R','TOTAL',loja,m).best,g=V(m,loja,'GROSS'),mu=met('R','MULTI',loja,m).best,hc=hcOf('V',loja,m);
+  const cards='<div class="grid g4">'+kpi('Receita do mês',sh(rT),ml(m)+' · '+(isPart('R',m)?'projeção':'fechado'),'var(--c-TOTAL)')+kpi('Gross (volume)',nf.format(Math.round(g)),'Controle + Conta + BL + TV','var(--c-GROSS)')+kpi('Receita por venda',g>0?brl(rev(m,loja)/g):'—','receita dos 4 indicadores ÷ gross','var(--brand)')+kpi('Mix Multi',rT>0?pc(mu/rT):'—','parte da receita vinda de venda combinada','var(--c-MULTI)')+'</div>';
+  const items=RM.map(mm=>{const o={m:mm,line:V(mm,loja,'GROSS')};['CONTROLE','POS','BL','TV','OUT'].forEach(i=>o[i]=R4(mm,loja,i));return o});
+  const ch='<div class="card"><h3>Receita (barras) e volume de vendas (linha)</h3><div class="sub">receita por indicador, empilhada · linha = gross de vendas (eixo à direita)</div>'+stackSVG(items,['CONTROLE','POS','BL','TV','OUT'],{fmt:sh,short:shortOf('R'),line:true,lineLab:'Gross'})+'<div class="leg">'+['CONTROLE','POS','BL','TV','OUT'].map(i=>'<span><i style="background:'+cv(i)+'"></i>'+indLab('R',i)+'</span>').join('')+'<span><i style="background:var(--ink);border-radius:50%"></i>Gross (vendas)</span></div></div>';
+  const lab=RM.map(ml),ser=i4.map(i=>({c:cv(i),v:RM.map(mm=>{const v=V(mm,loja,i);return v>0?R4(mm,loja,i)/v:null})}));
+  const tk='<div class="card"><h3>Receita por venda, por indicador</h3><div class="sub">quanto cada venda rende de receita · queda com volume estável indica mix pior</div>'+linesSVG(lab,ser,{short:v=>'R$ '+Math.round(v)})+'<div class="leg">'+i4.map(i=>'<span><i style="background:'+cv(i)+'"></i>'+indLab('V',i)+'</span>').join('')+'</div></div>';
+  const pts=LKEYS.map(k=>({k,x:V(m,k,'GROSS'),y:rev(m,k)})).filter(p=>p.x>0||p.y>0).map(p=>({x:p.x,y:p.y,lab:tc(p.k),tip:tc(p.k)+': '+nf.format(Math.round(p.x))+' vendas · '+brl(p.y)}));
+  const sc='<div class="card"><h3>Lojas: volume × receita</h3><div class="sub">acima da linha tracejada = loja rende mais receita por venda que a média do grupo</div>'+scatterSVG(pts,{lx:'Gross de vendas',sy:sh})+'</div>';
+  const rws=LKEYS.map(k=>{const gg=V(m,k,'GROSS'),rr=rev(m,k),a=met('V','GROSS',k,m).vsAvg,b=met('R','TOTAL',k,m).vsAvg;return {k,gg,rr,u:gg>0?rr/gg:null,mx:rT>0?met('R','MULTI',k,m).best/Math.max(1,met('R','TOTAL',k,m).best):null,a,b}}).sort((x,y)=>y.rr-x.rr);
+  const tb='<div class="card"><h3>Lojas lado a lado</h3><div class="sub">variação vs média 3 meses: se a receita cai mais que o volume, o problema é mix ou valor por venda</div><table class="t"><thead><tr><th>Loja</th><th>Gross</th><th>Receita</th><th>R$/venda</th><th>Multi</th><th>Δ vol.</th><th>Δ rec.</th></tr></thead><tbody>'+rws.map(r=>'<tr><td>'+esc(tc(r.k))+'</td><td>'+nf.format(Math.round(r.gg))+'</td><td>'+sh(r.rr)+'</td><td>'+(r.u?brl(r.u):'—')+'</td><td>'+(r.mx!=null?pc(r.mx):'—')+'</td><td>'+pill(r.a,0)+'</td><td>'+pill(r.b,0)+'</td></tr>').join('')+'</tbody></table></div>';
+  return cards+'<div class="grid g2" style="margin-top:12px">'+ch+tk+'</div><div class="grid g2e" style="margin-top:12px">'+sc+tb+'</div><div class="note">Esta visão não usa o filtro de indicador: cruza sempre os quatro indicadores de venda com a receita correspondente. Meses em curso aparecem projetados.</div>'}
+
+/* ---------- visão: histórico anual ---------- */
+function vHis(){
+  const {src,ind,loja}=S,F=SRC[src].fmt,col=cv(ind),sr=serie(src,ind,loja),sf=shortOf(src),ML=MONTHS[src];
+  const closed=sr.filter(x=>!x.part),tot=sr.reduce((s,x)=>s+x.real,0),avg=closed.length?closed.reduce((s,x)=>s+x.real,0)/closed.length:null,best=closed.slice().sort((a,b)=>b.real-a.real)[0],worst=closed.slice().sort((a,b)=>a.real-b.real)[0];
+  const l3=closed.slice(-3).reduce((s,x)=>s+x.real,0),p3=closed.slice(-6,-3).reduce((s,x)=>s+x.real,0),tr=closed.length>=6&&p3>0?l3/p3-1:null;
+  const mt=sr.reduce((s,x)=>s+(x.meta||0),0),cards='<div class="grid g4">'+kpi('Acumulado do ano',F(tot),ml(ML[0])+' a '+ml(ML[ML.length-1])+(mt?' · meta do período '+F(mt)+' ('+pc(tot/mt)+')':''),col)+kpi('Média mensal',avg!=null?F(avg):'—','meses fechados',col)+kpi('Melhor / pior mês',best?ml(best.m)+' · '+ml(worst.m):'—',best?F(best.real)+' / '+F(worst.real):'',col)+kpi('Tendência','<span style="font-size:23px">'+pill(tr,1)+'</span>','últimos 3 meses fechados vs 3 anteriores',col)+'</div>';
+  const big='<div class="card"><h3>Evolução mês a mês</h3><div class="sub">'+esc(indLab(src,ind))+' · '+esc(lname(loja))+' · linha laranja = média dos 3 meses anteriores</div>'+barsSVG(barItems(src,ind,loja,S.m),{color:col,short:sf,W:980,H:250})+'</div>';
+  let sm='';if(loja==='*'){sm='<div class="card" style="margin-top:12px"><h3>Cada loja ao longo do ano</h3><div class="sub">últimos meses, lado a lado · clique para abrir a loja</div><div class="sm">'+LKEYS.map(k=>{const s=serie(src,ind,k),l=s[s.length-1];return '<div class="card" style="cursor:pointer" data-l="'+k+'"><div style="display:flex;justify-content:space-between;gap:6px"><b style="font-size:13px">'+esc(tc(k))+'</b>'+pill(l&&l.vsAvg,0)+'</div>'+sparkBars(s.map(z=>z.best),col,170,40)+'<div class="sub" style="margin:2px 0 0">ano: <b style="color:var(--ink)">'+F(s.reduce((a,z)=>a+z.real,0))+'</b></div></div>'}).join('')+'</div></div>'}
+  const lines=(loja==='*'?LKEYS.concat(['*']):[loja]),cols='118px repeat('+ML.length+',minmax(0,1fr)) minmax(40px,.9fr)';
+  let hm='<div class="hm" style="grid-template-columns:'+cols+';font-size:10.5px"><div class="h"></div>'+ML.map(m=>'<div class="h">'+ml(m).replace('/26','')+(isPart(src,m)?'*':'')+'</div>').join('')+'<div class="h">Total</div>';
+  lines.forEach(k=>{const s=serie(src,ind,k),vals=s.map(x=>x.best),cl=s.filter(x=>!x.part),mn=cl.length?cl.reduce((a,x)=>a+x.real,0)/cl.length:0;
+    hm+='<div class="rl" style="'+(k==='*'?'font-weight:800':'')+'">'+esc(k==='*'?'Grupo':tc(k))+'</div>'+vals.map((v,i)=>'<div class="c" style="'+(v>0?heat(mn>0?v/mn-1:null,.5):'background:var(--card2);color:var(--mut)')+';font-size:11px;padding:5px 1px" title="'+esc(lname(k)+' · '+ml(s[i].m)+': '+F(s[i].real))+'">'+(v>0?sf(v):'–')+'</div>').join('')+'<div class="c" style="background:var(--card2);font-size:11px">'+sf(s.reduce((a,x)=>a+x.real,0))+'</div>'});hm+='</div>';
+  const mp='<div class="card" style="margin-top:12px"><h3>Quadro anual: loja × mês</h3><div class="sub">cor = mês acima (verde) ou abaixo (vermelho) da média da própria loja · * mês em curso (projetado)</div>'+hm+'</div>';
+  return cards+'<div style="margin-top:12px">'+big+'</div>'+sm+mp}
+
+/* ---------- render e eventos ---------- */
+const VIEWS={res:vRes,loj:vLoj,opo:vOpo,rxv:vRxV,his:vHis};
+function render(){drawBar();document.getElementById('view').innerHTML=VIEWS[S.view]()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-l]');if(!b)return;
+  if(b.closest('#sSrc')){if(b.disabled)return;S.src=b.dataset.s;S.ind=SRC[S.src].def;S.m=LAST[S.src].m}
+  else if(b.closest('#sInd')||b.classList.contains('mini')){S.ind=b.dataset.i}
+  else if(b.closest('#tabs')){S.view=b.dataset.v}
+  else if(b.closest('#sHm')){if(b.disabled)return;S.hm=b.dataset.h}
+  else if(b.dataset.l&&b.dataset.l!==undefined&&!b.closest('#fbar')){S.loja=b.dataset.l}
+  else return;render();window.scrollTo&&0});
+document.addEventListener('change',e=>{if(e.target.id==='sLoja'){S.loja=e.target.value}else if(e.target.id==='sM'){S.m=e.target.value}else return;render()});
+window.addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(render,150)});
+if(!SRCS.length){document.getElementById('view').innerHTML='<div class="empty">Ainda não há dados. Carregue a base do Ritmo Comercial em <b>Importar dados</b>.</div>'}else render();
+})();
+</script>
+
