@@ -816,13 +816,41 @@ async function enviarEstoque(file) {
   } catch (err) { m.className = 'msg'; m.textContent = 'Não deu certo: ' + msgErro(err); }
 }
 async function enviarMapa(file) {
-  const m = $('#mpMsg'); m.className = 'msg'; m.textContent = 'Lendo o Mapa de Ofertas…';
+  const m = $('#mpMsg'); m.className = 'msg'; m.textContent = 'Lendo o arquivo de ofertas…';
   try {
-    const wb = await lerPlanilha(file), r = ModeloUtil.lerMapa(XLSX, wb);
+    const wb = await lerPlanilha(file), nomes = wb.SheetNames.map(n => ModeloUtil.norm(n));
+    const ehResumo = nomes.includes('RESUMO TABELA SINGLE') || nomes.includes('RESUMO TABELA COMBO');
+    let r, fonte, ini = null, fim = null;
+    if (ehResumo) {
+      ini = ($('#mpIni') && $('#mpIni').value) || null; fim = ($('#mpFim') && $('#mpFim').value) || null;
+      if (!ini || !fim) throw new Error('Informe a vigência do Resumo Executivo (de / até) antes de enviar o arquivo.');
+      r = ModeloUtil.lerResumo(XLSX, wb, { ini, fim }); fonte = 'Resumo Executivo';
+    } else {
+      r = ModeloUtil.lerMapa(XLSX, wb); fonte = 'Mapa de Ofertas';
+      if (!r.itens.length) {
+        const soAcess = wb.SheetNames.some(n => /ACS|ACESS|DEZEMBRO|NATAL|BUNDLE/i.test(n));
+        throw new Error('Não achei ofertas de aparelho neste arquivo.' + (soAcess ? ' Ele parece ter só acessórios: para aparelho, envie o Resumo Executivo (abas "Resumo Tabela" e "Resumo Boost").' : ' ' + r.avisos.join(' ')));
+      }
+    }
     if (!r.itens.length) throw new Error('Não achei ofertas. ' + r.avisos.join(' '));
     const fims = r.itens.flatMap(o => o.ofertas.map(x => x.fim).concat(o.boost ? [o.boost.fim] : [])).filter(Boolean).sort();
-    await gravarModelos(a => Object.assign(a, { mapa: { em: hojeISO(), arquivo: file.name, itens: r.itens } }));
-    m.className = 'msg ok'; m.textContent = `Mapa de Ofertas carregado: ${r.itens.length} modelos, ${r.itens.filter(o => o.boost).length} com Boost Claro Troca${fims.length ? ', vigências até ' + brData(fims[fims.length - 1]) : ''}.` + (r.avisos.length ? ' Avisos: ' + r.avisos.join(' ') : '');
+    let somou = 0, arqs = file.name;
+    await gravarModelos(a => {
+      let itens = r.itens;
+      const ant = a.mapa;
+      if (ehResumo && ant && ant.fonte === fonte && Array.isArray(ant.itens) && ant.itens.length) {
+        const fimAnt = ant.itens.flatMap(o => o.ofertas.map(x => x.fim)).filter(Boolean).sort().pop();
+        if (!fimAnt || fimAnt >= ini) {                       // Resumo ainda vigente: o novo complementa/atualiza (mesmo modelo = vale o mais novo)
+          const mp = new Map(ant.itens.map(o => [o.k, o]));
+          r.itens.forEach(o => mp.set(o.k, o));
+          itens = [...mp.values()]; somou = ant.itens.length;
+          arqs = (ant.arquivo && !String(ant.arquivo).includes(file.name) ? ant.arquivo + ' + ' : '') + file.name;
+        }
+      }
+      r.itens = itens;
+      return Object.assign(a, { mapa: { em: hojeISO(), arquivo: arqs, fonte, itens } });
+    });
+    m.className = 'msg ok'; m.textContent = `${fonte} carregado: ${r.itens.length} modelos${somou ? ' (somado ao Resumo que já estava carregado; modelo repetido vale o do arquivo mais novo)' : ''}, ${r.itens.filter(o => o.boost).length} com Boost${fims.length ? ', vigência até ' + brData(fims[fims.length - 1]) : ''}.` + (r.semBoost && r.semBoost.length ? ` Sem linha de Boost no arquivo (ficam como "Boost a confirmar"): ${r.semBoost.join(', ')}.` : '') + (r.avisos.length ? ' Avisos: ' + r.avisos.join(' ') : '');
   } catch (err) { m.className = 'msg'; m.textContent = 'Não deu certo: ' + msgErro(err); }
 }
 async function enviarTabela(file) {
@@ -918,7 +946,8 @@ function abrirDados() {
     <div class="corpo">
       <div class="solta"><b>1. Estoque físico (.xlsx)</b><br><span class="nota">Relatório "Produtos - Estoque Físico" (colunas Descrição, Estoque, Local, Dias). Substitui o estoque anterior — envie a posição mais recente.</span><br>
       <input type="file" id="arqEstoque" accept=".xlsx,.xlsm,.xls"></div><p class="msg" id="esMsg" role="status"></p>
-      <div class="solta"><b>2. Mapa de Ofertas (.xlsx)</b><br><span class="nota">Lê as abas "Ofertas Regulares" e "Boost Claro Troca". Substitui as ofertas do mapa anterior.</span><br>
+      <div class="solta"><b>2. Ofertas de aparelho (.xlsx)</b><br><span class="nota">Aceita o <b>Resumo Executivo</b> (abas "Resumo Tabela Single/Combo" e "Resumo Boost Single/Combo": Multi usa as abas Combo, Controle usa as Single) ou o Mapa de Ofertas com as abas "Ofertas Regulares" e "Boost Claro Troca". Substitui as ofertas anteriores. Acessórios são ignorados.</span><br>
+      <span class="nota">Vigência do Resumo (ele não traz datas): de <input type="date" id="mpIni" value="2026-12-01"> até <input type="date" id="mpFim" value="2027-01-06"></span><br>
       <input type="file" id="arqMapa" accept=".xlsx,.xlsm,.xls"></div><p class="msg" id="mpMsg" role="status"></p>
       <div class="solta"><b>3. Tabela Nacional de preços (.xlsx) — opcional</b><br><span class="nota">Serve de preço de tabela quando o modelo não tem oferta. Se oferta e tabela divergirem, vale a oferta.</span><br>
       <input type="file" id="arqTabela" accept=".xlsx,.xlsm,.xls"></div><p class="msg" id="tbMsg" role="status"></p>

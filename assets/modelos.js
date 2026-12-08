@@ -10,6 +10,8 @@
     if (/\b(SSG|SAMSUNG|GALAXY)\b/.test(s)) return 'SAMSUNG';
     if (/\bJOVI\b/.test(s)) return 'JOVI';
     if (/\b(MOTOROLA|MOTO)\b|\bXT\d{3,4}/.test(s)) return 'MOTOROLA';
+    if (/^(V|X|Y)\d{2,3}\b/.test(s)) return 'JOVI';                                  // deck escreve só "V70 512GB", "Y21", "X300 FE"
+    if (/^(EDGE|RAZR|SIGNATURE)\b|^G\d{2}\b/.test(s)) return 'MOTOROLA';            // "Edge 70 Pro 512GB", "G37"
     return 'OUTROS';
   }
   /* "AP 5G MOTOROLA XT2433 G35 128GB GFTE DS" e "MOTO G35 5G 128GB" -> MOTOROLA G35 128GB */
@@ -18,6 +20,7 @@
     const marca = marcaDe(s);
     s = s.replace(/\b(EDGE|IPHONE|FLIP|FOLD|RAZR|SIGNATURE)(\d)/g, '$1 $2')                // EDGE70 -> EDGE 70, IPHONE17 -> IPHONE 17
          .replace(/(\d)(PROMAX|PRO|FUSION|FUS|FU|MAX|ULTRA|PLUS)\b/g, '$1 $2')
+         .replace(/\bFOLD\s+ULTRA\s+(\d+)/g, 'FOLD $1 ULTRA')                          // "Z Fold Ultra 8" (deck) = "Z Fold 8 Ultra" (tabela)
          .replace(/\bPROMAX\b/g, 'PRO MAX').replace(/\bFUS\b|\bFU\b/g, 'FUSION').replace(/\bUL\b/g, 'ULTRA');
     const tok = s.split(/[\s\/]+/).filter(Boolean);
     const nome = [];
@@ -38,6 +41,7 @@
       nome.push(t);
     }
     if (!nome.length) return null;
+    if (/\bSWAROVSKI\b/.test(s) && !nome.includes('SWAROVSKI')) nome.push('SWAROVSKI');   // Edge 70 512GB x Edge 70 512GB Swarovski são modelos diferentes
     // aparelho com o armazenamento no meio do nome ("IPHONE 15 256" sem GB) já cai no teste acima
     const k = marca + ' ' + nome.join(' ') + (arm ? ' ' + arm : '');
     return { k, marca, nome: bonito(marca, nome, arm) };
@@ -139,6 +143,47 @@
     return { itens: [...porKey.values()], avisos };
   }
 
+
+  /* ---------- Resumo Executivo (dez/2026): 4 abas — TABELA SINGLE/COMBO e BOOST SINGLE/COMBO, cada modelo em 3 linhas DE / PARA / DIF ---------- */
+  function lerResumo(XLSX, wb, opts) {
+    opts = opts || {};
+    const ini = opts.ini || null, fim = opts.fim || null;
+    const aba = n => wb.SheetNames.find(x => norm(x) === norm(n));
+    const ler = n => {
+      const a = aba(n); if (!a) return null;
+      const g = XLSX.utils.sheet_to_json(wb.Sheets[a], { header: 1, raw: true, defval: null });
+      const hi = g.findIndex(r => r && r.some(c => norm(c) === 'MODELO')); if (hi < 0) return null;
+      const h = g[hi].map(norm), by = new Map();
+      for (const r of g.slice(hi + 1)) { if (!r || !r[0]) continue; const st = norm(r[1]); if (!st) continue; let o = by.get(r[0]); if (!o) { o = {}; by.set(r[0], o); } o[st] = r; }
+      return { h, by };
+    };
+    const TS = ler('RESUMO TABELA SINGLE'), TC = ler('RESUMO TABELA COMBO'), BS = ler('RESUMO BOOST SINGLE'), BC = ler('RESUMO BOOST COMBO');
+    const avisos = []; if (!TS && !TC) return { itens: [], avisos: ['Abas "RESUMO TABELA SINGLE/COMBO" não encontradas'], semBoost: [] };
+    if (!BS && !BC) avisos.push('Abas de Boost não encontradas: as ofertas entram sem Boost');
+    const col = (t, p) => t ? t.h.findIndex(x => x.startsWith(p)) : -1;
+    const val = (t, m, st, p) => { if (!t) return null; const o = t.by.get(m); if (!o || !o[st]) return null; const i = col(t, p); return i < 0 ? null : num(o[st][i]); };
+    const nomes = new Set(); for (const t of [TS, TC, BS, BC]) if (t) for (const m of t.by.keys()) nomes.add(m);
+    const itens = [], semBoost = [];
+    for (const m of nomes) {
+      const mod = chaveModelo(m); if (!mod) continue;
+      const ofertas = [];
+      const planos = [['PÓS 200GB', 'POS 200', 'FOCO'], ['CTRL 20GB', 'CTRL 20', '']];
+      for (const [nome, pre, obs] of planos) {
+        const single = val(TS, m, 'PARA', pre), multi = val(TC, m, 'PARA', pre);
+        if (!single && !multi) continue;
+        ofertas.push({ plano: nome, single, multi, obs, canal: '', ini, fim });
+      }
+      // boost: maior valor entre as abas de boost (a aba mostra o preço já com o boost; aqui guardamos só o valor do boost)
+      let b = 0, temLinha = false;
+      for (const t of [BS, BC]) { if (!t) continue; const o = t.by.get(m); if (!o || !o.PARA) continue; temLinha = true; const bi = col(t, 'BOOST'); const v = bi >= 0 ? num(o.PARA[bi]) : null; if (v && v > b) b = v; }
+      const noTab = (TS && TS.by.has(m)) || (TC && TC.by.has(m));
+      const o = { k: mod.k, nome: mod.nome, marca: mod.marca, tier: null, ofertas, boost: b ? { v: b, ini, fim } : null };
+      if (noTab && !temLinha && (BS || BC)) { o.sb = 1; semBoost.push(mod.nome); }   // sem linha na aba de Boost: "Boost a confirmar"
+      if (ofertas.length || o.boost) itens.push(o);
+    }
+    return { itens, avisos, semBoost };
+  }
+
   /* ---------- tabela nacional: aba "Aparelhos Consumo", preço do Pré-Pago à vista = preço cheio ---------- */
   function lerTabela(XLSX, wb) {
     const a = wb.SheetNames.find(x => norm(x) === 'APARELHOS CONSUMO'); if (!a) return {};
@@ -153,6 +198,6 @@
     return out;
   }
 
-  const api = { norm, chaveModelo, lojaDoLocal, lerEstoque, lerMapa, lerTabela, isoDe };
+  const api = { norm, chaveModelo, lojaDoLocal, lerEstoque, lerMapa, lerResumo, lerTabela, isoDe };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ModeloUtil = api;
 })(typeof window !== 'undefined' ? window : globalThis);
