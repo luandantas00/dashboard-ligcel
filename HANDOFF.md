@@ -260,3 +260,6 @@ Nos testes usei Playwright com o site servido localmente e respostas simuladas d
 - Validado em Ago/26: aparelhos R$ 212.305,72, chip R$ 23.200,00, despesas R$ 96.958,21.
 - v-39 (ajuste): custos/despesas viram "custos mensais fixos" (DB.fixos) aplicados a TODOS os meses; só estorno e impostos variam. Edição fica na seção "alimentação de dados" no rodapé (botão mostrar/ocultar), com planilha modelo para baixar/importar, parâmetros e base. Abas Lançamentos/Parâmetros/Base removidas. Visual modernizado.
 - v-39 (ajuste 2): DRE do mês com a tabela primeiro e gráficos abaixo; coluna 'Total do grupo' fixa à direita; Evolução anual com gráfico de margem (bruta/operacional/líquida) do grupo + marcação de lojas.
+- v-39 (final): DRE com tópicos recolhíveis (clique no tópico ou em Expandir/Recolher detalhes); padrão = só tópicos principais.
+
+- v-40 (08/12): Aparelhos — le o Resumo Executivo (Tabela/Boost, Single=Controle, Combo=Multi) e soma o Resumo 4 ao 3; "Boost a confirmar" quando falta linha de Boost; avisos de oferta/campanha vencida; Swarovski separado do Edge 70 512GB; Jovi/Moto reconhecidos. BoGo Jovi 08/12-06/01 na campanha Natal (importar pelo Painel, nunca no GitHub).
