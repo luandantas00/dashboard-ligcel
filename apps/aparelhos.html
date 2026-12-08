@@ -1241,13 +1241,13 @@ function modOferta(k){
     const b=reg.slice().sort((a,c)=>(/FOCO/i.test(c.obs)-/FOCO/i.test(a.obs))||pr(a)-pr(c))[0];
     if(b){o.fim=b.fim?Number(b.fim.replace(/-/g,'')):0;o.preco=pr(b);o.plano=b.plano;o.frente=b.obs;o.vigente=vigF(b.ini,b.fim,hoje);o.foco=/FOCO/i.test(b.obs);o.fonte='Mapa';}
     if(bg){o.bogo=bg.multi||bg.single;o.vigente=o.vigente||vigF(bg.ini,bg.fim,hoje);}
-    if(mp.boost){if(vigF(mp.boost.ini,mp.boost.fim,hoje))o.boost=mp.boost.v;else o.boostVenc=true;}
+    if(mp.boost){if(vigF(mp.boost.ini,mp.boost.fim,hoje))o.boost=mp.boost.v;else o.boostVenc=true;}else if(mp.sb)o.boostTbc=true;
   }
   const camp=MOD.campanha||{},cv=vigF(camp.ini,camp.fim,hoje);
   for(const c of cs){
     if(c.bogo){o.bogo=c.preco;o.vigente=o.vigente||cv;o.foco=true;continue;}
     o.preco=c.preco;o.plano=c.plano||o.plano;o.frente=c.frente||o.frente;o.fonte=camp.nome||'Campanha';o.vigente=cv;o.foco=true;if(camp.fim)o.fim=Number(camp.fim.replace(/-/g,''));
-    if(c.boost){o.boost=c.boost;o.boostVenc=false;}
+    if(c.boost){o.boost=c.boost;o.boostVenc=false;o.boostTbc=false;}
   }
   if(!cs.length&&!mp)return null;
   return o;
@@ -1293,7 +1293,7 @@ function ofHtml(o){
   let h='';
   if(f.preco){const eco=f.tab&&f.tab>f.preco?` <s>${cf.format(f.tab)}</s>`:'';h+=`<b>${cf.format(f.preco)}</b>${eco}${f.plano?` · ${esc(f.plano)}`:''}`;}
   const tg=[];
-  if(f.boost)tg.push(`<span class="mtg bo">Boost ${cf.format(f.boost)}</span>`);else if(f.boostVenc)tg.push('<span class="mtg vc">Boost vencido</span>');
+  if(f.boost)tg.push(`<span class="mtg bo">Boost ${cf.format(f.boost)}</span>`);else if(f.boostVenc)tg.push('<span class="mtg vc">Boost vencido</span>');else if(f.boostTbc)tg.push('<span class="mtg vc">Boost a confirmar</span>');
   if(f.bogo!=null)tg.push(`<span class="mtg bo">BOGO ${cf.format(f.bogo)}</span>`);
   if(f.preco&&!f.vigente)tg.push('<span class="mtg vc">fora da vigência</span>');
   if(f.foco&&f.vigente)tg.push('<span class="mtg">foco</span>');
@@ -1371,6 +1371,10 @@ function renderMod(){
   ns.push(`Vendas por modelo até ${dd} · ritmo = últimos 30 dias (${DU.fmt(Math.round(R.winDU*10)/10)} dias úteis).`);
   ns.push(R.est.length?`Estoque físico de ${fb(MOD.estoque.em)}${MOD.estoque.em<new Date().toISOString().slice(0,10)?' (atualize para refletir hoje)':''}.`:'Estoque físico não carregado.');
   ns.push(MOD.mapa?`Ofertas: ${esc(MOD.mapa.arquivo||'Mapa')} (${fb(MOD.mapa.em)})${MOD.campanha?` + destaques ${esc(MOD.campanha.nome||'da campanha')}`:''}. Se a oferta e a tabela divergirem, vale a oferta${MOD.tabela?'; tabela nacional de '+fb(MOD.tabela.em):''}.`:'Mapa de Ofertas não carregado.');
+  {const hj=MD.hoje,tn=s=>s?Number(String(s).replace(/-/g,'')):0,fd=n=>`${String(n%100).padStart(2,'0')}/${String(Math.floor(n/100)%100).padStart(2,'0')}`;
+   const fm=Math.max(0,...(((MOD.mapa&&MOD.mapa.itens)||[]).flatMap(o=>o.ofertas.map(x=>tn(x.fim))))),fc=MOD.campanha?tn(MOD.campanha.fim):0;
+   if(MOD.mapa&&fm&&fm<hj)ns.push(`<b>Ofertas do mapa vencidas em ${fd(fm)}</b>: envie o arquivo de ofertas do mês (Importar dados).`);
+   if(MOD.campanha&&fc&&fc<hj)ns.push(`<b>Campanha ${esc(MOD.campanha.nome||'')} vencida em ${fd(fc)}</b>: envie os destaques da campanha atual.`);}
   ns.push('Cobertura em dias úteis (seg–sex 1, sáb 0,5, sem domingos e feriados). Ação: Abastecer = cobre menos de 5 dias úteis; Atenção = menos de 10; Girar = parado há 30 dias ou cobertura acima de 45.');
   document.getElementById('modNote').innerHTML=ns.join(' ');
 }
