@@ -398,7 +398,9 @@ async function abrirAparelhos() {
     try { S.modelos = await lerDataset('aparelhos-modelos'); } catch (e) { S.modelos = null; }
     let apInd = { ok: false };
     try { apInd = apIndDe(await lerDataset('ritmo')); } catch (e) { apInd = { ok: false }; }
-    const prelude = `window.__APIND=${jsonSeguro(apInd)}; window.__MOD=${jsonSeguro(S.modelos || null)}; window.__SEED=parent.__painel.aparelhosSeed(); window.__EXCL=parent.__painel.aparelhosExcl();
+    let rec = null;   // comissão e comissão res: só dono e admin (o dataset 'receita' nem é lido pelos outros perfis)
+    if (gestao()) { try { const rr = await lerDataset('receita'); if (rr && rr.R && rr.R.length) rec = { M: rr.M, L: rr.L, T: rr.T, V: rr.V, R: rr.R.map(x => x.slice(0, 8)) }; } catch (e) { rec = null; } }
+    const prelude = `window.__REC=${jsonSeguro(rec)}; window.__APIND=${jsonSeguro(apInd)}; window.__MOD=${jsonSeguro(S.modelos || null)}; window.__SEED=parent.__painel.aparelhosSeed(); window.__EXCL=parent.__painel.aparelhosExcl();
       window.claude={use:function(){return Promise.resolve({publish:function(doc){return parent.__painel.aparelhosSalvar(doc);}});}};`;
     let html = await texto('apps/aparelhos.html');
     html = html.replace('<script id="pagedata" type="application/json">{}</script>', '<script id="pagedata" type="application/json">' + jsonSeguro(payload.page || {}) + '</script>');
