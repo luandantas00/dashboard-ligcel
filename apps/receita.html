@@ -206,6 +206,9 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
 .wrap.vmode>*:not(header.top):not(.abasTop):not(#vdHost){display:none!important}
   .gdet{border:1px solid var(--line,#e2e0dc);border-radius:14px;background:var(--surface,#fff);padding:0 16px}.gdet summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}.gdet summary::before{content:'▸ ';color:var(--accent,#e3000f)}.gdet[open] summary::before{content:'▾ '}.gdet[open]{padding-bottom:16px}
   .gsel{display:flex;flex-wrap:wrap;gap:8px}.gsel button{border:1px solid var(--line,#ddd);background:transparent;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}.gsel button[aria-pressed=true]{background:var(--ink,#111);color:var(--surface,#fff);border-color:transparent}.gsel i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.gtool{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:2px 0 12px;padding:10px 14px;background:var(--surface,#fff);border:1px solid var(--line,#e2e0dc);border-radius:12px}
+.gk{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}.gk .card{padding:12px 14px!important}.gk .v{font-size:22px!important;line-height:1.15}.gk .cmp{padding:4px 0!important;font-size:12px!important}
+.gdet2{margin-top:10px}@media(max-width:900px){.gk{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -233,20 +236,38 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
     <div class="bar-more" id="barMore">
       <div class="fg" id="fgPm"><span class="fl">Mês parcial</span><div class="seg" id="fPm"><button data-p="proj" aria-pressed="true">Projeção</button><button data-p="real" aria-pressed="false">Real</button><button data-p="same" aria-pressed="false">Mesmo período</button></div></div>
       <div class="fg"><span class="fl">Loja</span><select id="fLoja" aria-label="Loja"></select></div>
+      <div class="fg"><label class="chip"><input type="checkbox" id="fHide">Ocultar gerentes</label></div>
+    </div>
+    <nav class="jump" id="jump" aria-label="Ir para"><button data-j="sKpi">Resumo</button><button data-j="sGrp">Balizador</button><button data-j="sHl">Destaques</button><button data-j="sLoja">Loja</button><button data-j="sInd">Indicador</button><button data-j="sVend">Vendedor</button><button data-j="sMulti">Multi</button><button data-j="sTend">Tendência</button><button data-j="sBase">Base</button></nav>
+  </div>
+
+  <div class="pnote" id="pnote" style="display:none"></div>
+
+  <section id="sKpi"><div class="kpis" id="kpis"></div></section>
+
+  <section id="sGrp">
+    <div class="sh"><div><h2>Balizador de receita</h2><div class="hint">Comissão + Comissão Res por grupo: BL, Controle total, Conta e serviços, UP de aparelho e Outros. Os controles abaixo valem para a página toda.</div></div></div>
+    <div class="gtool">
       <div class="fg"><span class="fl">Indicador</span>
         <div class="seg" id="fView"><button data-v="tipo" aria-pressed="true">Tipo de ativação</button><button data-v="ind" aria-pressed="false">Agrupado</button></div></div>
       <div class="fg"><span class="fl">Multi</span>
         <label class="chip"><input type="checkbox" id="cNET" checked><i style="background:var(--s1)"></i>Multi NET</label>
         <label class="chip"><input type="checkbox" id="cCLA" checked><i style="background:var(--s2)"></i>Multi Claro</label>
         <label class="chip"><input type="checkbox" id="cSEM" checked><i style="background:var(--sx)"></i>Sem multi</label></div>
-      <div class="fg"><label class="chip"><input type="checkbox" id="fHide">Ocultar gerentes</label></div>
     </div>
-    <nav class="jump" id="jump" aria-label="Ir para"><button data-j="sKpi">Resumo</button><button data-j="sHl">Destaques</button><button data-j="sLoja">Loja</button><button data-j="sInd">Indicador</button><button data-j="sVend">Vendedor</button><button data-j="sMulti">Multi</button><button data-j="sGrp">Grupos</button><button data-j="sTend">Tendência</button><button data-j="sBase">Base</button></nav>
-  </div>
-
-  <div class="pnote" id="pnote" style="display:none"></div>
-
-  <section id="sKpi"><div class="kpis" id="kpis"></div></section>
+    <div class="kpis gk" id="gKpis"></div>
+    <details class="gdet gdet2" id="grpEv"><summary>Ver evolução mensal dos grupos</summary>
+      <div class="grid2" style="margin-top:4px">
+        <div class="card"><h3>Grupos por mês</h3><div class="cap">Receita por grupo de indicador</div><div id="chGrp"></div><div class="legend" id="lgGrp"></div></div>
+        <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Grupos por mês, detalhe</h3><div class="cap">Comissão + Comissão Res</div></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpM"></div></div>
+      </div>
+    </details>
+    <details class="gdet" id="grpDet" style="margin-top:10px"><summary>Abrir no detalhe: tipos de ativação dentro de cada grupo</summary>
+      <div class="gsel" id="grpSel"></div>
+      <div class="grid2" style="margin-top:12px"><div class="card"><h3 id="gdT">Detalhe</h3><div class="cap">Receita por tipo de ativação</div><div id="chGrpD"></div><div class="legend" id="lgGrpD"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Detalhe por tipo, mês a mês</h3></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpD"></div></div></div>
+    </details>
+  </section>
 
   <section id="sHl">
     <div class="sh"><div><h2>Destaques</h2><div class="hint" id="hlHint"></div></div>
@@ -282,20 +303,6 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
     </div>
     <div class="sh" style="margin-top:18px"><div><h3 style="font-size:16px">Multi por indicador</h3><div class="hint" id="mHint"></div></div></div>
     <div class="tw" id="tMultiI"></div>
-  </section>
-
-  <section id="sGrp">
-    <div class="sh"><div><h2>Receita por grupo de indicador</h2><div class="hint">BL, Controle total, Conta e serviços, UP de aparelho e Outros (Comissão + Comissão Res). Este bloco ignora as marcações de Multi acima e respeita a loja.</div></div></div>
-    <div class="kpis" id="gKpis"></div>
-    <div class="grid2" style="margin-top:12px">
-      <div class="card"><h3>Grupos por mês</h3><div class="cap">Receita por grupo de indicador</div><div id="chGrp"></div><div class="legend" id="lgGrp"></div></div>
-      <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Grupos por mês, detalhe</h3><div class="cap">Comissão + Comissão Res</div></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpM"></div></div>
-    </div>
-    <details class="gdet" id="grpDet" style="margin-top:14px"><summary>Abrir no detalhe: tipos de ativação dentro de cada grupo</summary>
-      <div class="gsel" id="grpSel"></div>
-      <div class="grid2" style="margin-top:12px"><div class="card"><h3 id="gdT">Detalhe</h3><div class="cap">Receita por tipo de ativação</div><div id="chGrpD"></div><div class="legend" id="lgGrpD"></div></div>
-      <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Detalhe por tipo, mês a mês</h3></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpD"></div></div></div>
-    </details>
   </section>
 
   <section id="sTend">
@@ -787,7 +794,7 @@ function render0(){
   const mtot=mr.reduce((a,r)=>a+r.d[m],0);
   $('#tMultiI').innerHTML=`<table style="min-width:760px"><thead><tr><th>${st.view==='tipo'?'Tipo de ativação':'Indicador'}</th><th>Multi NET</th><th>Multi Claro</th><th>Total Multi</th><th class="hm">Part.</th><th class="hm">${m1!=null?MN[m1]:'M-1'}</th><th>Var. vs M-1</th></tr></thead><tbody>${mr.map(r=>`<tr><td><div class="nm"><i style="background:${colOf(r.k)}"></i>${esc(nm[r.k])}</div></td><td>${brl(r.e.n[m]*facD(m))}</td><td>${brl(r.e.c[m]*facD(m))}</td><td><b>${brl(r.d[m])}</b></td><td class="hm">${mtot?pct(r.d[m]/mtot):'—'}</td><td class="hm">${m1!=null?brl(r.d[m1]):'—'}</td><td class="dv">${m1!=null?dl(r.t[m],r.t[m1]):'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sem receita Multi neste recorte.</td></tr>'}</tbody></table>`;
   /* grupos de indicador */
-  {const Mg=agg(r=>GRP_OF[r[4]],{ic:true}),Mt2=agg(r=>r[4],{ic:true}),G=k=>Mg.get(k)||zero();
+  {const Mg=agg(r=>GRP_OF[r[4]]),Mt2=agg(r=>r[4]),G=k=>Mg.get(k)||zero();
    const gt=GRPN.map((_,k)=>tt(G(k))),gall=gt[0].map((_,i)=>gt.reduce((a,x)=>a+x[i],0)),gallD=dv(gall);
    $('#gKpis').innerHTML=GRPN.map((n,k)=>{const d=dv(gt[k]),c=cv(gt[k]);return `<div class="card kpi"><div class="lb"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GRPC[k]};margin-right:6px"></span>${n}</div><div class="v">${brl(d[m])}</div><div class="cmp"><span>Participação</span><b>${gallD[m]?pct(d[m]/gallD[m]):'—'}</b></div><div class="cmp"><span>${m1!=null?vsl(m1):'M-1'}</span>${m1!=null?dl(c[m],c[m1]):'<span class="na">—</span>'}</div><div class="cmp"><span>${m2!=null?vsl(m2):'M-2'}</span>${m2!=null?dl(c[m],c[m2]):'<span class="na">—</span>'}</div></div>`}).join('');
    const gs=GRPN.map((n,k)=>({name:n,col:GRPC[k],v:vis.map(i=>dv(gt[k])[i])}));
@@ -812,6 +819,7 @@ function grpDetail(){
 function buildControls(){
   $('#grpSel').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){st.grp=+b.dataset.g;grpDetail()}});
   $('#grpDet').addEventListener('toggle',()=>{if($('#grpDet').open)grpDetail()});
+  $('#grpEv').addEventListener('toggle',()=>{if($('#grpEv').open)render()});
   const first=Math.max(0,NM-6);
   $('#fMes').innerHTML=R_(NM).slice(first).map(i=>`<button data-m="${i}" aria-pressed="${i===st.m}">${MN[i]}</button>`).join('');
   const ord=D.L.map((l,i)=>[l,i]).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
