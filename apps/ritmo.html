@@ -734,17 +734,12 @@ table.dep td:last-child{text-align:right;font-family:var(--mono);font-size:11px}
 
   <div class="chips kpi5" id="chips"></div>
 
-  <section class="panel" id="panMtx">
-    <div class="ph"><h2>Atingimento por loja e indicador</h2>
-      <span class="hint" id="mtxHint"></span>
-      <div class="right"><div class="seg" id="segMtx">
-        <button data-m="real" aria-pressed="true">Real ÷ meta</button>
-        <button data-m="proj" aria-pressed="false">Projeção ÷ meta</button>
-      </div></div>
-    </div>
-    <div class="mtxw"><table class="mtx" id="tblMtx"></table></div>
-    <div class="note" id="mtxNote"></div>
-  </section>
+  <div class="secs-h">
+    <h2>Abertura por indicador</h2>
+    <span>Real, projeção, meta, % de atingimento, variação e necessidade por dia · cada indicador fechado, clique para abrir por loja e por vendedor</span>
+    <span class="right"><button class="iconbtn" id="btnSecs">Abrir todos</button></span>
+  </div>
+  <div id="sections"></div>
 
   <section class="panel" hidden>
     <div class="ph">
@@ -769,12 +764,6 @@ table.dep td:last-child{text-align:right;font-family:var(--mono);font-size:11px}
     </section>
   </div>
 
-  <div class="secs-h">
-    <h2>Abertura por indicador</h2>
-    <span>cada bloco em ranking, com a mesma abertura por loja e por vendedor</span>
-    <span class="right"><button class="iconbtn" id="btnSecs">Recolher todos</button></span>
-  </div>
-  <div id="sections"></div>
 
   <div class="secs-h">
     <h2>Aparelho</h2>
@@ -1444,7 +1433,7 @@ function renderSections(){
   const host=document.getElementById('sections'),ls=lojasSel();
   host.innerHTML=INDS.map(it=>{
     const m=metrics(S.mes,it.t,r=>ls.indexOf(r.loja)>=0,metaScope(S.mes,[it.id],ls),ls.reduce((s,l)=>s+hcOf(l),0));
-    const closed=S.closedSec[it.id]?' closed':'';
+    const closed=S.closedSec[it.id]!==false?' closed':'';
     return '<section class="panel sec'+closed+'" data-k="'+it.id+'" style="--kc:'+KCOL[it.id]+'">'+
       '<div class="sechead" role="button" tabindex="0"><span class="cr">▼</span><span class="kdot"></span>'+
       '<div class="sectitle"><h2>'+it.lab+'</h2><span class="hint">'+(S.view==='loja'?'ranking por loja · clique para abrir os vendedores':'ranking por vendedor')+'</span></div>'+
@@ -1461,12 +1450,12 @@ function renderSections(){
     const k=sec.dataset.k,it=IND[k],tbl=sec.querySelector('table.grid');
     tbl.innerHTML=tabela(it.t,[k],'sec_'+k);
     wireTable(tbl,'sec_'+k,renderSections);
-    const tog=()=>{S.closedSec[k]=!S.closedSec[k];renderSections();};
+    const tog=()=>{S.closedSec[k]=(S.closedSec[k]!==false);renderSections();};
     const hd=sec.querySelector('.sechead');
     hd.addEventListener('click',tog);
     hd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
   });
-  document.getElementById('btnSecs').textContent=INDS.every(i=>S.closedSec[i.id])?'Abrir todos':'Recolher todos';
+  document.getElementById('btnSecs').textContent=INDS.every(i=>S.closedSec[i.id]!==false)?'Abrir todos':'Recolher todos';
 }
 /* ---------- chips ---------- */
 function renderChips(){
@@ -2482,7 +2471,7 @@ function renderAll(){
   if(_raf)cancelAnimationFrame(_raf);
   _raf=requestAnimationFrame(()=>{
     clearDiv();
-    renderChips();renderMtx();renderMain();renderSections();
+    renderChips();renderMain();renderSections();
     renderFiltPort();renderPort();renderTroca();renderSeg();renderAp();
     renderMes();renderConv();renderDia();renderSem();
     renderFiltDia2();renderFiltDia2Loja();renderDia2();renderMetas();renderHC();renderDU();rotularTudo();
@@ -2504,8 +2493,6 @@ function wire(){
   document.getElementById('selConv').addEventListener('change',e=>{S.convBase=e.target.value;renderAll();});
 
   document.getElementById('selApView').addEventListener('change',e=>{S.apView=e.target.value;renderAp();});
-  document.getElementById('segMtx').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-    S.mtxBase=b.dataset.m;renderMtx();}));
   document.getElementById('segView').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     S.view=b.dataset.v;
     document.getElementById('segView').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -2519,7 +2506,7 @@ function wire(){
     if(st.size>=lojasSel().length)st.clear();else lojasSel().forEach(l=>st.add(l));
     renderSeg();});
   document.getElementById('btnSecs').addEventListener('click',()=>{
-    const all=INDS.every(i=>S.closedSec[i.id]);
+    const all=INDS.every(i=>S.closedSec[i.id]!==false);
     INDS.forEach(i=>S.closedSec[i.id]=!all);renderSections();});
   /* tema */
   const aplicaTema=t=>{document.documentElement.setAttribute('data-theme',t);lsSet(KEY_TH,t);};

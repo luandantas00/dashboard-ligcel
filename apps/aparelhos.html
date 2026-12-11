@@ -254,7 +254,7 @@ footer{font-size:12px;color:var(--muted);color:var(--muted);text-align:center;pa
 .mixbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--grid)}
 .mixbar i{display:block;height:100%}
 /* aparelhos por modelo */
-.mdk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.mdk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
 .mdk .gbox{padding:12px 14px;gap:2px}.mdk .mk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .mdk .mv{font-family:var(--disp);font-size:clamp(18px,2.2vw,24px);font-weight:700}.mdk .ms{font-size:12px;color:var(--muted)}
 .mdbox{margin-top:10px}.mdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.mdgrid .mdbox{margin-top:0}
@@ -323,6 +323,38 @@ body[data-aba="abast"] [data-aba="geral"],body[data-aba="geral"] [data-aba="abas
   .mdrow.gen{grid-template-columns:repeat(4,minmax(0,1fr))}.mdrow.gen>div:last-child{display:block}
   .mdrow.gen>div.full{grid-column:1/-1}.mdrow.gen>div:last-child::before{display:block!important}
   .brow{grid-template-columns:1fr 1fr}.brow .bar{grid-column:1/-1;order:3}}
+
+/* v41: dobras, cartões da análise e tabelas recolhidas */
+[hidden]{display:none!important}
+.fold>.fbody{display:none}.fold.open>.fbody{display:flex;flex-direction:column;gap:14px}
+.ftog{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--surface2);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ftog::after{content:" ▾"}.fold.open .ftog::after{content:" ▴"}
+.fpeek{font-size:13px;color:var(--ink2);line-height:1.6}.fold.open .fpeek{display:none}.fpeek b{color:var(--ink)}
+details.fd{border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+details.fd>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:13px;list-style:none}
+details.fd>summary::-webkit-details-marker{display:none}
+details.fd>summary::after{content:"Abrir ▾";float:right;color:var(--muted);font-weight:600}
+details.fd[open]>summary::after{content:"Fechar ▴"}
+details.fd>.fdb{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.exch{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}.exch em{font-style:normal}
+.exc .exs{font-size:12px;color:var(--ink2)}
+.excards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.excards.c4 .exc.hero1{grid-column:auto}
+@media (max-width:900px){.excards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exnote{font-size:12px;color:var(--muted);line-height:1.5}
+
+.ik.m{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ik .sp{display:block;width:100%;height:30px;margin-top:6px}
+.cmpbar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--grid);gap:2px}
+.cmpbar>div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.hmx{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px}.hmx th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:center;font-weight:700;padding:4px}
+.hmx td{text-align:center;padding:9px 6px;border-radius:8px;font-variant-numeric:tabular-nums}.hmx td.n{text-align:left;font-weight:700;background:none;padding-left:0}.hmx td small{display:block;font-size:10.5px;opacity:.8}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cg{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:3px solid var(--c,var(--line));min-width:0}
+.cg .l{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}.cg .v{font-family:var(--disp);font-size:24px;font-weight:700;margin-top:2px}.cg .s{font-size:12px;color:var(--ink2);margin-top:2px}
+.cg .sb{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--grid)}.cg .sb i{display:block;height:100%}
+.cdet{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-top:8px}.cdet>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}.cdet>summary::after{content:'Abrir ▾';color:var(--muted);font-weight:600;font-size:12px}.cdet[open]>summary::after{content:'Fechar ▴'}
+.cdet .cb{padding:0 14px 12px;overflow-x:auto}.cdet table{width:100%;border-collapse:collapse;font-size:12.5px}.cdet th{text-align:right;color:var(--muted);font-size:11px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid var(--line)}.cdet td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}.cdet th:first-child,.cdet td:first-child{text-align:left}
+.ihx h3,.ihx .h3{font-size:14.5px;margin:4px 0 8px}
 </style>
 
 <div class="wrap">
@@ -338,7 +370,7 @@ body[data-aba="abast"] [data-aba="geral"],body[data-aba="geral"] [data-aba="abas
       <div class="frow" id="fStores"><span class="flabel">Loja</span></div>
       <div class="frow" id="fMonths"><span class="flabel">Meses</span></div>
     </div>
-    <div class="kpis" id="kpis" data-aba="geral"></div>
+    <div class="kpis" id="kpis" hidden></div>
   </header>
   <nav class="abas" id="abas" aria-label="Seções de aparelho e chip"><button data-a="geral" aria-pressed="true">Visão geral</button><button data-a="ind" aria-pressed="false">Por indicador</button><button data-a="abast" aria-pressed="false">Estoque e abastecimento</button></nav>
 
@@ -353,123 +385,56 @@ body[data-aba="abast"] [data-aba="geral"],body[data-aba="geral"] [data-aba="abas
     <div><div class="qtag" style="color:var(--muted);margin-bottom:6px">Cargas incluídas</div><div class="logl" id="upLog"></div></div>
   </section>
 
-  <section class="q ger" data-aba="geral" id="secGer" aria-labelledby="h-ger">
-    <div class="qhead">
-      <div><div class="qtag">Visão gerencial</div><h2 id="h-ger">Como cada loja está indo</h2><div class="sub" id="gSub"></div></div>
-      <div class="seg" id="segG" role="group" aria-label="Meta em quantidade ou receita">
-        <button data-m="q" aria-pressed="true">Meta em unidades</button><button data-m="r" aria-pressed="false">Meta em receita</button>
-      </div>
-    </div>
-    <div class="lm" id="refG" role="group" aria-label="Mês analisado"></div>
-    <div class="ggrid">
-      <div class="gbox"><h3>Atingimento da meta de aparelho</h3><div id="gAting"></div><div class="gleg"><span><i class="k1"></i>Realizado</span><span><i class="k2"></i>Projeção do mês</span><span><i class="k3"></i>Meta</span></div></div>
-      <div class="gbox"><h3>Receita por loja e mês <small>(aparelho + chip)</small></h3><div id="gHeat"></div><div class="gnote">Quanto mais escura a célula, mais forte foi o mês para aquela loja.</div></div>
-      <div class="gbox"><h3>Aparelho x chip na receita do mês</h3><div id="gMix"></div><div class="gleg"><span><i class="k1"></i>Aparelho</span><span><i class="k4"></i>Chip</span></div></div>
-      <div class="gbox"><h3>Ticket médio e margem de aparelho</h3><div id="gTick"></div><div class="gleg"><span><i class="k1"></i>Ticket da loja</span><span><i class="k3"></i>Média da rede</span></div></div>
-    </div>
-  </section>
+  <div hidden aria-hidden="true"><div id="segG"></div><div id="gAting"></div><div id="segCp"></div><div id="cpSub"></div><div id="refB"></div><table id="tCmp"></table><div id="chEx"></div></div>
 
   <section class="q exec" data-aba="geral" id="secExec" aria-labelledby="h-ex">
     <div class="qhead">
-      <div><div class="qtag">Análise do mês</div><h2 id="h-ex">Onde estamos perdendo e onde estamos ganhando</h2><div class="sub" id="exSub"></div></div>
+      <div><div class="qtag">Análise do mês · aparelho</div><h2 id="h-ex">Como o mês está indo</h2><div class="sub" id="exSub"></div></div>
+      <div class="seg" id="segEx" role="group" aria-label="Métrica da análise"><button data-m="r" aria-pressed="true">Receita</button><button data-m="q" aria-pressed="false">Quantidade</button><button data-m="t" aria-pressed="false">Ticket médio</button></div>
     </div>
     <div class="lm" id="refC" role="group" aria-label="Mês analisado"></div>
     <p class="exlead" id="exLead"></p>
-    <div class="excards" id="exCards"></div>
-    <div class="exgrid">
-      <div class="exbox"><h3 id="exVarTitle"></h3><div id="exVar"></div></div>
-      <div class="exbox"><h3>Evolução da receita no ano (aparelho + chip)</h3><div class="chart" id="chEx"></div><div class="legend" style="margin-top:4px"><span><i style="background:var(--bar)"></i>Mês analisado</span><span><i style="background:var(--bar-dim)"></i>Demais meses</span><span>▲▼ variação sobre o mês anterior</span></div></div>
-    </div>
-    <div><h3 class="exh">Oportunidades que estamos deixando na mesa</h3><div class="oppgrid" id="exOpp"></div><div class="mnote" style="margin-top:8px">Valores de oportunidade são estimativas para orientar a conversa, não somam entre si nem são meta. A conta de cada uma está em letra pequena no cartão.</div></div>
-  </section>
-
-  <section class="q" data-aba="geral" aria-labelledby="h-mt">
-    <div class="qhead">
-      <div><div class="qtag">Ritmo comercial · aparelho</div><h2 id="h-mt">Ritmo comercial: meta, atingimento e projeção</h2><div class="sub" id="mtSub"></div></div>
-      <div class="seg" id="segMt" role="group" aria-label="Métrica da meta">
-        <button data-m="q" aria-pressed="true">Meta por quantidade</button><button data-m="r" aria-pressed="false">Meta por receita</button>
-      </div>
-    </div>
-    <div class="lm" id="refA" role="group" aria-label="Mês de referência"></div>
-    <div class="dias" id="mtDias"></div>
-    <div><div class="chart" id="chRt"></div><div class="legend" id="rtLeg" style="margin-top:6px"></div></div>
-    <div class="tbl"><table id="tMeta"></table></div>
-    <div class="mnote" id="mtNote"></div>
-  </section>
-
-  <section class="q" data-aba="geral" aria-labelledby="h-cp">
-    <div class="qhead">
-      <div><div class="qtag">Ritmo comercial · comparativo</div><h2 id="h-cp">Comparativo com o mês anterior</h2><div class="sub" id="cpSub"></div></div>
-      <div class="seg" id="segCp" role="group" aria-label="Base de comparação">
-        <button data-m="p" aria-pressed="true">Mesmo período</button><button data-m="f" aria-pressed="false">Mês anterior fechado</button>
-      </div>
-    </div>
-    <div class="lm" id="refB" role="group" aria-label="Mês de referência"></div>
-    <div class="tbl"><table id="tCmp"></table></div>
-    <div class="mnote">Mesmo período compara com os mesmos dias do mês anterior (ex.: 1 a 21 contra 1 a 21), o que deixa a comparação justa em mês ainda aberto. Mês anterior fechado usa o mês inteiro.</div>
+    <div class="excards c4" id="exCards"></div>
+    <div class="exbox"><h3 id="exVarTitle"></h3><div id="exVar"></div></div>
+    <div><h3 class="exh">Pontos de atenção e oportunidades</h3><div class="oppgrid" id="exOpp"></div><div class="mnote" style="margin-top:8px">Valores de oportunidade são estimativas para orientar a conversa, não somam entre si nem são meta. A conta de cada uma está em letra pequena no cartão.</div></div>
   </section>
 
   <section class="q" data-aba="geral" aria-labelledby="h-q1">
     <div class="qhead">
       <div><div class="qtag">Aparelho · histórico</div><h2 id="h-q1">Evolução mês a mês</h2><div class="sub" id="q1sub"></div></div>
       <div class="seg" id="segQ1" role="group" aria-label="Métrica do histórico">
-        <button data-m="q" aria-pressed="true">Quantidade</button><button data-m="r" aria-pressed="false">Receita</button><button data-m="t" aria-pressed="false">Ticket médio</button>
+        <button data-m="r" aria-pressed="false">Receita</button><button data-m="q" aria-pressed="true">Quantidade</button><button data-m="t" aria-pressed="false">Ticket médio</button>
       </div>
     </div>
-    <div class="q1body">
-      <div>
-        <div class="chart" id="chQ1"></div>
-        <div class="legend" style="margin-top:6px"><span><i style="background:var(--bar)"></i>Mês no filtro</span><span><i style="background:var(--bar-dim)"></i>Fora do filtro</span><span id="legP1"><i class="hatch"></i>Setembro parcial</span><span id="legPr1"><i class="pbox"></i>Projeção do mês</span><span>▲▼ variação sobre o mês anterior</span></div>
-      </div>
-      <div>
-        <div class="tbl"><table id="tStores"></table></div>
-        <div class="note" style="margin-top:8px">Período selecionado · toque numa loja para filtrar o painel. Var. = último mês fechado do filtro vs. mês anterior (mês em aberto não entra nesta comparação).</div>
-      </div>
+    <p class="exlead" id="q1lead"></p>
+    <div class="chart" id="chQ1"></div>
+    <div class="legend"><span><i style="background:var(--bar)"></i>Mês no filtro</span><span><i style="background:var(--bar-dim)"></i>Fora do filtro</span><span id="legP1"><i class="hatch"></i>Mês parcial</span><span id="legPr1"><i class="pbox"></i>Projeção do mês</span><span>▲▼ variação sobre o mês anterior (no mês aberto, da projeção)</span></div>
+    <details class="fd"><summary>Tabela por loja <span class="note">· toque numa loja para filtrar o painel</span></summary><div class="fdb"><div class="tbl"><table id="tStores"></table></div><div class="note">Período selecionado. Var. = último mês fechado do filtro contra o mês anterior. Proj. = projeção do mês aberto.</div></div></details>
+  </section>
+
+  <section class="q ger" data-aba="geral" id="secGer" aria-labelledby="h-ger">
+    <div class="qhead">
+      <div><div class="qtag">Visão gerencial</div><h2 id="h-ger">Como cada loja está indo</h2><div class="sub" id="gSub"></div></div>
+    </div>
+    <div class="lm" id="refG" role="group" aria-label="Mês analisado" hidden></div>
+    <div class="ggrid">
+      <div class="gbox"><h3>Receita por loja e mês <small>(aparelho + chip)</small></h3><div id="gHeat"></div><div class="gnote">Quanto mais escura a célula, mais forte foi o mês para aquela loja.</div></div>
+      <div class="gbox"><h3>Aparelho x chip na receita do mês</h3><div id="gMix"></div><div class="gleg"><span><i class="k1"></i>Aparelho</span><span><i class="k4"></i>Chip</span></div></div>
+      <div class="gbox"><h3>Ticket médio e margem de aparelho</h3><div id="gTick"></div><div class="gleg"><span><i class="k1"></i>Ticket da loja</span><span><i class="k3"></i>Média da rede</span></div></div>
     </div>
   </section>
 
-  <div class="grid2" data-aba="geral">
-    <section class="q" aria-labelledby="h-q2">
-      <div class="qhead">
-        <div><div class="qtag">Aparelho · ranking</div><h2 id="h-q2">Quem mais vende</h2><div class="sub" id="q2sub"></div></div>
-        <div class="seg" id="segQ2" role="group" aria-label="Ordenar ranking por">
-          <button data-m="r" aria-pressed="true">Receita</button><button data-m="q" aria-pressed="false">Quantidade</button>
-        </div>
-      </div>
-      <div class="lm" id="lmR" role="group" aria-label="Meses do ranking"></div>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-t="v" aria-selected="true">Vendedores</button>
-        <button class="tab" role="tab" data-t="l" aria-selected="false">Lojas</button>
-      </div>
-      <div class="rank" id="rank"></div>
-      <button class="more" id="moreBtn" hidden>Ver todos</button>
-    </section>
-
-    <section class="q" aria-labelledby="h-q3">
-      <div class="qhead">
-        <div><div class="qtag">Aparelho · financeiro</div><h2 id="h-q3">Marcas e margem</h2><div class="sub" id="q3sub"></div></div>
-      </div>
-      <div class="lm" id="lmM" role="group" aria-label="Meses da margem"></div>
-      <div class="msum" id="msum"></div>
-      <div class="brands" id="brands"></div>
-      <div class="rule">Margem estimada sobre o valor de venda: Samsung 25% · Motorola 20% · Apple 15% · demais marcas 25%.</div>
-    </section>
-  </div>
-
-  <section class="q" data-aba="geral" aria-labelledby="h-q4">
+  <section class="q" data-aba="geral" aria-labelledby="h-mt">
     <div class="qhead">
-      <div><div class="qtag" style="color:var(--chip)">Chip</div><h2 id="h-q4">Chip por mês e por loja</h2><div class="sub" id="q4sub"></div></div>
-      <div class="seg" id="segQ4" role="group" aria-label="Métrica do chip">
-        <button data-m="q" aria-pressed="true">Quantidade</button><button data-m="r" aria-pressed="false">Receita</button>
+      <div><div class="qtag">Ritmo comercial · aparelho</div><h2 id="h-mt">Meta, atingimento e projeção</h2><div class="sub" id="mtSub"></div></div>
+      <div class="seg" id="segMt" role="group" aria-label="Métrica da meta">
+        <button data-m="q" aria-pressed="true">Meta por quantidade</button><button data-m="r" aria-pressed="false">Meta por receita</button>
       </div>
     </div>
-    <div class="q1body">
-      <div>
-        <div class="chart" id="chQ4"></div>
-        <div class="legend" style="margin-top:6px"><span><i style="background:var(--chip)"></i>Mês no filtro</span><span><i style="background:var(--chip-dim)"></i>Fora do filtro</span><span id="legP4"><i class="pbox"></i>Projeção do mês parcial</span></div>
-      </div>
-      <div><div class="tbl"><table id="tChip"></table></div></div>
-    </div>
+    <div class="lm" id="refA" role="group" aria-label="Mês de referência" hidden></div>
+    <div class="dias" id="mtDias"></div>
+    <div><div class="chart" id="chRt"></div><div class="legend" id="rtLeg" style="margin-top:6px"></div></div>
+    <details class="fd"><summary>Tabela de metas por loja <span class="note">· onde se digita a meta</span></summary><div class="fdb"><div class="tbl"><table id="tMeta"></table></div><div class="mnote" id="mtNote"></div></div></details>
   </section>
 
   <section class="q" data-aba="geral" aria-labelledby="h-dia">
@@ -482,8 +447,57 @@ body[data-aba="abast"] [data-aba="geral"],body[data-aba="geral"] [data-aba="abas
     <div class="lm" id="dMes" role="group" aria-label="Mês"></div>
     <div class="lm" id="dLoja" role="group" aria-label="Loja"></div>
     <div class="chart" id="chDia"></div>
-    <div class="legend" style="margin-top:2px"><span><i style="background:var(--bar)"></i>Segunda a sexta</span><span><i style="background:var(--bar);opacity:.55"></i>Sábado</span><span><i style="border-top:2px dashed var(--ink2);height:0;width:14px;display:inline-block"></i>Média por dia com venda</span></div>
+    <div class="legend" style="margin-top:2px"><span><i style="background:var(--bar)"></i>Segunda a sexta</span><span><i style="background:var(--bar);opacity:.55"></i>Sábado</span><span><i style="border-top:2px dashed var(--ink2)"></i>Média dos dias úteis</span></div>
     <div class="note" id="diaNote"></div>
+  </section>
+
+  <div class="grid2" data-aba="geral">
+    <section class="q fold" id="fdRank" aria-labelledby="h-q2">
+      <div class="qhead">
+        <div><div class="qtag">Aparelho · ranking</div><h2 id="h-q2">Quem mais vende</h2><div class="sub" id="q2sub"></div></div>
+        <button class="ftog" data-f="fdRank">Abrir ranking</button>
+      </div>
+      <div class="fpeek" id="rankPeek"></div>
+      <div class="fbody">
+        <div class="seg" id="segQ2" role="group" aria-label="Ordenar ranking por">
+          <button data-m="r" aria-pressed="true">Receita</button><button data-m="q" aria-pressed="false">Quantidade</button>
+        </div>
+        <div class="lm" id="lmR" role="group" aria-label="Meses do ranking"></div>
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-t="v" aria-selected="true">Vendedores</button>
+          <button class="tab" role="tab" data-t="l" aria-selected="false">Lojas</button>
+        </div>
+        <div class="rank" id="rank"></div>
+        <button class="more" id="moreBtn" hidden>Ver todos</button>
+      </div>
+    </section>
+
+    <section class="q fold" id="fdMarca" aria-labelledby="h-q3">
+      <div class="qhead">
+        <div><div class="qtag">Aparelho · financeiro</div><h2 id="h-q3">Marcas e margem</h2><div class="sub" id="q3sub"></div></div>
+        <button class="ftog" data-f="fdMarca">Abrir marcas</button>
+      </div>
+      <div class="fpeek" id="marcaPeek"></div>
+      <div class="fbody">
+        <div class="lm" id="lmM" role="group" aria-label="Meses da margem"></div>
+        <div class="msum" id="msum"></div>
+        <div class="brands" id="brands"></div>
+        <div class="rule">Margem estimada sobre o valor de venda: Samsung 25% · Motorola 20% · Apple 15% · demais marcas 25%.</div>
+        <details class="fd" id="fdProd"><summary>Produtos em ranking <span class="note">· por modelo vendido</span></summary><div class="fdb">
+          <div class="seg" id="segPk" role="group" aria-label="Ordenar produtos por"><button data-m="r" aria-pressed="true">Receita</button><button data-m="mg" aria-pressed="false">Margem</button><button data-m="q" aria-pressed="false">Quantidade</button></div>
+          <div class="rank" id="prodRank"></div><button class="more" id="prodMore" hidden>Ver todos</button>
+        </div></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="q" data-aba="geral" aria-labelledby="h-q4">
+    <div class="qhead">
+      <div><div class="qtag" style="color:var(--chip)">Chip · histórico e quantidade</div><h2 id="h-q4">Chips vendidos por mês</h2><div class="sub" id="q4sub"></div></div>
+    </div>
+    <div class="chart" id="chQ4"></div>
+    <div class="legend"><span><i style="background:var(--chip)"></i>Mês no filtro</span><span><i style="background:var(--chip-dim)"></i>Fora do filtro</span><span id="legP4"><i class="pbox"></i>Projeção do mês</span></div>
+    <details class="fd"><summary>Tabela de chip por loja</summary><div class="fdb"><div class="tbl"><table id="tChip"></table></div></div></details>
   </section>
 
   <section class="q" data-aba="ind" id="secInd" aria-labelledby="h-ind">
@@ -540,10 +554,13 @@ body[data-aba="abast"] [data-aba="geral"],body[data-aba="geral"] [data-aba="abas
 
       <div class="mpan" data-p="cap" hidden>
         <div class="mdk" id="cKpis"></div>
+        <div class="gbox mdbox"><h3>Capital por idade do estoque <small>faixas de dias em estoque, valor ao custo</small></h3><div id="cStrip"></div></div>
         <div class="mdgrid">
           <div class="gbox mdbox"><h3>Capital por tempo em estoque <small>valor ao custo</small></h3><div id="cAge"></div></div>
           <div class="gbox mdbox"><h3>Capital por loja <small>total e parte em excesso</small></h3><div id="cLoja"></div></div>
         </div>
+        <div class="gbox mdbox"><h3>Aparelhos parados <small id="cParSub"></small></h3><div id="cPar"></div></div>
+        <div class="gbox mdbox"><h3>Aparelhos com mais de 90 dias em estoque <small id="c90Sub"></small></h3><div id="c90"></div></div>
         <div class="gbox mdbox"><h3>Onde o dinheiro está parado <small id="cSub"></small></h3><div id="cTab"></div><button class="pill ghost mdmore" id="cMore" hidden></button></div>
       </div>
 
@@ -574,9 +591,9 @@ let PAGE={stamp:0,upd:{},metas:{},log:[]};
 try{PAGE=Object.assign(PAGE,JSON.parse(document.getElementById('pagedata').textContent||'{}'));}catch(e){}
 let PUB=null,dirty=false;
 let D,months=[],lastM,partial,YR,maxDD,maxKey,F=1;
-const S={store:-1,months:new Set(),mR:new Set(),mM:new Set(),ref:null,q1:'q',q2:'r',q4:'q',mt:'q',cp:'p',tab:'v',all:false};
-try{const s=JSON.parse(localStorage.getItem('ligcel-ap')||'null');if(s){for(const k of ['q1','q2','q4','mt','cp','tab'])if(s[k])S[k]=s[k];}}catch(e){}
-const save=()=>{try{localStorage.setItem('ligcel-ap',JSON.stringify({q1:S.q1,q2:S.q2,q4:S.q4,mt:S.mt,cp:S.cp,tab:S.tab}))}catch(e){}};
+const S={store:-1,months:new Set(),mR:new Set(),mM:new Set(),ref:null,q1:'q',q2:'r',q4:'q',mt:'q',cp:'p',tab:'v',all:false,ex:'r',pk:'r',pall:false};
+try{const s=JSON.parse(localStorage.getItem('ligcel-ap')||'null');if(s){for(const k of ['q1','q2','mt','cp','tab','ex','pk'])if(s[k])S[k]=s[k];}}catch(e){}
+const save=()=>{try{localStorage.setItem('ligcel-ap',JSON.stringify({q1:S.q1,q2:S.q2,mt:S.mt,cp:S.cp,tab:S.tab,ex:S.ex,pk:S.pk}))}catch(e){}};
 const dim=(y,m)=>new Date(y,m,0).getDate();
 const bd=(y,m,a,b)=>DU.soma(y,m,a,b); // calendário único: seg–sex 1, sáb 0,5, sem domingo/feriado (ajustes manuais do menu Dias úteis)
 const mkey=m=>YR+'-'+String(m).padStart(2,'0');
@@ -646,6 +663,8 @@ function varPill(cur,prev){
 const monthsTxt=(set=S.months)=>{const a=[...set].sort((a,b)=>a-b);if(a.length===months.length)return 'Ano todo (Jan–'+MES[lastM-1]+')';if(a.length===1)return MESL[a[0]-1];
   const contig=a.every((m,i)=>i===0||m===a[i-1]+1);return contig?MES[a[0]-1]+'–'+MES[a[a.length-1]-1]:a.map(m=>MES[m-1]).join(', ');};
 const storeTxt=()=>S.store<0?`Consolidado ${D.stores.length} lojas`:D.stores[S.store];
+/* mês anterior comparado pelos MESMOS DIAS ÚTEIS já decorridos no mês aberto (e não pelos mesmos dias do calendário: 1º de Nov teve domingo e feriado) */
+function limPrev(pm){const el=bd(YR,lastM,1,maxDD);if(!el||!months.includes(pm))return maxDD;const n=dim(YR,pm);for(let d=1;d<=n;d++)if(bd(YR,pm,1,d)>=el-1e-9)return d;return n;}
 const pmark=m=>m===lastM&&partial?'*':'';
 
 /* ---------- filtros ---------- */
@@ -679,22 +698,22 @@ function bindRef(id){document.getElementById(id).addEventListener('click',e=>{co
 function paintRef(){document.querySelectorAll('#refA .mp,#refB .mp,#refC .mp,#refG .mp').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.ref));}
 
 /* ---------- KPIs ---------- */
-function renderKpis(){
+function renderKpis(){return;
   const a=agg(x=>x[3]===0&&inStore(x)&&inMonths(x));
   const c=agg(x=>x[3]===1&&inStore(x)&&inMonths(x));
   const marg=a.mg, po=hasOpen(S.months);
   const tot=a.r+c.r;
   const P=v=>po?`<span class="p num">proj. <b>${v}</b></span>`:'';
-  const one=S.months.size===1?[...S.months][0]:null,pmk=one&&months.includes(one-1)?one-1:null,lim=one===lastM&&partial?maxDD:31;
+  const one=S.months.size===1?[...S.months][0]:null,pmk=one&&months.includes(one-1)?one-1:null,vo=one===lastM&&partial,lim=31; /* mês aberto: a variação é da PROJEÇÃO contra o mês anterior fechado */
   const pa=pmk?agg(x=>x[3]===0&&inStore(x)&&x[0]===pmk&&x[7]<=lim):null,pc=pmk?agg(x=>x[3]===1&&inStore(x)&&x[0]===pmk&&x[7]<=lim):null;
-  const V=(cur,prev)=>pmk&&prev?`<span class="p">vs ${MES[pmk-1]}: ${varPill(cur,prev)}</span>`:'';
+  const V=(cur,prev,pj)=>pmk&&prev?`<span class="p">${vo?'proj. ':''}vs ${MES[pmk-1]}: ${varPill(vo&&pj!=null?pj:cur,prev)}</span>`:'';
   document.getElementById('kpis').innerHTML=[
-    ['Aparelhos',nf.format(a.q),'unidades vendidas','',P(nf.format(Math.round(a.pq))+' un')+V(a.q,pa&&pa.q)],
-    ['Receita aparelho',short(a.r),pf(tot?a.r/tot:0)+' da receita total','',P(short(a.pr))+V(a.r,pa&&pa.r)],
-    ['Ticket médio',cf.format(a.t),'por aparelho','',V(a.t,pa&&pa.t)],
-    ['Margem estimada',short(marg),pf(a.r?marg/a.r:0)+' sobre a venda','marg',P(short(a.pmg))+V(a.mg,pa&&pa.mg)],
-    ['Chips',nf.format(c.q),'unidades vendidas','chipk',P(nf.format(Math.round(c.pq))+' un')+V(c.q,pc&&pc.q)],
-    ['Receita chip',short(c.r),'ticket '+cf2.format(c.t),'chipk',P(short(c.pr))+V(c.r,pc&&pc.r)]
+    ['Aparelhos',nf.format(a.q),'unidades vendidas','',P(nf.format(Math.round(a.pq))+' un')+V(a.q,pa&&pa.q,a.pq)],
+    ['Receita aparelho',short(a.r),pf(tot?a.r/tot:0)+' da receita total','',P(short(a.pr))+V(a.r,pa&&pa.r,a.pr)],
+    ['Ticket médio',cf.format(a.t),'por aparelho','',V(a.t,pa&&pa.t,a.pt)],
+    ['Margem estimada',short(marg),pf(a.r?marg/a.r:0)+' sobre a venda','marg',P(short(a.pmg))+V(a.mg,pa&&pa.mg,a.pmg)],
+    ['Chips',nf.format(c.q),'unidades vendidas','chipk',P(nf.format(Math.round(c.pq))+' un')+V(c.q,pc&&pc.q,c.pq)],
+    ['Receita chip',short(c.r),'ticket '+cf2.format(c.t),'chipk',P(short(c.pr))+V(c.r,pc&&pc.r,c.pr)]
   ].map(k=>`<div class="kpi ${k[3]||''}"><span class="k">${k[0]}</span><span class="v num">${k[1]}</span><span class="s num">${k[2]}</span>${k[4]}</div>`).join('');
 }
 
@@ -751,11 +770,11 @@ function bindMeta(){const t=document.getElementById('tMeta');
 /* ---------- comparativo M-1 ---------- */
 function renderCmp(){
   paintRef();
-  const m=S.ref,pm=m-1,open=m===lastM&&partial,same=S.cp==='p'&&open,lim=same?maxDD:31;
+  const m=S.ref,pm=m-1,open=m===lastM&&partial,same=S.cp==='p'&&open,lim=same?limPrev(pm):31;
   const hasPrev=months.includes(pm);
   const curF=(i)=>agg(x=>x[3]===0&&x[1]===i&&x[0]===m);
   const prevF=(i)=>agg(x=>x[3]===0&&x[1]===i&&x[0]===pm&&x[7]<=lim);
-  const perTxt=same?` (1 a ${maxDD})`:'';
+  const perTxt=same?` (1 a ${lim}, mesmos dias úteis)`:'';
   document.getElementById('cpSub').textContent=hasPrev?`${MESL[m-1]}${open?' parcial':''} contra ${MESL[pm-1]}${perTxt}${S.cp==='p'&&!open?' · mês fechado, compara o mês inteiro':''}`:`${MESL[m-1]}: não há mês anterior na base`;
   const rows=D.stores.map((n,i)=>({i,n,c:curF(i),p:prevF(i)})).sort((a,b)=>b.c.r-a.c.r);
   const T={c:agg(x=>x[3]===0&&x[0]===m),p:agg(x=>x[3]===0&&x[0]===pm&&x[7]<=lim),f:agg(x=>x[3]===0&&x[0]===pm)};
@@ -817,6 +836,11 @@ function monthly(type,storeFilter){return months.map(m=>{const a=agg(x=>x[3]===t
 function renderQ1(){
   const ser=monthly(0,inStore);
   document.getElementById('q1sub').textContent=storeTxt()+' · Jan a '+MES[lastM-1]+' de '+YR;
+  {const k=S.q1,PKk={q:'pq',r:'pr',t:'pt'}[k],fm=v=>k==='q'?nf.format(Math.round(v))+' un':k==='r'?short(v):cf.format(v),nm={q:'quantidade',r:'receita',t:'ticket médio'}[k];
+   const closed=ser.filter(x=>!(x.m===lastM&&partial)&&x[k]>0),bestM=closed.length?closed.reduce((a,b)=>b[k]>a[k]?b:a):null,cur=ser[ser.length-1],prv=ser[ser.length-2];
+   let t=bestM?`Melhor mês em ${nm}: <b>${MESL[bestM.m-1]}</b> (${fm(bestM[k])}).`:'';
+   if(cur&&prv&&prv[k]){const v=partial?cur[PKk]:cur[k],d=v/prv[k]-1;t+=` ${MESL[cur.m-1]}${partial?' projeta':' fechou com'} <b>${fm(v)}</b>, <b>${d>=0?'+':'−'}${pf(Math.abs(d))}</b> ${partial?'contra':'sobre'} ${MESL[prv.m-1]} fechado.`;}
+   document.getElementById('q1lead').innerHTML=t;}
   barChart(document.getElementById('chQ1'),ser,S.q1,'--bar','--bar-dim',true,(s,p)=>
     `<b>${MESL[s.m-1]}${s.m===lastM&&partial?' (parcial)':''}</b><br>Quantidade: ${nf.format(s.q)}<br>Receita: ${cf.format(s.r)}<br>Ticket médio: ${cf.format(s.t)}${s.m===lastM&&partial?`<br>Projeção: ${nf.format(Math.round(s.pq))} un · ${cf.format(s.pr)}`:''}${p?`<br><span style="opacity:.75">vs ${MES[p.m-1]}: qtd ${pctTxt(s.q,p.q)} · receita ${pctTxt(s.r,p.r)}</span>`:''}`);
   const sel=[...S.months].sort((a,b)=>a-b); let lm=sel[sel.length-1]; if(lm===lastM&&partial&&lm>1) lm=lm-1; const pm=lm-1;
@@ -855,6 +879,7 @@ function renderQ2(){
     <div style="min-width:0"><div class="rname">${esc(o.n)}${o.s?` <span class="rstore">· ${esc(o.s)}</span>`:''}</div><div class="rbar"><i style="width:${(o[k]/max*100).toFixed(1)}%"></i></div></div>
     <div class="rval num"><b>${k==='r'?cf.format(o.r):nf.format(o.q)+' un'}</b><br>${k==='r'?nf.format(o.q)+' un':cf.format(o.r)} · TM ${cf.format(o.t)}${po?`<br><span class="projl">proj. <b>${k==='r'?cf.format(o.pr):nf.format(Math.round(o.pq))+' un'}</b></span>`:''}</div></div>`).join('')
     :'<div class="note">Nenhuma venda de aparelho no filtro.</div>';
+  {const pk=document.getElementById('rankPeek');if(pk){const t3=items.slice(0,3);pk.innerHTML=t3.length?t3.map((o,i)=>`<b>${i+1}º</b> ${esc(o.n)} · ${k==='r'?short(o.r):nf.format(o.q)+' un'}`).join('<br>'):'Sem vendas no filtro.';}}
   const mb=document.getElementById('moreBtn');
   mb.hidden=items.length<=10; mb.textContent=S.all?'Mostrar top 10':`Ver todos (${items.length})`;
 }
@@ -867,6 +892,7 @@ function renderQ3(){
   const T={q:0,r:0,mg:0,pq:0,pr:0,pmg:0};list.forEach(o=>{for(const f in T)T[f]+=o[f];});
   const maxR=Math.max(...list.map(o=>o.r),1);
   document.getElementById('msum').innerHTML=`<div><div class="k">Receita</div><div class="v num">${short(T.r)}</div></div><div><div class="k">Margem</div><div class="v num">${short(T.mg)}</div></div><div><div class="k">Margem média</div><div class="v num">${pf(T.r?T.mg/T.r:0)}</div></div>${po?`<div style="grid-column:1/-1"><div class="k">Projeção com ${MESL[lastM-1].toLowerCase()} fechado</div><div class="projl num" style="font-size:13px">Receita <b>${short(T.pr)}</b> · Margem <b>${short(T.pmg)}</b> · ${nf.format(Math.round(T.pq))} aparelhos</div></div>`:''}`;
+  {const pk=document.getElementById('marcaPeek');if(pk)pk.innerHTML=list.length?list.map(o=>`<b>${o.n}</b> ${pf(T.q?o.q/T.q:0)} do volume · margem ${short(o.mg)}`).join('<br>'):'Sem vendas no filtro.';}
   document.getElementById('brands').innerHTML=list.map(o=>`<div class="brow">
     <div class="bname"><b><i style="background:var(${o.c})"></i>${o.n}</b><span class="num">${nf.format(o.q)} un · ${pf(T.q?o.q/T.q:0)} do volume</span><span class="num">Ticket ${cf.format(o.r/o.q)} · margem ${pf(o.p)}</span></div>
     <div class="bbars">
@@ -876,9 +902,23 @@ function renderQ3(){
     </div></div>`).join('')||'<div class="note">Sem vendas de aparelho no filtro.</div>';
 }
 
+/* ---------- ranking de produto (modelo) ---------- */
+function renderProd(){
+  const el=document.getElementById('prodRank');if(!el)return;
+  document.querySelectorAll('#segPk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.pk));
+  if(!MOD||!MOD.vendas||!MOD.vendas.length||!MOD.mods){el.innerHTML='<div class="note">O ranking de produto aparece quando a base por modelo estiver carregada (Importar dados, planilha do Controle Celular).</div>';document.getElementById('prodMore').hidden=true;return;}
+  const loja=S.store>=0?D.stores[S.store]:null,mm=new Map();
+  for(const r of MOD.vendas){const d=r[0];if(Math.floor(d/10000)!==YR||!S.mM.has(Math.floor(d/100)%100))continue;const l=MOD.lojas[r[1]];if(loja&&l!==loja)continue;const md=MOD.mods[r[2]];if(!md)continue;
+    const rate=(BR[md.marca]||BR.DEMAIS)[1],o=mm.get(md.k)||{n:md.nome,q:0,r:0,mg:0};o.q+=r[3];o.r+=r[4];o.mg+=r[4]*rate;mm.set(md.k,o);}
+  const items=[...mm.values()].sort((a,b)=>b[S.pk]-a[S.pk]),k=S.pk,lim=S.pall?items.length:10,max=items.length?items[0][k]||1:1;
+  el.innerHTML=items.length?items.slice(0,lim).map((o,i)=>`<div class="rrow ${i<3?'top':''}"><span class="pos">${i+1}º</span><div style="min-width:0"><div class="rname">${esc(o.n)}</div><div class="rbar"><i style="width:${(o[k]/max*100).toFixed(1)}%"></i></div></div>
+    <div class="rval num"><b>${k==='q'?nf.format(o.q)+' un':k==='mg'?cf.format(o.mg):cf.format(o.r)}</b><br>${k==='q'?cf.format(o.r):nf.format(o.q)+' un'} · margem ${cf.format(o.mg)}</div></div>`).join(''):'<div class="note">Sem vendas por modelo no período.</div>';
+  const mb=document.getElementById('prodMore');mb.hidden=items.length<=10;mb.textContent=S.pall?'Mostrar top 10':`Ver todos (${items.length})`;
+}
+
 /* ---------- Q4 chip ---------- */
 function renderQ4(){
-  const ser=monthly(1,inStore);
+  S.q4='q';const ser=monthly(1,inStore);
   document.getElementById('q4sub').textContent=storeTxt()+' · barras por mês; tabela no período '+monthsTxt();
   barChart(document.getElementById('chQ4'),ser,S.q4,'--chip','--chip-dim',false,(s,p)=>
     `<b>${MESL[s.m-1]}${s.m===lastM&&partial?' (parcial)':''}</b><br>Chips: ${nf.format(s.q)}<br>Receita: ${cf.format(s.r)}<br>Ticket: ${cf2.format(s.t)}${s.m===lastM&&partial?`<br>Projeção: ${nf.format(Math.round(s.pq))} un · ${cf.format(s.pr)}`:''}${p?`<br><span style="opacity:.75">vs ${MES[p.m-1]}: qtd ${pctTxt(s.q,p.q)} · receita ${pctTxt(s.r,p.r)}</span>`:''}`);
@@ -892,7 +932,7 @@ function renderQ4(){
 }
 
 /* ---------- Análise do mês (visão do empresário) ---------- */
-const exPer=m=>{const open=m===lastM&&partial;return{m,pm:m-1,open,lim:open?maxDD:31,hasPrev:months.includes(m-1)};};
+const exPer=m=>{const open=m===lastM&&partial;return{m,pm:m-1,open,lim:open?limPrev(m-1):31,hasPrev:months.includes(m-1)};};
 const exMoney=v=>(v>=0?'+':'−')+short(Math.abs(v));
 const exDD=()=>String(maxDD).padStart(2,'0')+'/'+String(lastM).padStart(2,'0');
 function metaScope(m,k){ // soma das metas da loja (ou das lojas) no escopo; null se faltar alguma
@@ -943,59 +983,57 @@ function exOpps(P,cA,pA,fA){
 function renderExec(){
   const root=document.getElementById('secExec');if(!root)return;
   paintRef();
-  const m=S.ref,P=exPer(m),pm=P.pm,mesN=MESL[m-1],mesA=P.hasPrev?MESL[pm-1]:'';
-  const ag=(t,mm,lim)=>agg(x=>x[3]===t&&inStore(x)&&x[0]===mm&&x[7]<=(lim||31));
-  const cA=ag(0,m),cC=ag(1,m),pA=P.hasPrev?ag(0,pm,P.lim):null,pC=P.hasPrev?ag(1,pm,P.lim):null,fA=P.hasPrev?ag(0,pm):null;
-  document.getElementById('exSub').textContent=`${storeTxt()} · ${mesN} de ${YR}${P.open?' · parcial até '+exDD():' · mês fechado'}${P.hasPrev?' · comparado com '+MESL[pm-1]+(P.open?' (mesmos dias)':''):''}`;
-  const pill=(c,p)=>P.hasPrev&&p?varPill(c,p):'';
-  const cmpTxt=(v)=>P.hasPrev?`<span class="exs">${v} em ${MES[pm-1]}${P.open?' (mesmo período)':''}</span>`:'';
-  const proj=P.open?(v=>`<span class="exs">proj. <b>${v}</b></span>`):()=>'';
-  const totC=cA.r+cC.r,totP=P.hasPrev?pA.r+pC.r:0;
-  const cards=[
-    ['Receita aparelho + chip',short(totC),pill(totC,totP),cmpTxt(P.hasPrev?short(totP):''),proj(short(cA.pr+cC.pr))],
-    ['Receita aparelho',short(cA.r),pill(cA.r,P.hasPrev?pA.r:0),cmpTxt(P.hasPrev?short(pA.r):''),proj(short(cA.pr))],
-    ['Aparelhos vendidos',nf.format(cA.q)+' un',pill(cA.q,P.hasPrev?pA.q:0),cmpTxt(P.hasPrev?nf.format(pA.q)+' un':''),proj(nf.format(Math.round(cA.pq))+' un')],
-    ['Ticket médio',cf.format(cA.t),pill(cA.t,P.hasPrev?pA.t:0),cmpTxt(P.hasPrev?cf.format(pA.t):''),''],
-    ['Margem estimada',short(cA.mg),pill(cA.mg,P.hasPrev?pA.mg:0),cmpTxt(P.hasPrev?short(pA.mg):''),proj(short(cA.pmg))],
-    ['Chips vendidos',nf.format(cC.q)+' un',pill(cC.q,P.hasPrev?pC.q:0),cmpTxt(P.hasPrev?nf.format(pC.q)+' un':''),proj(nf.format(Math.round(cC.pq))+' un')],
-    ['Receita chip',short(cC.r),pill(cC.r,P.hasPrev?pC.r:0),cmpTxt(P.hasPrev?short(pC.r):''),proj(short(cC.pr))]
-  ];
-  document.getElementById('exCards').innerHTML=cards.map((c,i)=>`<div class="exc${i===0?' hero1':''}"><span class="k">${c[0]}</span><span class="v num">${c[1]}</span><span class="dl">${c[2]}</span>${c[3]}${c[4]}</div>`).join('');
+  const k=S.ex||'r',m=S.ref,P=exPer(m),pm=P.pm,mesN=MESL[m-1],mesA=P.hasPrev?MESL[pm-1]:'';
+  document.querySelectorAll('#segEx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+  const A=(mm,lim)=>agg(x=>x[3]===0&&inStore(x)&&x[0]===mm&&x[7]<=(lim||31));
+  const cA=A(m),fA=P.hasPrev?A(pm):null,sA=P.hasPrev?A(pm,P.lim):null;
+  const PKX={r:'pr',q:'pq',t:'pt',mg:'pmg'},LAB={r:'Receita de aparelho',q:'Aparelhos vendidos',t:'Ticket médio',mg:'Margem estimada'};
+  const fmt={r:v=>short(v),q:v=>nf.format(Math.round(v))+' un',t:v=>cf.format(v),mg:v=>short(v)};
+  document.getElementById('exSub').textContent=`${storeTxt()} · ${mesN} de ${YR}${P.open?' · parcial até '+exDD():' · mês fechado'}${P.hasPrev?' · comparado com '+mesA+(P.open?' fechado (variação sobre a projeção)':''):''}`;
+  const card=(key,hero)=>{
+    const cur=cA[key],pj=cA[PKX[key]];let chips='';
+    if(P.hasPrev){
+      if(P.open){chips=`<span class="exch"><em>Projeção vs ${MES[pm-1]} fechado</em>${varPill(pj,fA[key])}</span><span class="exch"><em>Real vs mesmo período</em>${varPill(cur,sA[key])}</span>`;}
+      else chips=`<span class="exch"><em>vs ${MES[pm-1]}</em>${varPill(cur,fA[key])}</span>`;
+    }
+    return `<div class="exc${hero?' hero1':''}"><span class="k">${LAB[key]}${hero?' · em foco':''}</span><span class="v num">${fmt[key](cur)}</span>${P.open?`<span class="exs">projeção do mês <b>${fmt[key](pj)}</b></span>`:''}<span class="dl" style="display:flex;flex-direction:column;gap:3px">${chips}</span>${P.hasPrev?`<span class="exs">${mesA} fechado: ${fmt[key](fA[key])}${P.open?` · mesmo período: ${fmt[key](sA[key])}`:''}</span>`:''}</div>`;
+  };
+  document.getElementById('exCards').innerHTML=card(k,true)+['r','q','t','mg'].filter(x=>x!==k).map(x=>card(x,false)).join('');
 
-  // onde estão as perdas e as melhorias
-  let items=[];
+  // onde cai e onde cresce: com mês aberto, a projeção da loja contra o mês anterior fechado
+  const sgn=v=>v>=0?'+':'−';
+  const fd={r:v=>sgn(v)+short(Math.abs(v)),q:v=>sgn(v)+nf.format(Math.round(Math.abs(v)))+' un',t:v=>sgn(v)+cf.format(Math.abs(v))};
+  const kk=k==='t'?'t':k;let items=[];
   if(P.hasPrev){
-    if(S.store<0){items=D.stores.map((n,i)=>{const c=agg(x=>x[3]===0&&x[1]===i&&x[0]===m),p=agg(x=>x[3]===0&&x[1]===i&&x[0]===pm&&x[7]<=P.lim);return{n,c:c.r,p:p.r};});}
-    else{const mp=new Map();for(const x of D.rows){if(x[3]!==0||x[1]!==S.store)continue;const v=D.vends[x[2]];if(v[2])continue;const o=mp.get(x[2])||{n:v[0],c:0,p:0};if(x[0]===m)o.c+=x[6];else if(x[0]===pm&&x[7]<=P.lim)o.p+=x[6];mp.set(x[2],o);}items=[...mp.values()];}
+    if(S.store<0){items=D.stores.map((n,i)=>{const c=agg(x=>x[3]===0&&x[1]===i&&x[0]===m),p=agg(x=>x[3]===0&&x[1]===i&&x[0]===pm);const cv=P.open?c[PKX[kk]]:c[kk];return{n,c:cv,p:p[kk]};});}
+    else{const mp=new Map();for(const x of D.rows){if(x[3]!==0||x[1]!==S.store)continue;const v=D.vends[x[2]];if(v[2])continue;const o=mp.get(x[2])||{n:v[0],cr:0,cq:0,pr:0,pq:0};
+      if(x[0]===m){o.cr+=x[6]*(P.open?F:1);o.cq+=x[5]*(P.open?F:1);}else if(x[0]===pm){o.pr+=x[6];o.pq+=x[5];}mp.set(x[2],o);}
+      items=[...mp.values()].map(o=>({n:o.n,c:kk==='r'?o.cr:kk==='q'?o.cq:(o.cq?o.cr/o.cq:0),p:kk==='r'?o.pr:kk==='q'?o.pq:(o.pq?o.pr/o.pq:0)}));}
     items=items.filter(o=>o.c||o.p).map(o=>({...o,d:o.c-o.p})).sort((a,b)=>a.d-b.d);
   }
   const quedas=items.filter(o=>o.d<0).reduce((s,o)=>s+o.d,0),altas=items.filter(o=>o.d>0).reduce((s,o)=>s+o.d,0);
   let show=items;if(items.length>10)show=items.slice(0,5).concat(items.slice(-5));
-  const maxAbs=Math.max(1,...show.map(o=>Math.abs(o.d)));
-  document.getElementById('exVarTitle').textContent=S.store<0?'Onde cai e onde cresce (receita de aparelho, por loja)':'Onde cai e onde cresce (receita de aparelho, por vendedor)';
+  const maxAbs=Math.max(1e-9,...show.map(o=>Math.abs(o.d)));
+  document.getElementById('exVarTitle').textContent=`Onde cai e onde cresce (${k==='r'?'receita':k==='q'?'quantidade':'ticket médio'}, por ${S.store<0?'loja':'vendedor'})${P.open?' · projeção contra '+mesA+' fechado':''}`;
   document.getElementById('exVar').innerHTML=!P.hasPrev?'<div class="note">Não há mês anterior na base para comparar.</div>':
-    show.length?`<div class="dv">${show.map(o=>`<div class="dv-row"><span class="dv-n" title="${esc(o.n)}">${esc(o.n.split(' ').slice(0,S.store<0?3:2).join(' '))}</span><div class="dv-bar">${o.d<0?`<i class="n" style="width:${(Math.abs(o.d)/maxAbs*100).toFixed(1)}%"></i>`:''}${o.d>0?`<i class="p" style="width:${(o.d/maxAbs*100).toFixed(1)}%"></i>`:''}</div><span class="dv-v ${o.d<0?'neg':o.d>0?'pos':''}">${exMoney(o.d)}<small>${o.p?(o.d>=0?'+':'−')+Math.abs(o.d/o.p*100).toFixed(0)+'%':'novo'}</small></span></div>`).join('')}</div>
-      <div class="dv-sum"><span class="neg">Quedas somam <b>${exMoney(quedas)}</b></span><span class="pos">Altas somam <b>${exMoney(altas)}</b></span></div>`
+    show.length?`<div class="dv">${show.map(o=>`<div class="dv-row"><span class="dv-n" title="${esc(o.n)}">${esc(o.n.split(' ').slice(0,S.store<0?3:2).join(' '))}</span><div class="dv-bar">${o.d<0?`<i class="n" style="width:${(Math.abs(o.d)/maxAbs*100).toFixed(1)}%"></i>`:''}${o.d>0?`<i class="p" style="width:${(o.d/maxAbs*100).toFixed(1)}%"></i>`:''}</div><span class="dv-v ${o.d<0?'neg':o.d>0?'pos':''}">${fd[kk](o.d)}<small>${o.p?(o.d>=0?'+':'−')+Math.abs(o.d/o.p*100).toFixed(0)+'%':'novo'}</small></span></div>`).join('')}</div>
+      <div class="dv-sum"><span class="neg">Quedas somam <b>${fd[kk](quedas)}</b></span><span class="pos">Altas somam <b>${fd[kk](altas)}</b></span></div>${S.store>=0&&P.open?'<div class="exnote">Por vendedor a projeção usa o mesmo fator de dias úteis da loja.</div>':''}`
     :'<div class="note">Sem vendas de aparelho para comparar.</div>';
 
   // oportunidades
-  const opp=exOpps(P,cA,pA||{},fA||{});
+  const opp=exOpps(P,cA,sA||{},fA||{});
   document.getElementById('exOpp').innerHTML=opp.map(o=>`<div class="opp ${o.t}"><span class="oh num">${o.h}</span><span class="ot">${o.title}</span><span class="otx">${o.txt}</span>${o.calc?`<span class="oc">${o.calc}</span>`:''}</div>`).join('');
 
-  // texto de abertura
+  // texto de abertura (só aparelho)
   const worst=items.length&&items[0].d<0?items[0]:null,best=items.length&&items[items.length-1].d>0?items[items.length-1]:null;
-  let lead=`<b>${mesN}${P.open?' (até '+exDD()+')':''}</b>: aparelhos somam <b>${cf.format(cA.r)}</b> (${nf.format(cA.q)} un) e chips <b>${cf.format(cC.r)}</b>.`;
-  if(P.hasPrev&&pA.r){const d=cA.r-pA.r;lead+=` A receita de aparelho ${d>=0?'cresce':'cai'} <b>${pf(Math.abs(d/pA.r))}</b> sobre ${mesA}${P.open?' no mesmo período':''}.`;}
-  if(worst)lead+=` Maior queda: <b>${esc(worst.n)}</b> (${exMoney(worst.d)}).`;
-  if(best)lead+=` Maior alta: <b>${esc(best.n)}</b> (${exMoney(best.d)}).`;
+  let lead=`<b>${mesN}${P.open?' (até '+exDD()+')':''}</b>: ${nf.format(cA.q)} aparelhos e <b>${cf.format(cA.r)}</b> de receita, ticket médio de ${cf.format(cA.t)}.`;
+  if(P.open)lead+=` No ritmo atual fecha em <b>${nf.format(Math.round(cA.pq))} aparelhos</b> e <b>${short(cA.pr)}</b>.`;
+  if(P.hasPrev&&fA[kk]){const cur=P.open?cA[PKX[kk]]:cA[kk],d=cur/fA[kk]-1;lead+=` ${LAB[kk]}: ${P.open?'projeção':'resultado'} <b>${d>=0?'':'−'}${pf(Math.abs(d))}</b> ${d>=0?'acima':'abaixo'} de ${mesA} fechado.`;}
+  if(worst)lead+=` Maior queda: <b>${esc(worst.n)}</b> (${fd[kk](worst.d)}).`;
+  if(best)lead+=` Maior alta: <b>${esc(best.n)}</b> (${fd[kk](best.d)}).`;
   const nd=opp.filter(o=>o.t==='down').length;
   if(nd)lead+=` <b>${nd} ${nd===1?'ponto de atenção':'pontos de atenção'}</b> abaixo.`;
   document.getElementById('exLead').innerHTML=lead;
-
-  // gráfico anual (aparelho + chip)
-  const ser=months.map(mm=>({m:mm,...agg(x=>inStore(x)&&x[0]===mm)}));
-  barChart(document.getElementById('chEx'),ser,'r','--bar','--bar-dim',true,(s,p)=>
-    `<b>${MESL[s.m-1]}${s.m===lastM&&partial?' (parcial)':''}</b><br>Receita aparelho + chip: ${cf.format(s.r)}<br>Unidades: ${nf.format(s.q)}${s.m===lastM&&partial?`<br>Projeção: ${cf.format(s.pr)}`:''}${p?`<br><span style="opacity:.75">vs ${MES[p.m-1]}: ${pctTxt(s.r,p.r)}</span>`:''}`,mm=>mm===S.ref);
 }
 
 function renderGer(){
@@ -1147,7 +1185,7 @@ function bindUpload(){
 function seg(id,key,fn){const el=document.getElementById(id);
   const paint=()=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S[key]));paint();
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.m;paint();save();fn();});}
-function render(){paintFilters();renderKpis();renderGer();renderDia();renderExec();renderMeta();renderRt();renderCmp();renderQ1();renderQ2();renderQ3();renderQ4();renderMod();}
+function render(){paintFilters();renderGer();renderDia();renderExec();renderMeta();renderRt();renderQ1();renderQ2();renderQ3();renderProd();renderQ4();renderMod();}
 
 /* ---------- venda diária de aparelho (loja ou total do grupo) ---------- */
 const DIA={m:null,s:-1,k:'q'};
@@ -1192,9 +1230,11 @@ document.getElementById('segDia').addEventListener('click',e=>{const b=e.target.
 loadState();
 rebuild();
 bindFilters();bindLM('lmR','mR',renderQ2);bindLM('lmM','mM',renderQ3);bindRef('refA');bindRef('refB');bindRef('refC');bindRef('refG');bindMeta();bindUpload();
-seg('segQ1','q1',renderQ1);seg('segQ2','q2',renderQ2);seg('segQ4','q4',renderQ4);seg('segMt','mt',()=>{renderMeta(true);renderRt();renderGer();});seg('segG','mt',()=>{renderMeta(true);renderRt();renderGer();});seg('segCp','cp',renderCmp);
+seg('segQ1','q1',renderQ1);seg('segQ2','q2',renderQ2);seg('segEx','ex',renderExec);seg('segPk','pk',renderProd);seg('segMt','mt',()=>{renderMeta(true);renderRt();renderGer();});seg('segG','mt',()=>{renderMeta(true);renderRt();renderGer();});
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;S.tab=t.dataset.t;S.all=false;save();renderQ2();});
 document.getElementById('moreBtn').addEventListener('click',()=>{S.all=!S.all;renderQ2();});
+document.getElementById('prodMore').addEventListener('click',()=>{S.pall=!S.pall;renderProd();});
+document.addEventListener('click',e=>{const t=e.target.closest('.ftog');if(!t)return;const f=document.getElementById(t.dataset.f);if(f)f.classList.toggle('open');});
 bindStoreRows('tStores');bindStoreRows('tChip');
 /* ---------- aparelhos por modelo: vendas x estoque x ofertas ---------- */
 const MOD=window.__MOD||null;
@@ -1495,7 +1535,7 @@ function renderOfx(L,R){
 
 function renderCap(L,R){
   const k=document.getElementById('cKpis'),t=document.getElementById('cTab'),b=document.getElementById('cMore');
-  if(!R.est.length){k.innerHTML='';t.innerHTML=semEst(R);b.hidden=true;document.getElementById('cAge').innerHTML='';document.getElementById('cLoja').innerHTML='';return;}
+  if(!R.est.length){k.innerHTML='';t.innerHTML=semEst(R);b.hidden=true;document.getElementById('cAge').innerHTML='';document.getElementById('cLoja').innerHTML='';['cStrip','cPar','c90'].forEach(i=>document.getElementById(i).innerHTML='');return;}
   const inL=l=>!MS.loja||l===MS.loja,E=R.est.filter(e=>inL(e.l)&&e.q>0);
   const exc=(est,w,ef)=>{if(w<=0)return est;const m=Math.ceil(w/R.winDU*ef*MS.alvo);return Math.max(0,est-m);};
   const cap=E.reduce((a,e)=>a+e.custo,0),un=E.reduce((a,e)=>a+e.q,0);
@@ -1503,17 +1543,28 @@ function renderCap(L,R){
   const rows0=L.filter(o=>o.est>0).map(o=>{const uc=R.uc[o.k]||0,ef=efOf(o),e=o.w<=0?o.est:Math.max(0,o.est-Math.ceil(o.rate*ef*MS.alvo));
     return {o,uc,cap:o.custo,exc:e,excV:e*uc,par:o.w<=0};});
   const par=rows0.filter(x=>x.par).reduce((a,x)=>a+x.cap,0),excT=rows0.reduce((a,x)=>a+x.excV,0),excU=rows0.reduce((a,x)=>a+x.exc,0);
-  const v60=E.filter(e=>e.dias>60).reduce((a,e)=>a+e.custo,0);
+  const v60=E.filter(e=>e.dias>60).reduce((a,e)=>a+e.custo,0),v90=E.filter(e=>e.dias>90).reduce((a,e)=>a+e.custo,0);
   const pc=v=>cap>0?Math.round(v/cap*100)+'%':'—';
   k.innerHTML=
     kp('Capital em estoque',rs(cap),`${unF(un)} aparelhos ao custo`)+
     kp('Parado (sem venda em 30 dias)',rs(par),`${pc(par)} do capital`)+
     kp('Acima da cobertura-alvo',rs(excT),`${unF(excU)} un além de ${MS.alvo} d.ú. de venda`)+
-    kp('Mais de 60 dias em estoque',rs(v60),`${pc(v60)} do capital`);
+    kp('Mais de 60 dias em estoque',rs(v60),`${pc(v60)} do capital`)+
+    kp('Mais de 90 dias em estoque',rs(v90),`${pc(v90)} do capital · ${unF(E.filter(e=>e.dias>90).reduce((a,e)=>a+e.q,0))} un`);
   // idade
   const fx=[['Até 30 dias',0,30],['31 a 60',31,60],['61 a 90',61,90],['Mais de 90',91,1e9]],mxA=Math.max(1,...fx.map(f=>E.filter(e=>e.dias>=f[1]&&e.dias<=f[2]).reduce((a,e)=>a+e.custo,0)));
   document.getElementById('cAge').innerHTML=fx.map((f,i)=>{const v=E.filter(e=>e.dias>=f[1]&&e.dias<=f[2]).reduce((a,e)=>a+e.custo,0),u=E.filter(e=>e.dias>=f[1]&&e.dias<=f[2]).reduce((a,e)=>a+e.q,0);
     return `<div class="brow"><div>${f[0]}</div><div class="bar"><i style="width:${v/mxA*100}%;background:${i>=2?'var(--red)':i===1?'var(--warn)':'var(--ink2)'}"></i></div><div class="bv">${rs(v)} · ${unF(u)} un</div></div>`;}).join('');
+  // faixa de idade moderna + parados + >90 dias
+  {const cols=['#199e70','#eda100','#e8663a','#d6192a'],bk=fx.map(f=>E.filter(e=>e.dias>=f[1]&&e.dias<=f[2]).reduce((a,e)=>a+e.custo,0));
+   document.getElementById('cStrip').innerHTML=cap>0?'<div class="cmpbar">'+bk.map((v,i)=>v>0?`<div style="width:${v/cap*100}%;background:${cols[i]}" title="${fx[i][0]}: ${rs(v)}">${v/cap>.08?Math.round(v/cap*100)+'%':''}</div>`:'').join('')+'</div><div class="ileg" style="margin-top:8px">'+fx.map((f,i)=>`<span><i style="background:${cols[i]}"></i>${f[0]} · <b>${rs(bk[i])}</b></span>`).join('')+'</div>':'';}
+  const nomeK=k=>{const i=R.info&&R.info.get(k);return i?i.nome:k;},marcaK=k=>{const i=R.info&&R.info.get(k);return i?i.marca:'';};
+  {const pr=rows0.filter(x=>x.par).sort((a,c)=>c.cap-a.cap);
+   document.getElementById('cParSub').textContent=pr.length?`${pr.length} modelos sem venda nos últimos 30 dias · ${rs(pr.reduce((a,x)=>a+x.cap,0))} ao custo`:'';
+   document.getElementById('cPar').innerHTML=pr.length?'<div class="cgrid">'+pr.slice(0,12).map(x=>{const o=x.o,ls=Object.entries(o.lj||{}).filter(([,y])=>y.est>0).map(([l,y])=>esc(l)+' '+unF(y.est)).join(' · ');return `<div class="cg" style="--c:var(--red)"><div class="l">${esc(o.marca)}</div><div style="font-weight:700;font-size:14px;margin-top:2px">${esc(o.nome)}</div><div class="v">${rs(x.cap)}</div><div class="s">${unF(o.est)} un · ${o.dias?Math.round(o.dias)+' dias em estoque':'sem data de entrada'}</div><div class="s" style="color:var(--muted)">${ls}</div><div class="s">${o.emOferta?'Em oferta: deixe a oferta girar':'Sem oferta: montar oferta ou transferir'}</div></div>`;}).join('')+'</div>'+(pr.length>12?`<div class="note" style="margin-top:8px">Mostrando os 12 maiores de ${pr.length}.</div>`:''):'<div class="note">Nenhum modelo parado: todos com estoque tiveram venda nos últimos 30 dias.</div>';}
+  {const old=E.filter(e=>e.dias>90).sort((a,c)=>c.custo-a.custo);
+   document.getElementById('c90Sub').textContent=old.length?`${old.length} lotes em ${new Set(old.map(e=>e.k)).size} modelos · ${rs(old.reduce((a,e)=>a+e.custo,0))} ao custo`:'';
+   document.getElementById('c90').innerHTML=old.length?'<div class="tbl"><table><thead><tr><th>Modelo</th><th>Loja</th><th>Qtd</th><th>Dias</th><th>Capital</th></tr></thead><tbody>'+old.slice(0,40).map(e=>`<tr><td><b>${esc(nomeK(e.k))}</b><br><span class="note">${esc(marcaK(e.k))}</span></td><td>${esc(e.l)}</td><td>${unF(e.q)}</td><td><b style="color:var(--down)">${Math.round(e.dias)}</b></td><td>${rs(e.custo)}</td></tr>`).join('')+'</tbody></table></div>'+(old.length>40?`<div class="note" style="margin-top:8px">Mostrando os 40 maiores de ${old.length}.</div>`:''):'<div class="note">Nenhum aparelho com mais de 90 dias em estoque.</div>';}
   // por loja (todas as lojas, ignora filtro)
   const all=modCalc(''),lj=new Map();
   for(const o of all)for(const [l,x] of Object.entries(o.lj)){if(x.est<=0)continue;const uc=R.uc[o.k]||0,e=exc(x.est,x.w,efOf(o)),q=lj.get(l)||{c:0,x:0};q.c+=x.est*uc;q.x+=e*uc;lj.set(l,q);}
@@ -1555,6 +1606,22 @@ const imLab=m=>MES[+m.slice(5)-1]+(m.slice(2,4)!==String(YR).slice(2)?'/'+m.slic
 const imPart=m=>m===IFIM.slice(0,7)&&+IFIM.slice(8)<new Date(+m.slice(0,4),+m.slice(5),0).getDate();
 const iNode=document.getElementById('indBody');
 function indAgg(fn){const a=IND_G.map(()=>({q:0,v:0}));IR.forEach(r=>{if(IS.l>=0&&r.l!==IS.l)return;if(!fn(r))return;a[r.g].q++;a[r.g].v+=r.v;});return a;}
+/* ---------- comissão + comissão res (só dono/admin: o painel só recebe __REC para eles) ---------- */
+const REC=window.__REC||null;const pf0=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:0})+'%';
+const GRP_N=['BL','Controle total','Conta e serviços','UP de aparelho','Outros'],GRP_C=['#3987e5','#e8663a','#199e70','#8b6cd9','#8a8d93'];
+const GRP_M={'Instalação Vírtua':0,'Ativação Internet':0,'Instalação Pacote':0,'Instalação Fone':0,'Fone Fixo':0,'Instalação TV':0,'Instalação TV - BOX Ponto Opcional':0,'Migração de Tecnologia':0,'Troca de Plano Residencial':0,'Ativação Controle':1,'Migração Pré - Controle':1,'Ativação Pós':2,'Ativação Dependente':2,'Ativação Dependente Base':2,'Ativação Dependente Grátis':2,'Migração Pré - Pós':2,'Serviços Gerais':2,'Troca de Aparelho':3,'Upgrade de Plano':3};
+function comHtml(){
+  if(!REC)return '';
+  const all=IS.ms.size===0,lname=IS.l>=0?norm(AI.lojas[IS.l]):null;
+  const lok=REC.L.map(n=>lname==null||norm(n)===lname);
+  const G=GRP_N.map(()=>({c:0,r:0,n:0,t:{}}));
+  REC.R.forEach(x=>{if(!lok[x[2]])return;const m=REC.M[x[0]];if(!all&&!IS.ms.has(m))return;const tn=REC.T[x[4]],g=GRP_M[tn]!==undefined?GRP_M[tn]:4,o=G[g];o.c+=x[6];o.r+=x[7];o.n++;const t=o.t[tn]||(o.t[tn]={c:0,r:0,n:0});t.c+=x[6];t.r+=x[7];t.n++;});
+  const T=G.reduce((a,o)=>({c:a.c+o.c,r:a.r+o.r,n:a.n+o.n}),{c:0,r:0,n:0}),tt=T.c+T.r;
+  if(!tt)return '<div><h3>Comissão e comissão res</h3><div class="sub">Sem dados de receita para o filtro escolhido.</div></div>';
+  const cards='<div class="cgrid">'+G.map((o,k)=>({o,k,v:o.c+o.r})).filter(z=>z.v).sort((a,b)=>b.v-a.v).map(z=>'<div class="cg" style="--c:'+GRP_C[z.k]+'"><div class="l">'+GRP_N[z.k]+'</div><div class="v">'+cf.format(z.v)+'</div><div class="s">'+pf0(z.v/tt)+' do total · '+nf.format(z.o.n)+' vendas · média '+cf.format(z.v/z.o.n)+'</div><div class="sb"><i style="width:'+(z.o.c/z.v*100)+'%;background:'+GRP_C[z.k]+'"></i><i style="width:'+(z.o.r/z.v*100)+'%;background:'+GRP_C[z.k]+';opacity:.4"></i></div><div class="s">Comissão '+cf.format(z.o.c)+' · Res '+cf.format(z.o.r)+'</div></div>').join('')+'</div>';
+  const det=G.map((o,k)=>({o,k,v:o.c+o.r})).filter(z=>z.v).sort((a,b)=>b.v-a.v).map(z=>'<details class="cdet"><summary><span><span class="dot" style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:'+GRP_C[z.k]+'"></span>'+GRP_N[z.k]+' · '+cf.format(z.v)+'</span></summary><div class="cb"><table><thead><tr><th>Tipo de ativação</th><th>Vendas</th><th>Comissão</th><th>Comissão res</th><th>Total</th><th>Média/venda</th></tr></thead><tbody>'+Object.entries(z.o.t).sort((a,b)=>(b[1].c+b[1].r)-(a[1].c+a[1].r)).map(([n,t])=>'<tr><td>'+esc(n)+'</td><td>'+nf.format(t.n)+'</td><td>'+cf.format(t.c)+'</td><td>'+cf.format(t.r)+'</td><td><b>'+cf.format(t.c+t.r)+'</b></td><td>'+cf.format((t.c+t.r)/t.n)+'</td></tr>').join('')+'</tbody></table></div></details>').join('');
+  return '<div style="border-top:1px solid var(--line);padding-top:16px"><h3>Comissão e comissão res · quanto a venda rendeu de fato</h3><div class="sub" style="margin-bottom:10px">Soma da comissão paga na venda e da comissão residual (recorrente) do extrato da operadora, por indicador. Total no período: <b>'+cf.format(tt)+'</b> ('+cf.format(T.c)+' de comissão + '+cf.format(T.r)+' de res) em '+nf.format(T.n)+' vendas. A parte clara da barra é a residual. Abra um indicador para ver por tipo de ativação. Visível só para dono e administrador.</div>'+cards+det+'</div>';
+}
 function renderInd(){
   if(!AI.ok){iNode.innerHTML='<div class="ino">Esta visão usa a base do <b>Ritmo Comercial</b> com o tipo de ativação de cada aparelho. A base que está no painel ainda não tem essa informação: vá em <b>Importar dados</b> e reenvie a planilha do Controle Celular do ano (modo "Atualizar só os dias do arquivo"). Depois disso esta tela se preenche sozinha.</div>';document.getElementById('indSub').textContent='';return;}
   const all=IS.ms.size===0, sel=r=>all||IS.ms.has(r.m);
@@ -1564,13 +1631,19 @@ function renderInd(){
   document.getElementById('indSub').textContent=(IS.l<0?'Todas as lojas':AI.lojas[IS.l])+' · '+per+' · aparelhos acima de '+cf.format(AI.lim)+' · tipo de venda pelo De-Para';
   const lj='<div class="lm"><span class="lbl">Loja</span><button class="mp all" data-l="-1" aria-pressed="'+(IS.l<0)+'">Todas</button>'+AI.lojas.map((l,i)=>'<button class="mp" data-l="'+i+'" aria-pressed="'+(IS.l===i)+'">'+esc(l.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()))+'</button>').join('')+'</div>';
   const ms='<div class="lm"><span class="lbl">Meses</span>'+IMES.map(m=>'<button class="mp" data-m="'+m+'" aria-pressed="'+(!all&&IS.ms.has(m))+'">'+imLab(m)+(imPart(m)?'*':'')+'</button>').join('')+'<button class="mp all" data-a="1" aria-pressed="'+all+'">Ano todo</button></div>';
-  const ik='<div class="ik">'+'<div style="--c:var(--ink)"><div class="l">Total</div><div class="v">'+nf.format(tot)+'</div><div class="s">'+(tot?'ticket médio '+cf.format(totv/tot):'sem vendas')+'</div></div>'+IND_G.filter(g=>(g.id!=='OUT'&&g.id!=='AV')||A[IND_G.indexOf(g)].q).map((g,i)=>{const x=A[IND_G.indexOf(g)];return '<div style="--c:'+g.c+'"><div class="l">'+g.n+'</div><div class="v">'+nf.format(x.q)+'</div><div class="s">'+(tot?pf(x.q/tot)+' do total':'—')+'</div></div>';}).join('')+'</div>';
-  const mx=Math.max(1,...A.map(x=>x.q));
-  const rows='<div class="ig">'+IND_G.map((g,i)=>({g,x:A[i]})).filter(o=>(o.g.id!=='OUT'&&o.g.id!=='AV')||o.x.q).map(o=>'<div class="igr"><div class="nm"><span class="dot" style="background:'+o.g.c+'"></span>'+o.g.n+'</div><div class="tr"><i style="width:'+(o.x.q/mx*100)+'%;background:'+o.g.c+'"></i></div><div class="nv"><b>'+nf.format(o.x.q)+'</b> · '+(tot?pf0(o.x.q/tot):'—')+'<small>'+(o.x.q?cf.format(o.x.v)+' · ticket '+cf.format(o.x.v/o.x.q):'—')+'</small></div></div>').join('')+'</div>';
+  const H=IMES.map(m=>({m,a:indAgg(r=>r.m===m)}));
+  const jc=(()=>{let j=H.length-1;while(j>0&&imPart(H[j].m))j--;return j;})();
+  const vmp=i=>{const a=H[jc]?H[jc].a[i].q:0,b=jc>0?H[jc-1].a[i].q:0;return b?varPill(a,b):'<span class="var flat">—</span>';};
+  const spark=(i,c)=>{const v=H.map(h=>h.a[i].q),mxs=Math.max(1,...v),n=v.length;if(n<2)return '';const pts=v.map((x,j)=>(4+j*(112/(n-1))).toFixed(1)+','+(26-x/mxs*22).toFixed(1)).join(' ');return '<svg class="sp" viewBox="0 0 120 30" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+(4+(n-1)*112/(n-1)).toFixed(1)+'" cy="'+(26-v[n-1]/mxs*22).toFixed(1)+'" r="2.6" fill="'+c+'"/></svg>';};
+  const vis=IND_G.map((g,i)=>i).filter(i=>(IND_G[i].id!=='OUT'&&IND_G[i].id!=='AV')||A[i].q);
+  const strip='<div class="cmpbar" role="img" aria-label="Composição dos aparelhos por indicador">'+(tot?vis.filter(i=>A[i].q).map(i=>'<div style="width:'+(A[i].q/tot*100)+'%;background:'+IND_G[i].c+'" title="'+IND_G[i].n+': '+A[i].q+'">'+(A[i].q/tot>.07?pf0(A[i].q/tot):'')+'</div>').join(''):'')+'</div>';
+  const ik='<div class="ik m"><div style="--c:var(--ink)"><div class="l">Total</div><div class="v">'+nf.format(tot)+'</div><div class="s">'+(tot?'ticket médio '+cf.format(totv/tot):'sem vendas')+'</div></div>'+vis.map(i=>{const g=IND_G[i],x=A[i];return '<div style="--c:'+g.c+'"><div class="l">'+g.n+'</div><div class="v">'+nf.format(x.q)+'</div><div class="s">'+(tot?pf0(x.q/tot)+' do total':'—')+(x.q?' · ticket '+cf.format(x.v/x.q):'')+'</div>'+spark(i,g.c)+'<div class="s">'+(H[jc]?imLab(H[jc].m)+' vs '+(jc>0?imLab(H[jc-1].m):'—')+' ':'')+vmp(i)+'</div></div>';}).join('')+'</div>';
+  /* mapa de calor: loja x indicador (participação de cada indicador dentro da loja) */
+  const hmr=AI.lojas.map((l,li)=>{const a=IND_G.map(()=>0);IR.forEach(r=>{if(r.l===li&&sel(r))a[r.g]++;});return {l,a,t:a.reduce((x,y)=>x+y,0)};}).filter(o=>o.t).sort((x,y)=>y.t-x.t);
+  const heat=hmr.length?'<table class="hmx"><thead><tr><th></th>'+vis.map(i=>'<th>'+IND_G[i].s+'</th>').join('')+'<th>Total</th></tr></thead><tbody>'+hmr.map(o=>'<tr><td class="n">'+esc(o.l.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()))+'</td>'+vis.map(i=>{const sh=o.t?o.a[i]/o.t:0;return '<td style="background:rgba(227,0,15,'+(sh*0.75).toFixed(2)+');color:'+(sh>.45?'#fff':'var(--ink)')+'">'+(o.a[i]||'–')+'<small>'+(o.a[i]?pf0(sh):'')+'</small></td>';}).join('')+'<td><b>'+o.t+'</b></td></tr>').join('')+'</tbody></table>':'';
   const aq=A[0].q+A[1].q+A[2].q, up=A[3].q;
   const ins=tot?'<div class="insg"><b>Leitura:</b> '+pf0(aq/tot)+' dos aparelhos ('+nf.format(aq)+') saíram junto com uma <b>aquisição</b> (Controle, Pós ou Pré) e '+pf0(up/tot)+' ('+nf.format(up)+') foram <b>UP de aparelho</b> (troca de aparelho ou upgrade de plano).'+(A[5].q?' '+nf.format(A[5].q)+' foram <b>aparelho avulso</b> (sem tipo de ativação, ex.: Promoção Loja).':'')+(A[4].q?' '+nf.format(A[4].q)+' ficaram em "Outros" (tipo fora do De-Para, ex.: substituição de aparelho e serviços gerais).':'')+'</div>':'';
-  /* histórico mês a mês (todas as lojas selecionadas, todos os meses) */
-  const H=IMES.map(m=>({m,a:indAgg(r=>r.m===m)}));
+  /* histórico mês a mês */
   const used=IND_G.map((g,i)=>(g.id!=='OUT'&&g.id!=='AV')||H.some(h=>h.a[i].q)).map((u,i)=>u?i:-1).filter(i=>i>=0);
   const W=Math.min(900,(iNode.clientWidth||700)),Hh=250,pl=34,pb=26,pt=10,bw=Math.max(10,Math.min(54,(W-pl)/H.length*.62));
   const tots=H.map(h=>h.a.reduce((s,x)=>s+x.q,0)),pct=IS.modo==='p';
@@ -1588,7 +1661,13 @@ function renderInd(){
   const thead='<tr><th>Mês</th>'+used.map(i=>'<th>'+IND_G[i].s+'</th>').join('')+'<th>Total</th><th class="vr">Var.</th></tr>';
   const tb=H.map((h,j)=>{const t=tots[j],pv=j?tots[j-1]:0;return '<tr'+(all||IS.ms.has(h.m)?'':'')+'><td>'+imLab(h.m)+(imPart(h.m)?'*':'')+'</td>'+used.map(i=>'<td>'+(h.a[i].q||'–')+'</td>').join('')+'<td><b>'+t+'</b></td><td class="vr">'+(j&&pv&&!imPart(h.m)?varPill(t,pv):'<span class="var flat">—</span>')+'</td></tr>';}).join('');
   const tbl='<div style="overflow-x:auto" data-sr="1"><table class="ihist"><thead>'+thead+'</thead><tbody>'+tb+'</tbody></table></div>';
-  iNode.innerHTML='<div style="display:flex;flex-direction:column;gap:14px">'+lj+ms+ik+ins+'<div><h3 style="font-size:14.5px;margin:4px 0 8px">Participação de cada indicador no período</h3>'+rows+'</div><div><h3 style="font-size:14.5px;margin:4px 0 8px">Evolutivo mensal</h3><div class="chart">'+svg+'</div>'+leg+'</div><div><h3 style="font-size:14.5px;margin:4px 0 8px">Histórico mês a mês</h3>'+tbl+(IMES.some(imPart)?'<div class="sub" style="margin-top:6px">* mês em andamento, dados até '+fmtDay(+IFIM.replace(/-/g,''))+'. O gráfico e a tabela respeitam o filtro de loja; os cartões e a participação respeitam também os meses escolhidos.</div>':'')+'</div></div>';
+  const nota=IMES.some(imPart)?'<div class="sub" style="margin-top:6px">* mês em andamento, dados até '+fmtDay(+IFIM.replace(/-/g,''))+'. O gráfico e a tabela respeitam o filtro de loja; os cartões respeitam também os meses escolhidos.</div>':'';
+  iNode.innerHTML='<div class="ihx" style="display:flex;flex-direction:column;gap:16px">'+lj+ms+'<div>'+strip+'</div>'+ik+ins+
+    (heat?'<div><h3>Onde cada indicador acontece · loja × indicador</h3>'+heat+'<div class="sub" style="margin-top:4px">Quanto mais forte o vermelho, maior a participação do indicador dentro da loja. Respeita os meses escolhidos.</div></div>':'')+
+    '<div><h3>Evolutivo mensal</h3><div class="chart">'+svg+'</div>'+leg+'</div>'+
+    '<details class="fd"><summary>Tabela mês a mês por indicador</summary><div class="fdb">'+tbl+nota+'</div></details>'+
+    comHtml()+'</div>';
+
 }
 iNode.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.l!=null){IS.l=+b.dataset.l;}

@@ -204,6 +204,8 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
 .abasTop button{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
 .abasTop button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .wrap.vmode>*:not(header.top):not(.abasTop):not(#vdHost){display:none!important}
+  .gdet{border:1px solid var(--line,#e2e0dc);border-radius:14px;background:var(--surface,#fff);padding:0 16px}.gdet summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}.gdet summary::before{content:'▸ ';color:var(--accent,#e3000f)}.gdet[open] summary::before{content:'▾ '}.gdet[open]{padding-bottom:16px}
+  .gsel{display:flex;flex-wrap:wrap;gap:8px}.gsel button{border:1px solid var(--line,#ddd);background:transparent;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}.gsel button[aria-pressed=true]{background:var(--ink,#111);color:var(--surface,#fff);border-color:transparent}.gsel i{width:9px;height:9px;border-radius:50%;display:inline-block}
 </style>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -239,7 +241,7 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
         <label class="chip"><input type="checkbox" id="cSEM" checked><i style="background:var(--sx)"></i>Sem multi</label></div>
       <div class="fg"><label class="chip"><input type="checkbox" id="fHide">Ocultar gerentes</label></div>
     </div>
-    <nav class="jump" id="jump" aria-label="Ir para"><button data-j="sKpi">Resumo</button><button data-j="sHl">Destaques</button><button data-j="sLoja">Loja</button><button data-j="sInd">Indicador</button><button data-j="sVend">Vendedor</button><button data-j="sMulti">Multi</button><button data-j="sTend">Tendência</button><button data-j="sBase">Base</button></nav>
+    <nav class="jump" id="jump" aria-label="Ir para"><button data-j="sKpi">Resumo</button><button data-j="sHl">Destaques</button><button data-j="sLoja">Loja</button><button data-j="sInd">Indicador</button><button data-j="sVend">Vendedor</button><button data-j="sMulti">Multi</button><button data-j="sGrp">Grupos</button><button data-j="sTend">Tendência</button><button data-j="sBase">Base</button></nav>
   </div>
 
   <div class="pnote" id="pnote" style="display:none"></div>
@@ -280,6 +282,20 @@ tr.dv2 td{background:var(--surface-2);font-size:11.5px;font-weight:700;letter-sp
     </div>
     <div class="sh" style="margin-top:18px"><div><h3 style="font-size:16px">Multi por indicador</h3><div class="hint" id="mHint"></div></div></div>
     <div class="tw" id="tMultiI"></div>
+  </section>
+
+  <section id="sGrp">
+    <div class="sh"><div><h2>Receita por grupo de indicador</h2><div class="hint">BL, Controle total, Conta e serviços, UP de aparelho e Outros (Comissão + Comissão Res). Este bloco ignora as marcações de Multi acima e respeita a loja.</div></div></div>
+    <div class="kpis" id="gKpis"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><h3>Grupos por mês</h3><div class="cap">Receita por grupo de indicador</div><div id="chGrp"></div><div class="legend" id="lgGrp"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Grupos por mês, detalhe</h3><div class="cap">Comissão + Comissão Res</div></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpM"></div></div>
+    </div>
+    <details class="gdet" id="grpDet" style="margin-top:14px"><summary>Abrir no detalhe: tipos de ativação dentro de cada grupo</summary>
+      <div class="gsel" id="grpSel"></div>
+      <div class="grid2" style="margin-top:12px"><div class="card"><h3 id="gdT">Detalhe</h3><div class="cap">Receita por tipo de ativação</div><div id="chGrpD"></div><div class="legend" id="lgGrpD"></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div style="padding:16px 16px 0"><h3>Detalhe por tipo, mês a mês</h3></div><div class="tw" style="border:0;border-radius:0;box-shadow:none" id="tGrpD"></div></div></div>
+    </details>
   </section>
 
   <section id="sTend">
@@ -457,10 +473,16 @@ function num2(x){var n=Number(x);return isFinite(n)?Math.round(n*100)/100:0}
 function parseXlsx(buf){
   var isBuf=(typeof Buffer!=='undefined'&&Buffer.isBuffer(buf));
   var wb=XLSX.read(buf,{type:isBuf?'buffer':'array'});
-  var ws=wb.Sheets[wb.SheetNames[0]];
-  var a=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:false});
-  if(!a.length)throw new Error('Arquivo vazio.');
-  var H=a[0].map(function(x){return x==null?'':String(x).trim()});
+  /* usa a primeira aba que tenha as colunas da operadora (a planilha pode trazer antes uma aba de tabela dinâmica) */
+  var a=null,H=null;
+  for(var si=0;si<wb.SheetNames.length;si++){
+    var aa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[si]],{header:1,raw:true,defval:null,blankrows:false});
+    if(!aa.length)continue;
+    var hh=aa[0].map(function(x){return x==null?'':String(x).trim()});
+    if(!a){a=aa;H=hh}
+    if(hh.indexOf('Loja (Venda)')>=0&&hh.indexOf('Tipo de Ativação')>=0&&hh.indexOf('Comissão')>=0){a=aa;H=hh;break}
+  }
+  if(!a)throw new Error('Arquivo vazio.');
   var need={loja:'Loja (Venda)',data:'Data',tipo:'Tipo de Ativação',vend:'Vendedor',combo:'Combo',com:'Comissão',res:'Comissão Res'};
   var c={},miss=[];
   Object.keys(need).forEach(function(k){var i=H.indexOf(need[k]);if(i<0)miss.push(need[k]);c[k]=i});
@@ -472,7 +494,7 @@ function parseXlsx(buf){
   for(var i=1;i<a.length;i++){var r=a[i];
     var dt=parseDate(r[c.data]),tipo=g(r,c.tipo).trim(),loja=g(r,c.loja).trim();
     if(!dt||!tipo||!loja){skipped++;continue}
-    var base=[loja,g(r,c.atend),dt.y+'-'+pad2(dt.m)+'-'+pad2(dt.d),tipo,g(r,c.plano),g(r,c.ntc),g(r,c.contrato),g(r,c.iccid)].join('|');
+    var base=[loja,g(r,c.atend),dt.y+'-'+pad2(dt.m)+'-'+pad2(dt.d),tipo,g(r,c.plano)].join('|'); /* NTC, contrato e ICCID ficam fora da chave: mudam entre uma exportação e outra e duplicavam a linha */
     var n=(seen[base]=(seen[base]||0)+1);
     var cb=g(r,c.combo).trim().toLowerCase();
     out.push({ym:dt.y+'-'+pad2(dt.m),day:dt.d,loja:cleanLoja(loja),vend:g(r,c.vend).trim()?tc(g(r,c.vend)):'Sem vendedor',tipo:tipo,
@@ -499,10 +521,15 @@ function ingest(recs,mode,fname){
 /* ===== painel ===== */
 var MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 var INDS=['CONTROLE','PÓS','BL FIXA','TV','OUTROS'];
+var GRPN=['BL','CONTROLE TOTAL','CONTA E SERVIÇOS','UP DE APARELHO','OUTROS'],GRPC=['var(--s1)','var(--s2)','var(--s3)','var(--accent)','var(--sx)'];
+var GRP_MAP={'Instalação Vírtua':0,'Ativação Internet':0,'Instalação Pacote':0,'Instalação Fone':0,'Fone Fixo':0,'Instalação TV':0,'Instalação TV - BOX Ponto Opcional':0,'Migração de Tecnologia':0,'Troca de Plano Residencial':0,
+ 'Ativação Controle':1,'Migração Pré - Controle':1,
+ 'Ativação Pós':2,'Ativação Dependente':2,'Ativação Dependente Base':2,'Ativação Dependente Grátis':2,'Migração Pré - Pós':2,'Serviços Gerais':2,
+ 'Troca de Aparelho':3,'Upgrade de Plano':3};
 var IND_MAP={'Ativação Controle':0,'Migração Pré - Controle':0,'Ativação Pós':1,'Ativação Dependente':1,'Ativação Dependente Grátis':1,'Migração Pré - Pós':1,'Instalação Vírtua':2,'Instalação TV':3};
 var FORA=['ananda bispo de jesus','isabell cristina da silva barbosa','maria eduarda papa da conceição','maria eduarda papa da conceicao','daniel pedro do carmo carvalho','amanda silva de jesus','alice da silva souza'];
-var NM,MN,YY,MO,DIM,LASTM,maxDay,pm,F,BD,IND_OF,hx,ACT,absC,GDAYS;
-var st={m:0,pmode:'proj',loja:-1,view:'tipo',combo:[true,true,true],hide:false,hl:1,q:'',all:false,fi:{L:new Set(),V:new Set()},xp:{L:new Set(),V:new Set()}};
+var NM,MN,YY,MO,DIM,LASTM,maxDay,pm,F,BD,IND_OF,GRP_OF,hx,ACT,absC,GDAYS;
+var st={grp:0,m:0,pmode:'proj',loja:-1,view:'tipo',combo:[true,true,true],hide:false,hl:1,q:'',all:false,fi:{L:new Set(),V:new Set()},xp:{L:new Set(),V:new Set()}};
 var VK={L:[],V:[]},msSig='';
 var GAS=!!(window.parent&&parent.__painel&&parent.__painel.receitaSalvar);
 const $=s=>document.querySelector(s);
@@ -520,6 +547,7 @@ function recompute(){
   maxDay=0;for(const r of D.R)if(r[0]===LASTM&&r[1]>maxDay)maxDay=r[1];
   pm=(maxDay>0&&maxDay<DIM[LASTM])?LASTM:-1;
   IND_OF=D.T.map(t=>IND_MAP[t]!==undefined?IND_MAP[t]:4);
+  GRP_OF=D.T.map(t=>GRP_MAP[t]!==undefined?GRP_MAP[t]:4);
   hx=new Set();D.V.forEach((n,i)=>{if(FORA.indexOf(n.toLowerCase())>=0)hx.add(i)});
   ACT={};for(const r of D.R){const a=ACT[r[3]]||(ACT[r[3]]=[]);(a[r[0]]||(a[r[0]]=new Set())).add(r[1])}
   absC={};
@@ -758,10 +786,32 @@ function render0(){
   $('#mHint').textContent=`Receita de ${MN[m]} vinda de combos, por ${st.view==='tipo'?'tipo de ativação':'indicador'}`;
   const mtot=mr.reduce((a,r)=>a+r.d[m],0);
   $('#tMultiI').innerHTML=`<table style="min-width:760px"><thead><tr><th>${st.view==='tipo'?'Tipo de ativação':'Indicador'}</th><th>Multi NET</th><th>Multi Claro</th><th>Total Multi</th><th class="hm">Part.</th><th class="hm">${m1!=null?MN[m1]:'M-1'}</th><th>Var. vs M-1</th></tr></thead><tbody>${mr.map(r=>`<tr><td><div class="nm"><i style="background:${colOf(r.k)}"></i>${esc(nm[r.k])}</div></td><td>${brl(r.e.n[m]*facD(m))}</td><td>${brl(r.e.c[m]*facD(m))}</td><td><b>${brl(r.d[m])}</b></td><td class="hm">${mtot?pct(r.d[m]/mtot):'—'}</td><td class="hm">${m1!=null?brl(r.d[m1]):'—'}</td><td class="dv">${m1!=null?dl(r.t[m],r.t[m1]):'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">Sem receita Multi neste recorte.</td></tr>'}</tbody></table>`;
-  $('#foot').textContent='Receita = Comissão (coluna AR) + Comissão Res (coluna AS). Indicador = Tipo de Ativação (coluna F); “Agrupado” consolida em CONTROLE, PÓS, BL FIXA, TV e OUTROS. Multi vem da coluna Combo (AG). Linhas sem receita não aparecem nos totais.';
+  /* grupos de indicador */
+  {const Mg=agg(r=>GRP_OF[r[4]],{ic:true}),Mt2=agg(r=>r[4],{ic:true}),G=k=>Mg.get(k)||zero();
+   const gt=GRPN.map((_,k)=>tt(G(k))),gall=gt[0].map((_,i)=>gt.reduce((a,x)=>a+x[i],0)),gallD=dv(gall);
+   $('#gKpis').innerHTML=GRPN.map((n,k)=>{const d=dv(gt[k]),c=cv(gt[k]);return `<div class="card kpi"><div class="lb"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GRPC[k]};margin-right:6px"></span>${n}</div><div class="v">${brl(d[m])}</div><div class="cmp"><span>Participação</span><b>${gallD[m]?pct(d[m]/gallD[m]):'—'}</b></div><div class="cmp"><span>${m1!=null?vsl(m1):'M-1'}</span>${m1!=null?dl(c[m],c[m1]):'<span class="na">—</span>'}</div><div class="cmp"><span>${m2!=null?vsl(m2):'M-2'}</span>${m2!=null?dl(c[m],c[m2]):'<span class="na">—</span>'}</div></div>`}).join('');
+   const gs=GRPN.map((n,k)=>({name:n,col:GRPC[k],v:vis.map(i=>dv(gt[k])[i])}));
+   setDims($('#chGrp'));$('#chGrp').innerHTML=stacked(cats,gs);$('#lgGrp').innerHTML=legend(gs,gs.map(x=>x.v[x.v.length-1-(LASTM-m)]));
+   $('#tGrpM').innerHTML=`<table style="min-width:520px"><thead><tr><th>Mês</th>${GRPN.map(n=>`<th>${n}</th>`).join('')}<th>Total</th></tr></thead><tbody>${vis.map((i,j)=>`<tr><td><b>${cats[j]}</b></td>${GRPN.map((_,k)=>`<td>${brl(dv(gt[k])[i])}</td>`).join('')}<td><b>${brl(gallD[i])}</b></td></tr>`).join('')}</tbody></table>`;
+   GRPD={Mt2,vis,cats,m,m1};grpDetail()}
+  $('#foot').textContent='Receita = Comissão (coluna AR) + Comissão Res (coluna AS). Indicador = Tipo de Ativação (coluna F); “Agrupado” consolida em CONTROLE, PÓS, BL FIXA, TV e OUTROS. Multi vem da coluna Combo (AG). Grupos: BL (instalações de internet, TV e fone), Controle total (ativação e migração para Controle), Conta e serviços (Pós, dependentes, migração Pré-Pós e serviços gerais), UP de aparelho (troca de aparelho e upgrade de plano) e Outros (Pré, comissões adicionais, substituição, downgrade etc.). Linhas sem receita não aparecem nos totais.';
 }
+var GRPD=null;
+function grpDetail(){
+  if(!GRPD)return;const {Mt2,vis,cats,m,m1}=GRPD;
+  $('#grpSel').innerHTML=GRPN.map((n,k)=>`<button data-g="${k}" aria-pressed="${st.grp===k}"><i style="background:${GRPC[k]}"></i>${n}</button>`).join('');
+  const ids=R_(D.T.length).filter(i=>GRP_OF[i]===st.grp&&Mt2.has(i)&&tt(Mt2.get(i)).some(v=>Math.abs(v)>=.5)).sort((a,b)=>dv(tt(Mt2.get(b)))[m]-dv(tt(Mt2.get(a)))[m]);
+  $('#gdT').textContent=GRPN[st.grp]+' por tipo de ativação';
+  if(!ids.length){$('#chGrpD').innerHTML='<div class="note" style="padding:20px">Sem receita neste grupo no período.</div>';$('#lgGrpD').innerHTML='';$('#tGrpD').innerHTML='';return}
+  const pal=['var(--s1)','var(--s2)','var(--s3)','var(--accent)','var(--s4,#8b6cd9)','var(--s5,#d9607a)','var(--sx)'];
+  const ser=ids.map((i,j)=>({name:D.T[i],col:pal[Math.min(j,pal.length-1)],v:vis.map(x=>dv(tt(Mt2.get(i)))[x])}));
+  setDims($('#chGrpD'));$('#chGrpD').innerHTML=stacked(cats,ser);$('#lgGrpD').innerHTML=legend(ser,ser.map(x=>x.v[x.v.length-1-(LASTM-m)]));
+  const tot=ids.reduce((a,i)=>a+dv(tt(Mt2.get(i)))[m],0);
+  $('#tGrpD').innerHTML=`<table style="min-width:620px"><thead><tr><th>Tipo de ativação</th>${vis.map((_,j)=>`<th class="hm">${cats[j]}</th>`).join('')}<th>Part.</th><th>Var. vs M-1</th></tr></thead><tbody>${ids.map(i=>{const e=tt(Mt2.get(i)),d=dv(e),c=cv(e);return `<tr><td>${esc(D.T[i])}</td>${vis.map(x=>`<td class="hm">${brl(d[x])}</td>`).join('')}<td>${tot?pct(d[m]/tot):'—'}</td><td>${m1!=null?dl(c[m],c[m1]):'—'}</td></tr>`}).join('')}</tbody></table>`}
 /* ---------- controles ---------- */
 function buildControls(){
+  $('#grpSel').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b){st.grp=+b.dataset.g;grpDetail()}});
+  $('#grpDet').addEventListener('toggle',()=>{if($('#grpDet').open)grpDetail()});
   const first=Math.max(0,NM-6);
   $('#fMes').innerHTML=R_(NM).slice(first).map(i=>`<button data-m="${i}" aria-pressed="${i===st.m}">${MN[i]}</button>`).join('');
   const ord=D.L.map((l,i)=>[l,i]).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
